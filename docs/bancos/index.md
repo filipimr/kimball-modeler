@@ -33,22 +33,25 @@ Propriedades físicas de um banco só vão para o DBML com o prefixo dele, e os 
 
     - Domínios são expandidos nas colunas.
     - Não gera índice para as FKs.
-    - Propriedades com prefixo `snowflake_`, como `snowflake_cluster_by`.
+    - `cluster_by` vira `CLUSTER BY`; propriedades com prefixo `snowflake_`, como `snowflake_transient`.
+    - As chaves são só registradas: um aviso por projeto lembra de testar unicidade no pipeline.
 
 === "MySQL"
 
-    - Propriedades com prefixo `mysql_`: `mysql_engine`, `mysql_charset`, `mysql_collation`, `mysql_row_format`, `mysql_auto_increment`, `mysql_collate`.
+    - Propriedades com prefixo `mysql_`: `mysql_engine`, `mysql_charset`, `mysql_row_format`, `mysql_auto_increment`.
+    - O Kimball escreve o índice de cada FK, que o InnoDB criaria sozinho.
     - Importação a partir de `mysqldump --no-data`.
 
 === "Oracle"
 
-    - Propriedades com prefixo `oracle_`: `oracle_tablespace`, `oracle_compress`, `oracle_blockchain`, `oracle_immutable`, `oracle_hashing`, `oracle_no_drop_days`, `oracle_no_delete_days`.
+    - Relações nascem sem ON UPDATE; `interval` vira `INTERVAL (NUMTOYMINTERVAL(...))`.
+    - Propriedades com prefixo `oracle_`: `oracle_compress`, `oracle_blockchain`, `oracle_immutable`, `oracle_hashing`, `oracle_no_drop_days`, `oracle_no_delete_days`.
     - Importação a partir da saída de `DBMS_METADATA.GET_DDL`.
 
-Exemplo de propriedade por banco:
+Exemplo de propriedade neutra e de propriedade de um banco só:
 
 ```dbml
-Table vendas.pedido [snowflake_cluster_by: 'data_pedido', mysql_engine: 'InnoDB'] {
+Table vendas.pedido [cluster_by: 'data_pedido', mysql_engine: 'InnoDB'] {
   id bigint [pk]
   data_pedido date [not null]
 }

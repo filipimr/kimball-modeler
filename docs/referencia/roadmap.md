@@ -11,7 +11,7 @@ O que já está no app e o que vem a seguir. Os itens planejados não têm data 
 - Importação de scripts SQL/DDL, planilhas e Modelo Físico XML (.pdm), e conexão com PostgreSQL.
 - Comparação com o banco, presets de ambiente e execução numa transação.
 - Exportação de diagramas, dicionário de dados, JSON Schema, XSD e dados de teste.
-- CLI, servidor MCP com 39 ferramentas e 5 skills.
+- CLI, servidor MCP com 40 ferramentas e 5 skills.
 - Assistente de IA com o seu provedor, e Claude Code pela assinatura.
 - Atualização automática assinada.
 

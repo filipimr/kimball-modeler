@@ -25,9 +25,14 @@ Tabelas
 |---|---|
 | `0` | Deu certo. |
 | `1` | Problemas encontrados: erros de validação (`validate`, `export`, `ddl`), arquivo fora do formato (`fmt --check`), diferenças (`diff`, `alter`). |
-| `2` | Uso incorreto ou erro ao ler ou gravar arquivo. |
+| `2` | Uso incorreto, erro ao ler ou gravar arquivo, revisão git que não existe. |
+| `3` | Passo destrutivo sem aprovação no `kimball.allow`, com `--fail-on-destructive` (`diff`, `alter`, `migration`). |
 
-Avisos de validação não mudam o código de saída. Só erros fazem `validate` sair com `1`.
+Avisos de validação não mudam o código de saída. Só erros fazem `validate` sair com `1`. Os códigos são estáveis: um pipeline pode decidir por eles.
+
+### Saída em JSON
+
+`--json` vale em `validate`, `export`, `ddl`, `fmt`, `diff`, `alter`, `migration`, `deps`, `show`, `dialects` e nos comandos de modelagem. `import`, `testdata`, `schema`, `sheet`, `lsp`, `mcp`, `mcp-config`, `skills` e `new` recusam a opção com código `2`, porque a saída deles já é um arquivo (DBML, SQL, CSV, JSON Schema) ou um servidor. Com `--json`, um erro também sai em JSON: `{"error": "...", "exit_code": 2}`. O formato do `diff` e do `alter` está em [Relatório da migração](relatorio.md).
 
 ## Modelar
 
@@ -50,6 +55,7 @@ Cada comando muda só o trecho afetado do `.dbml`. Comentários e formatação d
 | `kimball add-sequence <arquivo.dbml> <schema.nome> [--type bigint] [--start N] [--increment N] [--owned-by tabela.coluna] [--note T]` | Cria uma sequence. |
 | `kimball add-role <arquivo.dbml> <nome> [--login] [--member-of a,b] [--note T]` | Cria uma role (grupo de permissões). |
 | `kimball grant <arquivo.dbml> <tabela\|schema.*> "privilégios to role" ... [--reset]` | Dá ou revoga permissões. |
+| `kimball sql <arquivo.dbml> <nome> --position before|after|start|end [--object tabela] (--body "SQL" | --file script.sql) [--run create|change|always] [--dialect ID] [--destructive] | --remove` | Grava SQL personalizado antes ou depois de uma tabela, ou no início ou fim do script. |
 | `kimball partition <arquivo.dbml> <tabela> --by "range (coluna)" [...]` | Particiona uma tabela, ou tira o particionamento com `--off`. |
 | `kimball apply <arquivo.dbml> <operacoes.json\|-> [--dry-run]` | Aplica várias operações de uma vez, tudo ou nada. |
 
@@ -109,7 +115,7 @@ kimball add-sequence vendas.dbml vendas.seq_pedido --start 1000 --owned-by venda
 kimball add-role     vendas.dbml bi_reader --note "Leitura para o BI"
 ```
 
-Detalhes em [Domínios e sequences](../avancado/dominios-e-sequences.md) e [Roles e permissões](../avancado/roles-e-permissoes.md).
+Detalhes em [Domínios e sequences](../avancado/dominios-e-sequences.md) e [Roles e permissões](../avancado/roles-e-permissoes.md). Para SQL personalizado, veja [SQL personalizado](../avancado/sql-personalizado.md).
 
 ### grant
 
@@ -252,24 +258,56 @@ kimball testdata vendas.dbml --rows 100 -o dados.sql
 
 | Comando | O que faz |
 |---|---|
-| `kimball diff <antes.dbml> <depois.dbml> [--dialect ID] [--target-version V] [--json]` | Diferenças entre duas versões do modelo, com o plano de ALTER. |
-| `kimball alter <banco.sql> <modelo.dbml> [--dialect ID] [--preset desenvolvimento\|homologacao\|producao]` | Script de alteração que leva o banco ao modelo. |
+| `kimball diff <antes.dbml> <depois.dbml> [--dialect ID] [--target-version V] [--json] [--fail-on-destructive] [--allow arquivo]` | Diferenças entre duas versões do modelo, com o plano de ALTER. |
+| `kimball diff <modelo.dbml> --base <revisão git> [...]` | O mesmo, com o "antes" lido do git (por exemplo, `origin/main`). |
+| `kimball alter <banco.sql> <modelo.dbml> [--dialect ID] [--preset desenvolvimento\|homologacao\|producao] [-o saida.sql] [--json] [--fail-on-destructive]` | Script de alteração que leva o banco ao modelo. |
+| `kimball migration <modelo.dbml> --base <revisão> \| --from <antes.dbml> --tool flyway\|liquibase\|sqitch\|dbmate -o pasta [--name N] [--version V]` | A migração no formato da ferramenta do time, com o script de volta. |
 | `kimball import <script.sql...\|modelo.pdm\|planilha.xlsx\|.csv> [--dialect ID] [-o modelo.dbml]` | Engenharia reversa para DBML. |
 
 ### diff
 
-Cada passo vem marcado como `Direct` (ALTER direto), `Rebuild` (exige recriar o objeto) ou `Unsupported` (o banco não permite), e `[destrutivo]` quando apaga dados. `--json` devolve os passos em JSON. Sai com `1` se houver diferença.
+Cada passo vem marcado como `Direct` (ALTER direto), `Rebuild` (exige recriar o objeto) ou `Unsupported` (o banco não permite), e `[destrutivo]` quando apaga dados. `--json` devolve o [relatório da migração](relatorio.md), com o risco de cada passo. Sai com `1` se houver diferença.
+
+Com `--base`, o "antes" é o mesmo arquivo numa revisão do git: o `kimball` lê com `git show` e não mexe nos seus arquivos. Se o modelo não existia naquela revisão, tudo aparece como novo.
+
+Com `--fail-on-destructive`, sai com `3` se algum passo destrutivo não estiver no `kimball.allow`, ao lado do modelo (ou no arquivo de `--allow`). A mensagem mostra o `id` de cada passo para você copiar para o arquivo.
 
 ```bash
 kimball diff v1.dbml v2.dbml --dialect postgres
+kimball diff modelo/vendas.dbml --base origin/main --json --fail-on-destructive
 ```
 
 ### alter
 
 Compara o script do banco atual (por exemplo, a saída de `pg_dump --schema-only`) com o modelo e gera o ALTER. Não executa nada. `--preset` escolhe as regras da comparação: os três padrões ou um preset salvo em `modelo.presets.json`, ao lado do modelo. Sai com `1` se houver alteração. Veja [Comparar e atualizar](../bancos/comparar-e-atualizar.md).
 
+Com `--json`, o relatório sai na tela e o SQL vai para o arquivo de `-o`.
+
 ```bash
 kimball alter banco.sql vendas.dbml --preset producao -o alteracao.sql
+kimball alter banco.sql vendas.dbml --json -o alteracao.sql --fail-on-destructive
+```
+
+### migration
+
+Grava a mudança do modelo como uma migração da ferramenta que o time já usa. A ida compara o "antes" (`--base` no git ou `--from` num arquivo) com o modelo; a volta faz o caminho contrário.
+
+| `--tool` | Arquivos em `-o` |
+|---|---|
+| `flyway` | `V<versão>__<nome>.sql` e o undo `U<versão>__<nome>.sql` |
+| `liquibase` | `<versão>_<nome>.sql` em SQL formatado, com `-- rollback` |
+| `sqitch` | `deploy/`, `revert/` e `verify/<nome>.sql`, mais a linha no fim do `sqitch.plan` |
+| `dbmate` | `<versão>_<nome>.sql` com `-- migrate:up` e `-- migrate:down` |
+
+- A versão padrão é a data e hora UTC (`20261128120000`); `--version` fixa outra. `--name` dá o nome.
+- Flyway, Liquibase e dbmate abrem a transação; o arquivo vai sem `BEGIN`. No sqitch, o script traz `BEGIN` e `COMMIT` onde o banco tem DDL em transação. Um índice `concurrently` vai num arquivo ou changeset fora da transação.
+- A volta avisa quando não devolve o que havia: uma coluna apagada volta vazia (restaure do backup) e um tipo encurtado pode cortar valores.
+- Uma ferramenta sem suporte ao banco (dbmate com SQL Server, Oracle ou Snowflake; sqitch com SQL Server) recebe aviso.
+- Nunca sobrescreve um arquivo. Com `--fail-on-destructive` e passo sem aprovação, não grava nada e sai com `3`. Gravou, sai com `0`.
+
+```bash
+kimball migration modelo/vendas.dbml --base origin/main --tool flyway -o db/migration --name inclui_pedido
+kimball migration vendas.dbml --from v1.dbml --tool sqitch -o sqitch/
 ```
 
 ### import

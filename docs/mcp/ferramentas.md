@@ -1,6 +1,6 @@
 # Ferramentas MCP
 
-O servidor `kimball mcp` oferece 39 ferramentas, agrupadas abaixo pelo que fazem. Você não precisa chamá-las pelo nome: peça em linguagem natural e a IA escolhe. Esta página serve para saber o que a IA consegue fazer e o que cada modo de trava libera.
+O servidor `kimball mcp` oferece 40 ferramentas, agrupadas abaixo pelo que fazem. Você não precisa chamá-las pelo nome: peça em linguagem natural e a IA escolhe. Esta página serve para saber o que a IA consegue fazer e o que cada modo de trava libera.
 
 Toda ferramenta aceita o argumento `file` para trabalhar num `.dbml` diferente do padrão (com `--locked`, só o arquivo travado).
 
@@ -40,6 +40,7 @@ Toda ferramenta aceita o argumento `file` para trabalhar num `.dbml` diferente d
 | `create_sequence` | Cria uma sequence, opcionalmente dona de uma coluna. |
 | `create_role` | Cria uma role (grupo de permissões). |
 | `set_permissions` | GRANT e REVOKE por tabela ou para o schema inteiro. |
+| `set_sql_block` | Grava SQL personalizado antes ou depois de uma tabela, ou no início ou fim do script. |
 | `set_partitioning` | Particiona por range, list ou hash, ou tira o particionamento. |
 | `apply_operations` | Várias operações de uma vez, tudo ou nada. |
 | `dbml_write` | Troca o texto inteiro. Recusa DBML com erro de sintaxe. |

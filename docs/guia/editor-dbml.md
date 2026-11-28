@@ -47,12 +47,12 @@ Uma IA na IDE (pelo [MCP](../mcp/index.md)), o [terminal](../cli/index.md) ou ou
 - **sem alterações não salvas no app:** recarrega sozinho e avisa; ++ctrl+z++ volta ao que estava;
 - **com alterações não salvas:** pergunta se carrega a versão do arquivo ou mantém a sua. Mesmo carregando, o que você tinha continua no desfazer.
 
-## Propriedades de um banco
+## Propriedades físicas
 
-Opções físicas de um banco vão entre colchetes, com o prefixo dele. Cada banco usa as suas e ignora as dos outros, e o arquivo continua válido em qualquer leitor de DBML.
+Opções físicas vão entre colchetes. As que existem em mais de um banco têm nome neutro (`cluster_by`, `collate`, `tablespace`, `fillfactor`, `interval`) e cada banco as escreve do seu jeito; onde o banco não tem, um aviso diz que ficam fora do DDL. As de um banco só levam o prefixo dele. O arquivo continua válido em qualquer leitor de DBML.
 
 ```dbml
-Table dw.fato_venda [snowflake_cluster_by: 'data_venda', postgres_fillfactor: 90] {
+Table dw.fato_venda [cluster_by: 'data_venda', fillfactor: 90] {
   id bigint [pk]
   data_venda date [not null]
 }
@@ -60,10 +60,12 @@ Table dw.fato_venda [snowflake_cluster_by: 'data_venda', postgres_fillfactor: 90
 
 | Prefixo | Exemplos |
 |---|---|
-| `postgres_` | `postgres_tablespace`, `postgres_unlogged`, `postgres_fillfactor` |
-| `sqlserver_` | `sqlserver_filegroup`, `sqlserver_data_compression` |
-| `snowflake_` | `snowflake_cluster_by`, `snowflake_transient` |
+| `postgres_` | `postgres_unlogged` |
+| `sqlserver_` | `sqlserver_data_compression`, `sqlserver_clustered_pk` |
+| `snowflake_` | `snowflake_transient`, `snowflake_data_retention_days` |
 | `mysql_` | `mysql_engine`, `mysql_charset`, `mysql_row_format` |
-| `oracle_` | `oracle_tablespace`, `oracle_compress` |
+| `oracle_` | `oracle_compress`, `oracle_blockchain` |
+
+Os nomes antigos com prefixo (`snowflake_cluster_by`, `sqlserver_filegroup`, `postgres_collate`...) continuam valendo; ao editar a tabela, o Kimball grava o nome neutro.
 
 O autocompletar do editor mostra a lista completa. A sintaxe inteira está na [referência de DBML](../referencia/dbml.md).

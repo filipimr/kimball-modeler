@@ -1,0 +1,77 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://kimball-modeler.pages.dev/docs/assets/migration-report.schema.json",
+  "title": "Relatório de migração do Kimball (kimball diff/alter --json)",
+  "description": "Versão 1 do formato. Campos novos podem entrar sem mudar a versão; renomear ou tirar um campo sobe schema_version.",
+  "type": "object",
+  "required": ["schema_version", "command", "target", "transactional", "summary", "steps", "skipped", "warnings"],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": { "type": "integer", "const": 1 },
+    "command": { "type": "string", "enum": ["diff", "alter", "migration"] },
+    "target": {
+      "type": "object",
+      "required": ["dialect", "name", "version"],
+      "additionalProperties": false,
+      "properties": {
+        "dialect": { "type": "string", "description": "id do dialeto (postgres, sqlserver, snowflake, mysql, oracle...)" },
+        "name": { "type": "string" },
+        "version": { "type": "string" }
+      }
+    },
+    "transactional": { "type": "boolean", "description": "o script roda numa transação (o banco tem DDL transacional)" },
+    "summary": {
+      "type": "object",
+      "required": ["steps", "direct", "rebuild", "unsupported", "destructive", "blocked", "data_loss", "rewrites_table"],
+      "additionalProperties": false,
+      "properties": {
+        "steps": { "type": "integer" },
+        "direct": { "type": "integer" },
+        "rebuild": { "type": "integer" },
+        "unsupported": { "type": "integer" },
+        "destructive": { "type": "integer" },
+        "blocked": { "type": "integer", "description": "destrutivos fora do kimball.allow" },
+        "data_loss": { "type": "integer", "description": "passos que apagam dado com certeza" },
+        "rewrites_table": { "type": "integer" }
+      }
+    },
+    "steps": { "type": "array", "items": { "$ref": "#/$defs/step" } },
+    "skipped": { "type": "array", "items": { "type": "string" } },
+    "warnings": { "type": "array", "items": { "type": "string" } }
+  },
+  "$defs": {
+    "step": {
+      "type": "object",
+      "required": ["number", "id", "kind", "change", "object_type", "object", "description", "statements", "destructive", "allowed", "warnings", "risk"],
+      "additionalProperties": false,
+      "properties": {
+        "number": { "type": "integer", "description": "posição no script (o número do comentário)" },
+        "id": { "type": "string", "description": "<change> <object>, estável entre execuções; é o que o kimball.allow lista" },
+        "kind": { "type": "string", "enum": ["Direct", "Rebuild", "Unsupported"] },
+        "change": { "type": "string", "description": "tipo da mudança em snake_case (drop_column, add_index...)" },
+        "object_type": {
+          "type": "string",
+          "enum": ["schema", "table", "column", "primary_key", "unique", "index", "check", "foreign_key", "enum", "sequence", "domain", "partition", "role", "grant", "sql_block"]
+        },
+        "object": { "type": "string", "description": "nome qualificado (schema.tabela.coluna...)" },
+        "description": { "type": "string" },
+        "statements": { "type": "array", "items": { "type": "string" } },
+        "destructive": { "type": "boolean" },
+        "allowed": { "type": "boolean", "description": "destrutivo aprovado no kimball.allow" },
+        "warnings": { "type": "array", "items": { "type": "string" } },
+        "risk": { "$ref": "#/$defs/risk" }
+      }
+    },
+    "risk": {
+      "type": "object",
+      "required": ["data_loss", "rewrites_table", "locks", "transactional"],
+      "additionalProperties": false,
+      "properties": {
+        "data_loss": { "type": "string", "enum": ["none", "possible", "certain"] },
+        "rewrites_table": { "type": "boolean", "description": "reescreve todas as linhas da tabela" },
+        "locks": { "type": "string", "enum": ["none", "writes", "reads_and_writes"], "description": "o que fica esperando na tabela enquanto o passo roda" },
+        "transactional": { "type": "boolean", "description": "volta junto com o resto se um passo seguinte falhar" }
+      }
+    }
+  }
+}

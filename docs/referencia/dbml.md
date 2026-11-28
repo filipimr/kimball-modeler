@@ -96,14 +96,25 @@ Os recursos maiores têm página própria, com exemplos:
 | Índices avançados | `where`, `include`, `order`, `collate`, `opclass`, `concurrently` | [Valores de coluna e índices](../avancado/colunas-e-indices.md) |
 | Particionamento | `partition_by`, `partitions` | [Particionamento](../avancado/particionamento.md) |
 | Roles e permissões | `Note nome [role: true]`, `grants` | [Roles e permissões](../avancado/roles-e-permissoes.md) |
+| SQL personalizado | `Note nome [sql: 'after', object: 'schema.tabela']` | [SQL personalizado](../avancado/sql-personalizado.md) |
 | Stubs | `ddl: false` | [Tabelas stub e código por objeto](../avancado/stubs-e-codigo.md) |
 
-## Opções físicas por banco
+## Opções físicas
 
-Opções que só existem num banco levam o prefixo dele. Cada banco usa as suas e ignora as dos outros, então o mesmo arquivo serve para todos.
+Opções que existem em mais de um banco têm nome neutro, e cada banco as escreve do seu jeito:
+
+| Propriedade | Onde | Como sai |
+|---|---|---|
+| `cluster_by` | tabela | `CLUSTER BY (...)` no Snowflake; aviso nos outros |
+| `collate` | coluna (e tabela no MySQL) | `COLLATE nome`, com o nome do próprio banco |
+| `tablespace` | tabela e índice | `TABLESPACE x` (PostgreSQL, Oracle, MySQL), `ON [x]` (SQL Server) |
+| `fillfactor` | tabela, índice e chave primária | `WITH (fillfactor = N)`, `PCTFREE` no Oracle |
+| `interval` | tabela com partição range | `INTERVAL (...)` no Oracle; nos outros, aviso de que as próximas partições precisam ser criadas |
+
+Opções que só existem num banco levam o prefixo dele. Cada banco usa as suas e ignora as dos outros, então o mesmo arquivo serve para todos. Os nomes antigos com prefixo das opções neutras continuam sendo lidos.
 
 ```dbml
-Table vendas.pedido [snowflake_cluster_by: 'criado_em', mysql_engine: 'InnoDB'] {
+Table vendas.pedido [cluster_by: 'criado_em', mysql_engine: 'InnoDB'] {
   id bigint [pk]
   criado_em timestamp
 }
@@ -111,11 +122,11 @@ Table vendas.pedido [snowflake_cluster_by: 'criado_em', mysql_engine: 'InnoDB'] 
 
 | Banco | Propriedades |
 |---|---|
-| PostgreSQL | `postgres_tablespace`, `postgres_unlogged`, `postgres_fillfactor`, `postgres_where` e `postgres_include` (índice), `postgres_collate` (coluna) |
-| SQL Server | `sqlserver_filegroup`, `sqlserver_data_compression`, `sqlserver_clustered_pk`, `sqlserver_include`, `sqlserver_where` e `sqlserver_filegroup_index` (índice), `sqlserver_collate` (coluna) |
-| Snowflake | `snowflake_cluster_by`, `snowflake_transient`, `snowflake_data_retention_days`, `snowflake_change_tracking`, `snowflake_collate` (coluna) |
-| MySQL | `mysql_engine`, `mysql_charset`, `mysql_collation`, `mysql_row_format`, `mysql_auto_increment`, `mysql_collate` (coluna) |
-| Oracle | `oracle_tablespace`, `oracle_compress`, `oracle_blockchain`, `oracle_immutable`, `oracle_hashing`, `oracle_no_drop_days`, `oracle_no_delete_days` |
+| PostgreSQL | `postgres_unlogged`, `postgres_where` e `postgres_include` (índice) |
+| SQL Server | `sqlserver_data_compression`, `sqlserver_clustered_pk`, `sqlserver_include` e `sqlserver_where` (índice) |
+| Snowflake | `snowflake_transient`, `snowflake_data_retention_days`, `snowflake_change_tracking` |
+| MySQL | `mysql_engine`, `mysql_charset`, `mysql_row_format`, `mysql_auto_increment` |
+| Oracle | `oracle_compress`, `oracle_blockchain`, `oracle_immutable`, `oracle_hashing`, `oracle_no_drop_days`, `oracle_no_delete_days` |
 
 O autocompletar do editor (++ctrl+space++) sugere as propriedades do banco de destino. No terminal, `kimball dialects` lista o que cada banco suporta.
 

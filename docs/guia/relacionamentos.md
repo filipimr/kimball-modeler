@@ -31,7 +31,7 @@ Ref produto_fk: vendas.pedido_produto.sku_produto > vendas.produto.sku [propagat
 
 ## Ações padrão
 
-Relações novas usam ON UPDATE CASCADE. Ao apagar, a FK obrigatória usa ON DELETE RESTRICT e a opcional, SET NULL. Troque o padrão em **Configurações** › Ações das FKs novas, ou fixe no projeto:
+Relações novas usam ON UPDATE CASCADE. Ao apagar, a FK obrigatória usa ON DELETE RESTRICT e a opcional, SET NULL. O padrão segue o banco do projeto: no Oracle, que não tem ON UPDATE, a relação nasce sem ele; no SQL Server, que recusa cascata em ciclo, autorrelacionamento e cascata por dois caminhos nascem com NO ACTION, e um aviso explica o motivo. Troque o padrão em **Configurações** › Ações das FKs novas, ou fixe no projeto:
 
 ```dbml
 Project loja {

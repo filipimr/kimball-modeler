@@ -41,7 +41,7 @@ A tabela selecionada ganha borda laranja e, logo acima, uma barra:
 
 ## Propriedades
 
-**Mais** › propriedades abre uma folha à direita com o que não cabe no desenho: default, check, comentário, opções do banco, índices, [valor da coluna](../avancado/colunas-e-indices.md), [particionamento](../avancado/particionamento.md) e [permissões](../avancado/roles-e-permissoes.md).
+**Mais** › propriedades abre uma folha à direita com o que não cabe no desenho: default, check, comentário, opções do banco, índices, [valor da coluna](../avancado/colunas-e-indices.md), [particionamento](../avancado/particionamento.md), [permissões](../avancado/roles-e-permissoes.md) e [SQL personalizado](../avancado/sql-personalizado.md).
 
 ### Chave primária e UNIQUE
 

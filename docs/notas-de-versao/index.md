@@ -4,6 +4,7 @@ Tudo o que mudou em cada versão do Kimball Modeler: recursos novos, correções
 
 | Versão | Data | Tipo | Resumo |
 | --- | --- | --- | --- |
+| [0.5.0](0.5.0.md) | 28/11/2026 | Menor | O dia a dia do DBA: presets da comparação no projeto, `kimball drift` contra o PostgreSQL, diagrama do que mudou e dicionário de dados pelo terminal |
 | [0.4.0](0.4.0.md) | 28/11/2026 | Menor | Kimball no pipeline: relatório JSON com risco por passo, `--fail-on-destructive`, migração para Flyway/Liquibase/sqitch/dbmate; SQL personalizado, opções físicas neutras e expressões traduzidas entre bancos |
 | [0.2.1](0.2.1.md) | 28/11/2026 | Correção | Script de alteração sem passos falsos e em transação; DDL válido em SQL Server, MySQL, Oracle e Snowflake; erros antes do banco |
 | [0.2.0](0.2.0.md) | 26/11/2026 | Menor | Telemetria anônima de uso (pode ser desligada); Exportar no modo DBML e com o Assistente aberto; botão do Assistente |

@@ -1,6 +1,6 @@
 # Relatório da migração
 
-`kimball diff --json`, `kimball alter --json` e `kimball migration --json` descrevem cada passo da migração num JSON estável, feito para o pipeline decidir sem ler texto: o que o passo apaga, se reescreve a tabela, o que fica bloqueado enquanto ele roda e se ele volta atrás junto com o resto.
+`kimball diff --json`, `kimball alter --json`, `kimball migration --json` e `kimball drift --json` descrevem cada passo da migração num JSON estável, feito para o pipeline decidir sem ler texto: o que o passo apaga, se reescreve a tabela, o que fica bloqueado enquanto ele roda e se ele volta atrás junto com o resto.
 
 O formato tem versão (`schema_version`). Campos novos podem entrar sem mudar a versão; renomear ou tirar um campo sobe a versão. O JSON Schema está em [migration-report.schema.json](../assets/migration-report.schema.json).
 

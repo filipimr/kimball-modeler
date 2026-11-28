@@ -8,7 +8,7 @@
   "additionalProperties": false,
   "properties": {
     "schema_version": { "type": "integer", "const": 1 },
-    "command": { "type": "string", "enum": ["diff", "alter", "migration"] },
+    "command": { "type": "string", "enum": ["diff", "alter", "migration", "drift"] },
     "target": {
       "type": "object",
       "required": ["dialect", "name", "version"],

@@ -258,10 +258,13 @@ kimball testdata vendas.dbml --rows 100 -o dados.sql
 
 | Comando | O que faz |
 |---|---|
-| `kimball diff <antes.dbml> <depois.dbml> [--dialect ID] [--target-version V] [--json] [--fail-on-destructive] [--allow arquivo]` | Diferenças entre duas versões do modelo, com o plano de ALTER. |
+| `kimball diff <antes.dbml> <depois.dbml> [--dialect ID] [--target-version V] [--preset NOME] [--json] [--fail-on-destructive] [--allow arquivo]` | Diferenças entre duas versões do modelo, com o plano de ALTER. |
 | `kimball diff <modelo.dbml> --base <revisão git> [...]` | O mesmo, com o "antes" lido do git (por exemplo, `origin/main`). |
 | `kimball alter <banco.sql> <modelo.dbml> [--dialect ID] [--preset desenvolvimento\|homologacao\|producao] [-o saida.sql] [--json] [--fail-on-destructive]` | Script de alteração que leva o banco ao modelo. |
-| `kimball migration <modelo.dbml> --base <revisão> \| --from <antes.dbml> --tool flyway\|liquibase\|sqitch\|dbmate -o pasta [--name N] [--version V]` | A migração no formato da ferramenta do time, com o script de volta. |
+| `kimball migration <modelo.dbml> --base <revisão> \| --from <antes.dbml> --tool flyway\|liquibase\|sqitch\|dbmate -o pasta [--name N] [--version V] [--preset NOME]` | A migração no formato da ferramenta do time, com o script de volta. |
+| `kimball drift <modelo.dbml> --conn postgres://usuario@servidor/banco [--json] [-o saida.sql] [--fail-on-drift] [--preset NOME]` | O banco mudou fora do modelo? Lê só o catálogo (PostgreSQL). |
+| `kimball export-diagram <modelo.dbml> [--format svg\|mermaid] [--changed-since <revisão git> \| --from <antes.dbml>] [-o saida]` | O diagrama inteiro ou só o que mudou, com novo, alterado e removido marcados. |
+| `kimball dict <modelo.dbml> [--format md\|html] [-o saida]` | Dicionário de dados em Markdown ou HTML. |
 | `kimball import <script.sql...\|modelo.pdm\|planilha.xlsx\|.csv> [--dialect ID] [-o modelo.dbml]` | Engenharia reversa para DBML. |
 
 ### diff
@@ -276,6 +279,8 @@ Com `--fail-on-destructive`, sai com `3` se algum passo destrutivo não estiver 
 kimball diff v1.dbml v2.dbml --dialect postgres
 kimball diff modelo/vendas.dbml --base origin/main --json --fail-on-destructive
 ```
+
+Com `--preset NOME`, o `diff` segue as regras de um preset, embutido ou do projeto (veja [alter](#alter)).
 
 ### alter
 
@@ -309,6 +314,49 @@ Grava a mudança do modelo como uma migração da ferramenta que o time já usa.
 kimball migration modelo/vendas.dbml --base origin/main --tool flyway -o db/migration --name inclui_pedido
 kimball migration vendas.dbml --from v1.dbml --tool sqitch -o sqitch/
 ```
+
+Com `--preset NOME`, a ida segue o preset; a volta só herda o que ele ignora (comentários e propriedades
+físicas), para desfazer tudo o que a ida fez.
+
+### drift
+
+Compara o catálogo de um PostgreSQL com o modelo e mostra o que mudou fora dele, como um hotfix aplicado à mão.
+Só lê: a sessão é somente leitura e nada roda no servidor.
+
+```bash
+export KIMBALL_DB_URL='postgres://leitura@db.interno:5432/vendas?sslmode=require'
+export KIMBALL_DB_PASSWORD="$SEGREDO_DO_CI"
+kimball drift modelo/vendas.dbml --json --fail-on-drift > drift.json
+```
+
+- A senha vem da URL, de `KIMBALL_DB_PASSWORD`, de `PGPASSWORD` ou do cofre do sistema (onde o app a salvou). Nunca de arquivo.
+- Lê só os schemas do modelo; `?schemas=a,b` na URL escolhe outros.
+- Sai com `0` mesmo com drift (o relatório é o resultado); com `--fail-on-drift`, `1` quando o banco difere. `2` quando a conexão falha.
+- O relatório é o mesmo do `diff`, com `"command": "drift"` ([Relatório da migração](relatorio.md)).
+- Outros bancos ainda não têm conexão: extraia o script do banco e use [alter](#alter).
+
+Use um usuário só com permissão de leitura no catálogo: o Kimball não precisa de mais.
+
+### export-diagram
+
+Desenha o diagrama em SVG ou Mermaid. Com `--changed-since`, mostra só o que mudou desde uma revisão do git, e as tabelas ligadas a isso, com `(novo)`, `(alterado)` e `(removido)` marcados:
+
+```bash
+kimball export-diagram modelo/vendas.dbml --changed-since origin/main --format mermaid > mudou.mmd
+kimball export-diagram modelo/vendas.dbml -o diagrama.svg
+```
+
+O Mermaid aparece desenhado num comentário de pull request no GitHub, no GitLab e no Azure DevOps. O SVG segue o tema claro ou escuro de quem abre e usa as posições salvas no `.layout.json`. PNG e PDF saem pelo app, em **Exportar → Diagrama**.
+
+### dict
+
+Escreve o dicionário de dados: cada tabela com colunas, tipos, chaves, nulos, padrões e descrições, os índices e checks, os relacionamentos e os enums.
+
+```bash
+kimball dict modelo/vendas.dbml --format html -o dicionario.html
+```
+
+`--format md` (o padrão) gera Markdown, bom para versionar ao lado do modelo. A planilha `.xlsx` e o Word saem pelo app.
 
 ### import
 

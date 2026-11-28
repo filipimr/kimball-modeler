@@ -52,7 +52,12 @@ Escolha um preset na folha, ou ajuste as opções:
 | **homologação** | só colunas e constraints são apagadas |
 | **produção** | nada é apagado (bom para modelo parcial contra o banco inteiro) |
 
-Opções: ignorar comentários, ignorar propriedades físicas, o que fazer com o que falta no modelo, DROP em cascata e a versão do banco. **Salvar como…**, **Renomear**, **Excluir** e **Restaurar padrão** cuidam dos seus presets, que ficam em `modelo.presets.json`, ao lado do modelo.
+Opções: ignorar comentários, ignorar propriedades físicas, o que fazer com o que falta no modelo, DROP em cascata (só nos bancos que têm), **Manter permissões do banco** (não revoga o que o banco concede e o modelo não lista), **Proteger dados** (blocos de SQL personalizado com DROP, TRUNCATE ou DELETE/UPDATE sem WHERE ficam fora) e a versão do banco. O preset **produção** já liga as duas proteções.
+
+**Salvar como…**, **Renomear**, **Excluir** e **Restaurar padrão** cuidam dos presets do projeto, gravados em `modelo.presets.json`, ao lado do modelo. Versione esse arquivo no git: o time, o terminal e o pipeline passam a usar os mesmos presets. Salve o modelo antes de criar um preset. O Kimball lembra o último preset usado e abre a próxima comparação com ele.
+
+!!! note "Presets de versões anteriores"
+    Até a 0.4.0, os presets ficavam só no computador. Eles continuam aparecendo em **Deste computador**; escolha um e clique em **Levar para o projeto** para gravá-lo em `modelo.presets.json`.
 
 ## Pelo terminal
 
@@ -78,4 +83,4 @@ ALTER TABLE cliente ADD COLUMN email varchar(254);
 ALTER TABLE cliente DROP COLUMN fax CASCADE;
 ```
 
-Com `--preset producao`, o `DROP COLUMN` não sai. Para comparar duas versões do modelo, use `kimball diff antes.dbml depois.dbml` (com `--json` para CI). Veja [Comandos](../cli/comandos.md).
+Com `--preset producao`, o `DROP COLUMN` não sai. `--preset` também vale em `kimball diff` e `kimball migration`, com os presets do projeto; um `modelo.presets.json` inválido para o comando com código 2, em vez de cair no padrão. Para comparar duas versões do modelo, use `kimball diff antes.dbml depois.dbml` (com `--json` para CI). Veja [Comandos](../cli/comandos.md).

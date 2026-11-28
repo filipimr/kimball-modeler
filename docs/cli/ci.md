@@ -194,6 +194,9 @@ O resultado fica na pasta `kimball-saida`: `validacao.json`, `criar.sql`, `relat
 
 ## Variações úteis
 
+- **Diagrama no comentário do PR:** `kimball export-diagram modelo.dbml --changed-since origin/main --format mermaid` gera um bloco Mermaid com o que mudou; ponha-o entre ```` ```mermaid ```` no comentário. Veja [export-diagram](comandos.md#export-diagram).
+- **Dicionário versionado:** `kimball dict modelo.dbml -o docs/dicionario.md` num passo do merge mantém o dicionário em dia.
+- **Drift agendado:** um job diário com `kimball drift modelo.dbml --json --fail-on-drift`, a URL e a senha em segredos do CI, avisa quando alguém alterou o banco fora do modelo. Veja [drift](comandos.md#drift).
 - **Outro banco de destino:** acrescente `--dialect sqlserver --target-version 2022` aos comandos.
 - **Outra ferramenta:** `-Ferramenta liquibase`, `sqitch` ou `dbmate`. Veja [migration](comandos.md#migration).
 - **Script de alteração contra o banco real:** com o DDL atual do banco salvo em arquivo, `kimball alter banco.sql modelo.dbml --preset producao --json -o alteracao.sql --fail-on-destructive`.

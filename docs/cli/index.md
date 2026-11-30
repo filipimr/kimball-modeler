@@ -71,7 +71,7 @@ A saída lista todos os comandos e opções.
     kimball add-column vendas.dbml pedido "total:decimal(15,2):nn" --note "Valor total"
     ```
 
-4. Relacione as tabelas, do pai para o filho. A coluna `id_cliente` e a FK são criadas no pedido:
+4. Relacione as tabelas, do pai para o filho. A coluna `cliente_id` e a FK são criadas no pedido:
 
     ```bash
     kimball link vendas.dbml cliente pedido

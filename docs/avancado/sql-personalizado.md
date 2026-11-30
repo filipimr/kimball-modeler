@@ -107,6 +107,61 @@ O bloco vai para o script como foi escrito, com um `;` no fim. O bloco depois da
 
 O bloco `sessao` é só do PostgreSQL, por isso não aparece no SQL Server.
 
+## Dados de carga
+
+Para tabelas de referência (UFs, status, tipos) com IDs fixos, use os dados de carga em vez de INSERTs num bloco SQL: o Kimball sabe a chave de cada linha, roda de novo sem duplicar e compara linha a linha.
+
+Em Propriedades da tabela › **Dados de carga**, cole as linhas em CSV com `;` e cabeçalho. Vazio é NULL, `''` é texto vazio e aspas duplas protegem um `;`. A chave (padrão: a chave primária) precisa ser chave primária ou índice único.
+
+```dbml
+Note uf_carga [seed: 'cadastro.uf', key: 'id'] {
+  '''
+  id;sigla;nome
+  1;SP;São Paulo
+  2;RJ;Rio de Janeiro
+  '''
+}
+```
+
+=== "PostgreSQL"
+
+    ```sql
+    INSERT INTO cadastro.uf (id, sigla, nome) OVERRIDING SYSTEM VALUE VALUES
+        (1, 'SP', 'São Paulo'),
+        (2, 'RJ', 'Rio de Janeiro')
+    ON CONFLICT (id) DO UPDATE SET sigla = EXCLUDED.sigla, nome = EXCLUDED.nome;
+
+    SELECT setval(pg_get_serial_sequence('cadastro.uf', 'id'), (SELECT max(id) FROM cadastro.uf));
+    ```
+
+=== "SQL Server"
+
+    ```sql
+    SET IDENTITY_INSERT cadastro.uf ON;
+    GO
+
+    MERGE INTO cadastro.uf tgt USING (
+        SELECT 1 AS id, N'SP' AS sigla, N'São Paulo' AS nome
+        UNION ALL
+        SELECT 2 AS id, N'RJ' AS sigla, N'Rio de Janeiro' AS nome
+    ) src ON (tgt.id = src.id)
+    WHEN MATCHED THEN UPDATE SET sigla = src.sigla, nome = src.nome
+    WHEN NOT MATCHED THEN INSERT (id, sigla, nome) VALUES (src.id, src.sigla, src.nome);
+    GO
+
+    SET IDENTITY_INSERT cadastro.uf OFF;
+    GO
+    ```
+
+O MySQL usa `ON DUPLICATE KEY UPDATE`, e o Oracle e o Snowflake, `MERGE`. Depois da carga, a identidade avança para depois do maior ID (no Oracle, `START WITH LIMIT VALUE`; no SQL Server e no MySQL é automático). O Snowflake não ajusta a identidade e avisa.
+
+- **Comparar duas versões do modelo** gera só as linhas novas, alteradas e apagadas. Apagar linha é destrutivo e fica fora do preset produção.
+- **Diante de um banco**, os dados do modelo contam como já aplicados, como os blocos SQL. Uma tabela nova recebe todas as linhas.
+- **Tirar os dados do modelo** não apaga nada no banco.
+- **Privacidade:** as linhas nunca vão para a IA. O assistente e as ferramentas MCP veem só o cabeçalho e o número de linhas.
+
+Pelo terminal: `kimball seed modelo.dbml cadastro.uf --file uf.csv`. Pela IA na IDE: `set_seed`.
+
 ## Pelo terminal e pela IA
 
 ```

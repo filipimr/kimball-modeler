@@ -1,6 +1,6 @@
 # Ferramentas MCP
 
-O servidor `kimball mcp` oferece 40 ferramentas, agrupadas abaixo pelo que fazem. Você não precisa chamá-las pelo nome: peça em linguagem natural e a IA escolhe. Esta página serve para saber o que a IA consegue fazer e o que cada modo de trava libera.
+O servidor `kimball mcp` oferece 41 ferramentas, agrupadas abaixo pelo que fazem. Você não precisa chamá-las pelo nome: peça em linguagem natural e a IA escolhe. Esta página serve para saber o que a IA consegue fazer e o que cada modo de trava libera.
 
 Toda ferramenta aceita o argumento `file` para trabalhar num `.dbml` diferente do padrão (com `--locked`, só o arquivo travado).
 
@@ -20,7 +20,7 @@ Toda ferramenta aceita o argumento `file` para trabalhar num `.dbml` diferente d
 | Ferramenta | O que faz |
 |---|---|
 | `new_model` | Cria um `.dbml` novo só com o bloco Project. Não sobrescreve. |
-| `set_project` | Muda o nome do projeto, o banco de destino e a versão. |
+| `set_project` | Muda o nome do projeto, o banco de destino e a versão, e os padrões de nome (`naming`: `fk_column`, `fk_name`, `unique_name`, `assoc_table`, `fk_index`). Sem argumentos, mostra os padrões em vigor. |
 | `create_table` | Cria uma tabela com colunas, descrição e cor. |
 | `set_table_note` | Define ou apaga a descrição de uma tabela. |
 | `rename_table` | Renomeia a tabela e atualiza as referências. |
@@ -41,6 +41,7 @@ Toda ferramenta aceita o argumento `file` para trabalhar num `.dbml` diferente d
 | `create_role` | Cria uma role (grupo de permissões). |
 | `set_permissions` | GRANT e REVOKE por tabela ou para o schema inteiro; com `schema_wide`, a linha da role na matriz do schema (e `future` para as tabelas criadas depois). |
 | `set_sql_block` | Grava SQL personalizado antes ou depois de uma tabela, ou no início ou fim do script. |
+| `set_seed` | Grava os dados de carga de uma tabela (CSV com `;` e cabeçalho, `key`), ou os tira com `remove`. Só escreve: as linhas nunca voltam para a IA, que vê só o cabeçalho e o número de linhas. |
 | `set_partitioning` | Particiona por range, list ou hash, ou tira o particionamento. |
 | `apply_operations` | Várias operações de uma vez, tudo ou nada. |
 | `dbml_write` | Troca o texto inteiro. Recusa DBML com erro de sintaxe. |
@@ -82,7 +83,7 @@ Veja [Skills](skills.md).
 
 | Modo | Ferramentas |
 |---|---|
-| Sem trava | Todas as 39. |
+| Sem trava | Todas as 41. |
 | `--locked` | Todas, menos `new_model`, `dbml_write` e `diff_models`. `import_sql` funciona, mas sem `save_as`. |
 | `--locked --read-only` | Só as que não mudam nada: `model_overview`, `table_show`, `object_dependencies`, `dbml_read`, `validate`, `diagram_view`, `generate_ddl`, `test_data`, `alter_script`, `list_dialects`, `dialect_info`, `convert_report` e `read_skill`. |
 

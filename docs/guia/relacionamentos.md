@@ -9,7 +9,7 @@ Selecione a tabela pai e arraste a **alça laranja** até a tabela filha. Ou esc
 | Tecla | Relação | O que nasce |
 |---|---|---|
 | ++1++ | 1:1 | coluna FK na filha |
-| ++2++ | 1:N | coluna FK na filha (ex.: `id_cliente`) |
+| ++2++ | 1:N | coluna FK na filha (ex.: `cliente_id`) |
 | ++3++ | N:N | tabela associativa `many_a_has_many_b`, com as duas FKs |
 
 As colunas criadas por uma relação são **propagadas**: o tipo acompanha a chave do pai, o nome aparece em itálico e elas somem quando a relação é apagada.

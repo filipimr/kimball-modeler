@@ -35,6 +35,20 @@ Table cadastro.cliente {
     );
     ```
 
+=== "Oracle 23ai"
+
+    ```sql
+    CREATE DOMAIN cadastro.email AS VARCHAR2(254 CHAR) NOT NULL CONSTRAINT email_formato CHECK (email LIKE '%@%');
+
+    CREATE TABLE cadastro.cliente (
+        id NUMBER(19) NOT NULL,
+        email DOMAIN cadastro.email,
+        CONSTRAINT cliente_pk PRIMARY KEY (id)
+    );
+    ```
+
+    A regra usa o nome do domínio no lugar de `VALUE`. Só o default muda no lugar (`ALTER DOMAIN`); mudar NOT NULL ou uma regra aparece na comparação como passo sem suporte: crie outro domínio. O Oracle 19c e 21c repetem tipo, default e regras em cada coluna.
+
 === "SQL Server"
 
     ```sql

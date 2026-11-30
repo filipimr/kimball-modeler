@@ -62,8 +62,9 @@ Em Propriedades da tabela, o botão **opções** no índice abre:
 | DESC, NULLS FIRST/LAST | ordem por elemento |
 | collation, classe de operador | por elemento |
 | CONCURRENTLY | cria o índice sem travar a tabela (PostgreSQL) |
+| n (por coluna) | índice por prefixo: só os primeiros n caracteres |
 
-No DBML as opções ficam na linha do índice: `where`, `include`, `order`, `collate`, `opclass` e `concurrently`.
+No DBML as opções ficam na linha do índice: `where`, `include`, `order`, `collate`, `opclass`, `concurrently` e `length`.
 
 ```dbml
 Table vendas.item {
@@ -84,3 +85,22 @@ CREATE INDEX ix_item_ativo ON vendas.item (quantidade) INCLUDE (preco) WHERE ati
 
 !!! warning "Extensão do Kimball"
     Essas opções de índice são próprias do Kimball. Outros leitores de DBML recusam arquivos que as usam. O que o banco de destino não tem aparece como fora do DDL, e o modelo guarda a opção assim mesmo.
+
+### Índice por prefixo
+
+`length: 'coluna n'` indexa só os primeiros n caracteres da coluna. O MySQL exige isso em TEXT e BLOB (erro sem ele) e avisa quando a chave passa de 3072 bytes (no utf8mb4, cada caractere conta 4). Os outros bancos indexam o valor inteiro e mostram uma nota; o índice vale igual.
+
+```dbml
+Table vendas.produto {
+  id bigint [pk]
+  descricao varchar(1000) [not null]
+
+  indexes {
+    descricao [name: 'ix_produto_descricao', length: 'descricao 100']
+  }
+}
+```
+
+```sql title="MySQL 8.4"
+CREATE INDEX ix_produto_descricao ON vendas.produto (descricao(100));
+```

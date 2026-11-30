@@ -57,12 +57,14 @@ Cada comando muda só o trecho afetado do `.dbml`. Comentários e formatação d
 | `kimball grant <arquivo.dbml> <tabela\|schema.*> "privilégios to role" ... [--reset]` | Dá ou revoga permissões. |
 | `kimball grant <arquivo.dbml> <schema.*> "privilégios to role" --schema-wide [--future]` | Permissão no schema inteiro, guardada na role (também nas tabelas futuras com `--future`; `none to role` tira). |
 | `kimball sql <arquivo.dbml> <nome> --position before|after|start|end [--object tabela] (--body "SQL" | --file script.sql) [--run create|change|always] [--dialect ID] [--destructive] | --remove` | Grava SQL personalizado antes ou depois de uma tabela, ou no início ou fim do script. |
+| `kimball seed <arquivo.dbml> <tabela> --file dados.csv [--key a,b] [--name nome] | --remove` | Grava os dados de carga de uma tabela (CSV com `;` e cabeçalho), ou os tira com `--remove`. |
+| `kimball naming <arquivo.dbml> [--fk-column P] [--fk-name P] [--unique-name P] [--assoc-table P] [--fk-index-name P]` | Grava os padrões de nome do projeto. Sem opções, mostra os padrões em vigor e de onde vêm. |
 | `kimball partition <arquivo.dbml> <tabela> --by "range (coluna)" [...]` | Particiona uma tabela, ou tira o particionamento com `--off`. |
 | `kimball apply <arquivo.dbml> <operacoes.json\|-> [--dry-run]` | Aplica várias operações de uma vez, tudo ou nada. |
 
 ### link
 
-O pai é o lado 1, o filho recebe a coluna FK (por exemplo `id_cliente`).
+O pai é o lado 1, o filho recebe a coluna FK (por exemplo `cliente_id`, ou o padrão do projeto: veja [naming](#naming)).
 
 `--kind 1:1|1:N|N:N`
 :   Cardinalidade. O padrão é `1:N`. `N:N` cria a tabela associativa.
@@ -151,6 +153,46 @@ kimball grant vendas.dbml pedido "select, insert to etl with grant option"
 ```bash
 kimball partition vendas.dbml pedido --by "range (emitido_em)" --monthly 2026-01:12 --with-default
 kimball partition vendas.dbml pedido --off
+```
+
+### seed
+
+Grava as linhas fixas de uma tabela de referência (UFs, status, tipos). Veja [Dados de carga](../avancado/sql-personalizado.md#dados-de-carga).
+
+`--file dados.csv`
+:   CSV com `;` e cabeçalho na primeira linha. Vazio é NULL, `''` é texto vazio, aspas duplas protegem um `;`.
+
+`--key a,b`
+:   Colunas que identificam a linha. Padrão: a chave primária. Precisa ser chave primária ou índice único.
+
+`--name nome`
+:   Nome do bloco no DBML. Padrão: `<tabela>_carga`.
+
+`--remove`
+:   Tira os dados de carga da tabela. Não apaga nada no banco.
+
+```bash
+kimball seed vendas.dbml cadastro.uf --file uf.csv
+kimball seed vendas.dbml cadastro.uf --remove
+```
+
+### naming
+
+Grava no bloco `Project` como as relações nomeiam o que criam. Marcadores: `{sc}` coluna da chave do pai, `{st}` tabela pai, `{dt}` tabela filha. `''` tira o padrão do projeto.
+
+| Opção | O que nomeia | Padrão |
+|---|---|---|
+| `--fk-column` | coluna FK | `{st}_{sc}` (`cliente_id`) |
+| `--fk-name` | constraint FK | `{st}_fk` |
+| `--unique-name` | UNIQUE do 1:1 | `{dt}_uq` |
+| `--assoc-table` | tabela N:N | `many_{st}_has_many_{dt}` |
+| `--fk-index-name` | índice da FK | `{st}_idx` |
+
+Sem padrão no projeto vale o que as FKs do modelo já seguem (um modelo com `id_cliente` continua nele), depois as Configurações do app, depois o padrão da tabela. Nada já criado é renomeado.
+
+```bash
+kimball naming vendas.dbml
+kimball naming vendas.dbml --fk-column '{st}_{sc}' --fk-name '{st}_fk'
 ```
 
 ### apply

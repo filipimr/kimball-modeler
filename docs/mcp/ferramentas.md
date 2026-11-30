@@ -39,7 +39,7 @@ Toda ferramenta aceita o argumento `file` para trabalhar num `.dbml` diferente d
 | `create_domain` | Cria um domínio: tipo base, NOT NULL, default e regras com `VALUE`. |
 | `create_sequence` | Cria uma sequence, opcionalmente dona de uma coluna. |
 | `create_role` | Cria uma role (grupo de permissões). |
-| `set_permissions` | GRANT e REVOKE por tabela ou para o schema inteiro. |
+| `set_permissions` | GRANT e REVOKE por tabela ou para o schema inteiro; com `schema_wide`, a linha da role na matriz do schema (e `future` para as tabelas criadas depois). |
 | `set_sql_block` | Grava SQL personalizado antes ou depois de uma tabela, ou no início ou fim do script. |
 | `set_partitioning` | Particiona por range, list ou hash, ou tira o particionamento. |
 | `apply_operations` | Várias operações de uma vez, tudo ou nada. |

@@ -48,13 +48,14 @@ Cada comando muda só o trecho afetado do `.dbml`. Comentários e formatação d
 | `kimball rename-table <arquivo.dbml> <tabela> <novo_nome>` | Renomeia a tabela e atualiza as referências. |
 | `kimball drop-table <arquivo.dbml> <tabela>` | Remove a tabela e os relacionamentos dela. |
 | `kimball link <arquivo.dbml> <pai> <filho> [--kind 1:1\|1:N\|N:N] [--optional] [--logical] [--fk-index MÉTODO\|none]` | Relaciona pai e filho e cria a coluna FK no filho. |
-| `kimball deps <arquivo.dbml> <objeto> [--transitive]` | Quem usa o objeto e do que ele precisa. |
+| `kimball deps <arquivo.dbml> <objeto> [--transitive]` | Quem usa o objeto (FKs, índices, blocos SQL, roles com permissão) e do que ele precisa. Aceita `role:nome` e `sql:bloco`. |
 | `kimball set-ddl <arquivo.dbml> <objeto> on\|off [--dependents]` | Liga ou desliga a DDL de um objeto (stub). |
 | `kimball detach-rel <arquivo.dbml> <nome-da-FK\|número>` | Converte uma relação propagada em FK manual. |
 | `kimball add-domain <arquivo.dbml> <schema.nome> --type <tipo> [--not-null] [--default V] [--rule nome=regra ...] [--note T]` | Cria um domínio. |
 | `kimball add-sequence <arquivo.dbml> <schema.nome> [--type bigint] [--start N] [--increment N] [--owned-by tabela.coluna] [--note T]` | Cria uma sequence. |
 | `kimball add-role <arquivo.dbml> <nome> [--login] [--member-of a,b] [--note T]` | Cria uma role (grupo de permissões). |
 | `kimball grant <arquivo.dbml> <tabela\|schema.*> "privilégios to role" ... [--reset]` | Dá ou revoga permissões. |
+| `kimball grant <arquivo.dbml> <schema.*> "privilégios to role" --schema-wide [--future]` | Permissão no schema inteiro, guardada na role (também nas tabelas futuras com `--future`; `none to role` tira). |
 | `kimball sql <arquivo.dbml> <nome> --position before|after|start|end [--object tabela] (--body "SQL" | --file script.sql) [--run create|change|always] [--dialect ID] [--destructive] | --remove` | Grava SQL personalizado antes ou depois de uma tabela, ou no início ou fim do script. |
 | `kimball partition <arquivo.dbml> <tabela> --by "range (coluna)" [...]` | Particiona uma tabela, ou tira o particionamento com `--off`. |
 | `kimball apply <arquivo.dbml> <operacoes.json\|-> [--dry-run]` | Aplica várias operações de uma vez, tudo ou nada. |
@@ -123,6 +124,7 @@ Cada texto tem a forma `"privilégios to role"`, com `with grant option` opciona
 
 ```bash
 kimball grant vendas.dbml "vendas.*" "select to bi_reader"
+kimball grant vendas.dbml "vendas.*" "select to bi_reader" --schema-wide --future
 kimball grant vendas.dbml pedido "select, insert to etl with grant option"
 ```
 

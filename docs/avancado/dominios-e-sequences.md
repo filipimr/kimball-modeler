@@ -67,7 +67,7 @@ Table cadastro.cliente {
 1. ++ctrl+k++ › **Nova sequence**, ou **+ sequence** nas Propriedades do projeto (sem nada selecionado).
 2. Preencha início, passo, mínimo, máximo, cache, ciclo, tipo e a coluna dona. Se a coluna dona sair, a sequence sai junto.
 
-Sequences não aparecem no canvas. Numa coluna com autoincremento, o botão **INC** troca por uma sequence própria; numa coluna que usa sequence, **SEQ** volta para autoincremento (a sequence antiga fica no modelo).
+Sequences não aparecem no canvas. Numa coluna com autoincremento, o botão **INC** troca por uma sequence própria, que começa e avança como a identidade (o botão não aparece onde o banco não tem sequences, como no MySQL); numa coluna que usa sequence, **SEQ** volta para autoincremento (a sequence antiga fica no modelo).
 
 ```dbml
 Table vendas.pedido {

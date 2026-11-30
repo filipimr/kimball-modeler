@@ -51,7 +51,7 @@
         "change": { "type": "string", "description": "tipo da mudança em snake_case (drop_column, add_index...)" },
         "object_type": {
           "type": "string",
-          "enum": ["schema", "table", "column", "primary_key", "unique", "index", "check", "foreign_key", "enum", "sequence", "domain", "partition", "role", "grant", "sql_block"]
+          "enum": ["schema", "table", "column", "primary_key", "unique", "index", "check", "foreign_key", "enum", "sequence", "domain", "partition", "role", "grant", "schema_grant", "sql_block"]
         },
         "object": { "type": "string", "description": "nome qualificado (schema.tabela.coluna...)" },
         "description": { "type": "string" },

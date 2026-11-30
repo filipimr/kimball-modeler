@@ -20,10 +20,34 @@ ligada/desligada
 
 Também vale escrever um revoke, como `revoke delete from public`.
 
+## Permissões no schema inteiro
+
+Logo abaixo das permissões da tabela fica a **matriz do schema**: uma linha por role e uma coluna por privilégio. Marcar `select` para `bi_reader` dá leitura em todas as tabelas do schema. A coluna **futuras** estende a permissão às tabelas criadas depois, o que poupa um GRANT a cada tabela nova do data warehouse.
+
+Cada clique é um passo que o ++ctrl+z++ desfaz. Pelo terminal:
+
+```bash
+kimball grant modelo.dbml "dw.*" "select to bi_reader" --schema-wide --future
+kimball grant modelo.dbml "dw.*" "none to bi_reader" --schema-wide      # tira a linha
+```
+
+Cada banco faz do seu jeito:
+
+| Banco | Tabelas de agora | Tabelas futuras |
+|---|---|---|
+| PostgreSQL | `GRANT ... ON ALL TABLES IN SCHEMA` (mais `USAGE` no schema) | `ALTER DEFAULT PRIVILEGES`, para as tabelas criadas pela role que roda o script |
+| Snowflake | `GRANT ... ON ALL TABLES IN SCHEMA ... TO ROLE` | `GRANT ... ON FUTURE TABLES IN SCHEMA` |
+| SQL Server | `GRANT ... ON SCHEMA::dw` | já incluídas no grant do schema |
+| MySQL | `GRANT ... ON dw.*` | já incluídas |
+| Oracle 23ai | `GRANT SELECT ANY TABLE ON SCHEMA dw` | já incluídas |
+| Oracle 19c e 21c | não existe: aviso, e a permissão fica fora do script | aviso |
+
+Na comparação com o banco, revogar segue o preset: **produção** nunca revoga. Roles nunca são apagadas.
+
 ## No DBML
 
 ```dbml
-Note bi_reader [role: true] {
+Note bi_reader [role: true, schema_grants: 'dw: select with future'] {
   'Leitura para o BI'
 }
 
@@ -46,6 +70,8 @@ Roles não têm schema. Em `grants`, as entradas são separadas por `;`:
 | desligada | `off delete to etl_writer` |
 
 `public` vale para todos; `all` são todos os privilégios de tabela do banco.
+
+Na role, `schema_grants` guarda a matriz do schema: `dw: select, insert with future; stg: select`, uma entrada por schema. `with future` inclui as tabelas criadas depois.
 
 ## SQL gerado
 
@@ -88,4 +114,4 @@ Roles não têm schema. Em `grants`, as entradas são separadas por `;`:
 
 ## Dica para data warehouse
 
-Uma role de leitura para o BI em todas as tabelas do schema e uma de escrita para o ETL cobrem a maioria dos casos.
+Uma role de leitura para o BI no schema inteiro, com as tabelas futuras marcadas, e uma de escrita para o ETL cobrem a maioria dos casos.

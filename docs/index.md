@@ -111,6 +111,10 @@ Ref: pedido.id_cliente > cliente.id
 
     ```sql
     -- Destino: SQL Server 2022
+    SET ANSI_NULLS ON;
+    SET QUOTED_IDENTIFIER ON;
+    GO
+
     CREATE TABLE cliente (
         id int IDENTITY(1,1) NOT NULL,
         nome nvarchar(200) NOT NULL,

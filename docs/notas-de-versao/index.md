@@ -4,6 +4,7 @@ Tudo o que mudou em cada versão do Kimball Modeler: recursos novos, correções
 
 | Versão | Data | Tipo | Resumo |
 | --- | --- | --- | --- |
+| [0.8.0](0.8.0.md) | 01/12/2026 | Menor | Documentação conferida com o código em todos os bancos e correção ao acrescentar enum |
 | [0.7.0](0.7.0.md) | 30/11/2026 | Menor | Dados de carga com chave e upsert por banco, padrões de nome no projeto (`cliente_id` em modelos novos), índice por prefixo e domínio nativo no Oracle 23ai |
 | [0.6.0](0.6.0.md) | 30/11/2026 | Menor | Permissões como o DBA trabalha: matriz por schema com tabelas futuras, dependências com SQL, grants e roles, impacto ao apagar coluna ou índice; INC→SEQ com início e passo |
 | [0.5.0](0.5.0.md) | 28/11/2026 | Menor | O dia a dia do DBA: presets da comparação no projeto, `kimball drift` contra o PostgreSQL, diagrama do que mudou e dicionário de dados pelo terminal |

@@ -1,6 +1,6 @@
 # Ferramentas MCP
 
-O servidor `kimball mcp` oferece 41 ferramentas, agrupadas abaixo pelo que fazem. Você não precisa chamá-las pelo nome: peça em linguagem natural e a IA escolhe. Esta página serve para saber o que a IA consegue fazer e o que cada modo de trava libera.
+O servidor `kimball mcp` oferece 47 ferramentas, agrupadas abaixo pelo que fazem. Você não precisa chamá-las pelo nome: peça em linguagem natural e a IA escolhe. Esta página serve para saber o que a IA consegue fazer e o que cada modo de trava libera.
 
 Toda ferramenta aceita o argumento `file` para trabalhar num `.dbml` diferente do padrão (com `--locked`, só o arquivo travado).
 
@@ -32,12 +32,17 @@ Toda ferramenta aceita o argumento `file` para trabalhar num `.dbml` diferente d
 | `link_columns` | Liga colunas que já existem, sem criar colunas. |
 | `delete_relationship` | Remove um relacionamento pelo número mostrado em `model_overview`. |
 | `detach_relationship` | Converte uma relação propagada em FK manual. |
+| `convert_relationship` | Converte uma N:N em tabela comum (mesmo DDL) ou torna uma relação identificadora (a FK entra na chave primária do filho). |
 | `set_ddl_enabled` | Liga ou desliga a DDL de um objeto (stub), opcionalmente também nos dependentes. |
 | `create_enum` | Cria um tipo enumerado. |
 | `add_check` | Acrescenta uma regra CHECK à tabela. |
 | `set_group` | Cria ou atualiza um grupo de tabelas, com cor. |
+| `set_layers` | Camadas do diagrama: lista, cria uma por schema, mostra ou oculta. Só visual: grava no arquivo de layout, nunca no modelo. |
+| `groups_from_schemas` | Um grupo colorido por schema, numa ação só. Tabela que já está em outro grupo fica nele e é listada, a não ser que você peça para mover. |
 | `create_domain` | Cria um domínio: tipo base, NOT NULL, default e regras com `VALUE`. |
 | `create_sequence` | Cria uma sequence, opcionalmente dona de uma coluna. |
+| `create_view` | Cria uma view, ou o corpo dela para um banco (`dialect`). O SQL cita o modelo como `{schema.tabela}`. Não executa nada em banco. |
+| `update_view` | Altera só os campos dados de um corpo da view; `rename` chega a todos os corpos e a quem a cita; `remove` tira o corpo. |
 | `create_role` | Cria uma role (grupo de permissões). |
 | `set_permissions` | GRANT e REVOKE por tabela ou para o schema inteiro; com `schema_wide`, a linha da role na matriz do schema (e `future` para as tabelas criadas depois). |
 | `set_sql_block` | Grava SQL personalizado antes ou depois de uma tabela, ou no início ou fim do script. |
@@ -59,9 +64,10 @@ As edições mudam só o trecho afetado do arquivo. `dbml_write` é a exceção 
 
 | Ferramenta | O que faz |
 |---|---|
-| `diff_models` | Diferenças entre outro `.dbml` (antes) e o modelo (depois). |
-| `alter_script` | Compara o script do banco atual com o modelo e devolve o ALTER. Não executa nada. |
-| `import_sql` | Converte um script DDL em DBML, opcionalmente gravando num arquivo novo (`save_as`). |
+| `diff_models` | Diferenças entre outro `.dbml` ou o modelo numa revisão git (`git_rev`) e o modelo atual; `filter` e `since` comparam só parte. |
+| `model_changelog` | O registro de mudanças do modelo: o que foi criado, alterado, apagado ou renomeado e quando. Só leitura. |
+| `alter_script` | Compara o script do banco atual com o modelo e devolve o ALTER; `filter` e `since` comparam só parte. Não executa nada. |
+| `import_sql` | Converte um script DDL em DBML, opcionalmente gravando num arquivo novo (`save_as`). Com `merge`, importa para o modelo aberto: o que é novo entra, o igual fica e, num nome que já existe, `on_conflict` decide (outro nome, manter ou usar o importado). Filtros: `schemas`, `filter` e `exclude` (`[tipo:]padrão`), `kinds`, `dependencies` e `unknown_as_sql` (o que o leitor não entende vira bloco SQL no fim do script). |
 
 ## Bancos
 

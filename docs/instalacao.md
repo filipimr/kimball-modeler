@@ -9,10 +9,10 @@ O Kimball Modeler é um app desktop. Tudo roda no seu computador, e os modelos f
 | Sistema | Arquivo | Situação |
 |---|---|---|
 | Windows 10 e 11 (64 bits) | `Kimball.Modeler_<versão>_x64-setup.exe` (instalador) ou `Kimball.Modeler_<versão>_x64_en-US.msi` | disponível |
-| Linux | `.AppImage`, `.deb` ou `.rpm` | nas próximas versões |
-| macOS | `.dmg` | nas próximas versões |
+| Linux (x86_64) | `Kimball.Modeler_<versão>_amd64.AppImage`, `.deb` ou `.rpm` | a partir da 0.12.0 |
+| macOS (Apple Silicon e Intel) | — | planejado |
 
-Na mesma página fica o programa de linha de comando `kimball`, que roda a CLI e o servidor MCP. No Windows ele é o arquivo `kimball-x86_64-pc-windows-gnu.exe`. A instalação dele está em [Linha de comando](cli/index.md).
+Na mesma página fica o programa de linha de comando `kimball`, que roda a CLI e o servidor MCP: `kimball-x86_64-pc-windows-gnu.exe` no Windows e `kimball-x86_64-unknown-linux-gnu` no Linux. A instalação dele está em [Linha de comando](cli/index.md).
 
 ## Windows
 
@@ -23,9 +23,15 @@ Na mesma página fica o programa de linha de comando `kimball`, que roda a CLI e
 !!! note "Aviso do SmartScreen"
     O instalador ainda não tem assinatura de código do Windows, então o SmartScreen pode mostrar o aviso "O Windows protegeu o computador". Clique em **Mais informações** e depois em **Executar assim mesmo**. As atualizações automáticas têm outra proteção, descrita abaixo.
 
-## Linux e macOS
+## Linux
 
-Os pacotes para Linux e macOS entram na página de downloads nas próximas versões. No Linux, o app vai precisar do WebKitGTK 4.1, presente no Ubuntu 22.04 ou mais novo, Debian 12 ou mais novo, Fedora 38 ou mais novo e Arch Linux. Os arquivos `.dbml` e `.layout.json` abrem iguais em qualquer sistema.
+O app precisa do WebKitGTK 4.1, presente no Ubuntu 22.04 ou mais novo, Debian 12 ou mais novo, Fedora 38 ou mais novo e Arch Linux.
+
+- **AppImage** (se atualiza sozinho): `chmod +x Kimball.Modeler_<versão>_amd64.AppImage` e abra o arquivo.
+- **.deb** (Ubuntu, Debian): `sudo apt install ./Kimball.Modeler_<versão>_amd64.deb`.
+- **.rpm** (Fedora, RHEL): `sudo dnf install ./Kimball.Modeler-<versão>-1.x86_64.rpm`.
+
+Os arquivos `.dbml` e `.layout.json` abrem iguais em qualquer sistema.
 
 ## Atualizações automáticas
 
@@ -39,7 +45,7 @@ Quando há versão nova, aparece a janela **Nova versão disponível**, com a ve
 Cada atualização é assinada digitalmente. O app confere a assinatura antes de instalar e recusa um arquivo que não bata com a chave do Kimball. Se a atualização automática falhar, a janela oferece **Abrir página da Release** para você baixar o instalador na mão.
 
 !!! tip "Pacotes .deb e .rpm"
-    Quando os pacotes de Linux estiverem disponíveis, quem instalar por `.deb` ou `.rpm` não terá atualização interna: o app avisa que há versão nova e abre a página da Release. O `.AppImage` se atualiza sozinho, como no Windows.
+    Quem instala por `.deb` ou `.rpm` não tem atualização interna: o app avisa que há versão nova e abre a página da Release. O `.AppImage` se atualiza sozinho, como no Windows.
 
 ## Desinstalar
 

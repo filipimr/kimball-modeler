@@ -32,11 +32,36 @@ em todo script
 
 Escolha um banco no bloco e ele só entra no script desse banco. Use isso para comandos que só um banco tem, como `ANALYZE` ou `SET` de sessão no PostgreSQL.
 
+## Citar tabelas no SQL
+
+No corpo do bloco, escreva o nome de uma tabela ou view do modelo entre chaves e o Kimball cuida do resto:
+
+`{vendas.pedido}`
+:   sai com o nome completo e as aspas de cada banco.
+
+`@{vendas.pedido}`
+:   sai como está escrito, sem aspas.
+
+`{name}`
+:   é o nome do próprio bloco.
+
+Renomear a tabela ou trocar o schema dela reescreve o bloco. Assim dá para guardar no modelo o que ele não desenha, como um stream do Snowflake ou um synonym do Oracle:
+
+```dbml
+Note stream_pedidos [sql: 'end', dialect: 'snowflake'] {
+  '''
+  CREATE STREAM {name} ON TABLE {vendas.pedido};
+  '''
+}
+```
+
+Chaves dentro de aspas ou de comentário `--` ficam como estão. Um nome que o modelo não tem também fica, e a validação avisa.
+
 ## Procedures, triggers e blocos BEGIN ... END
 
 Um bloco que começa com `BEGIN`, `DECLARE` ou `CREATE PROCEDURE`, `FUNCTION`, `TRIGGER`, `PACKAGE`, `TYPE` ou `EVENT` tem `;` dentro dele. O Kimball termina esse bloco do jeito que cada banco pede: no Oracle, com uma linha `/` depois; no MySQL, trocando o `DELIMITER` em volta; nos outros, com o `;` do próprio bloco. Use um bloco para cada procedure ou trigger.
 
-Se o bloco for só de um banco, escolha esse banco nele. A validação avisa quando um bloco fica fora do banco de destino, e também no relatório de conversão.
+Se o bloco for só de um banco, escolha esse banco nele. A validação avisa quando um bloco fica fora do banco de destino, e o relatório de conversão o mostra como "não convertido".
 
 ## Comandos que apagam dados
 

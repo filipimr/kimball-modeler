@@ -4,7 +4,7 @@ Com o `kimball` no pipeline, cada pull request que mexe no modelo é conferido a
 
 O `kimball` não se conecta a nenhum banco. Ele gera o script, o relatório e os arquivos de migração; quem aplica é a ferramenta que o time já usa (Flyway, Liquibase, sqitch, dbmate), num passo seguinte do deploy.
 
-Hoje a Release traz o `kimball` só para Windows, então os exemplos usam um runner Windows e PowerShell. Runners Linux entram quando o pacote existir (veja o [roadmap](../referencia/roadmap.md)).
+A Release traz o `kimball` para Windows e para Linux. Os exemplos usam um runner Windows e PowerShell; num runner Linux, baixe o `kimball-x86_64-unknown-linux-gnu` (veja [Linha de comando](index.md)) e rode os mesmos comandos.
 
 ## O que conferir
 

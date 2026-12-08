@@ -62,7 +62,7 @@ title: Visão geral
 
     ---
 
-    Claude Code, Cursor, VS Code com Copilot e outras IDEs editam o modelo por MCP, com 41 ferramentas.
+    Claude Code, Cursor, VS Code com Copilot e outras IDEs editam o modelo por MCP, com 47 ferramentas.
 
     [IA na IDE (MCP)](mcp/index.md)
 

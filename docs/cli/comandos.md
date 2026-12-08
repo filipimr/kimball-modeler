@@ -45,7 +45,8 @@ Cada comando muda só o trecho afetado do `.dbml`. Comentários e formatação d
 | `kimball add-table <arquivo.dbml> <schema.tabela> [colunas ...] [--note T]` | Cria uma tabela, com colunas e descrição opcionais. |
 | `kimball add-column <arquivo.dbml> <tabela> <coluna> [--note T]` | Acrescenta uma coluna. |
 | `kimball drop-column <arquivo.dbml> <tabela> <coluna>` | Remove uma coluna. |
-| `kimball rename-table <arquivo.dbml> <tabela> <novo_nome>` | Renomeia a tabela e atualiza as referências. |
+| `kimball rename-column <arquivo.dbml> <tabela> <coluna> <novo_nome>` | Renomeia a coluna; FKs, índices e dados seguem, e a comparação com o banco gera `RENAME`. |
+| `kimball rename-table <arquivo.dbml> <tabela> <novo_nome>` | Renomeia a tabela e atualiza as referências (`schema.novo_nome` muda de schema). |
 | `kimball drop-table <arquivo.dbml> <tabela>` | Remove a tabela e os relacionamentos dela. |
 | `kimball link <arquivo.dbml> <pai> <filho> [--kind 1:1\|1:N\|N:N] [--optional] [--logical] [--fk-index MÉTODO\|none]` | Relaciona pai e filho e cria a coluna FK no filho. |
 | `kimball deps <arquivo.dbml> <objeto> [--transitive]` | Quem usa o objeto (FKs, índices, blocos SQL, roles com permissão) e do que ele precisa. Aceita `role:nome` e `sql:bloco`. |
@@ -53,6 +54,10 @@ Cada comando muda só o trecho afetado do `.dbml`. Comentários e formatação d
 | `kimball detach-rel <arquivo.dbml> <nome-da-FK\|número>` | Converte uma relação propagada em FK manual. |
 | `kimball add-domain <arquivo.dbml> <schema.nome> --type <tipo> [--not-null] [--default V] [--rule nome=regra ...] [--note T]` | Cria um domínio. |
 | `kimball add-sequence <arquivo.dbml> <schema.nome> [--type bigint] [--start N] [--increment N] [--owned-by tabela.coluna] [--note T]` | Cria uma sequence. |
+| `kimball metadata extract <modelo.dbml> [-o metadados.json]` | Guarda posições, cores, notas, grupos, notas adesivas, blocos SQL, dados de carga, DDL desligado e visões do diagrama num JSON. |
+| `kimball metadata apply <origem.dbml\|metadados.json> <alvo.dbml> [--items ...] [--replace] [--dry-run]` | Devolve esses metadados a um modelo lido de novo do banco, casando pelo nome e pelas renomeações do registro; relata o que ficou sem par. |
+| `kimball changelog <arquivo.dbml> [--since AAAA-MM-DD] [--json] \| --clear` | Mostra ou apaga o registro de mudanças. `--filter [tipo:]padrão` e `--since` também valem em `diff`, `alter`, `migration` e `drift`, comparando só parte do modelo. |
+| `kimball add-view <arquivo.dbml> <schema.nome> (--sql "SELECT ..." \| --file consulta.sql) [--dialect ID] [--materialized\|--not-materialized] [--depends-on a,b] [--note T] [--rename novo] \| --remove` | Cria ou altera uma view (o corpo daquele banco com `--dialect`); `{schema.tabela}` cita o modelo. |
 | `kimball add-role <arquivo.dbml> <nome> [--login] [--member-of a,b] [--note T]` | Cria uma role (grupo de permissões). |
 | `kimball grant <arquivo.dbml> <tabela\|schema.*> "privilégios to role" ... [--reset]` | Dá ou revoga permissões. |
 | `kimball grant <arquivo.dbml> <schema.*> "privilégios to role" --schema-wide [--future]` | Permissão no schema inteiro, guardada na role (também nas tabelas futuras com `--future`; `none to role` tira). |
@@ -116,6 +121,8 @@ Em `--rule`, `VALUE` representa o valor da coluna. A opção pode se repetir.
 kimball add-domain   vendas.dbml cadastro.email --type "varchar(254)" --rule "formato=VALUE LIKE '%@%'"
 kimball add-sequence vendas.dbml vendas.seq_pedido --start 1000 --owned-by vendas.pedido.id
 kimball add-role     vendas.dbml bi_reader --note "Leitura para o BI"
+kimball add-view     vendas.dbml dw.v_pedido --sql "SELECT id, total FROM {vendas.pedido}"
+kimball add-view     vendas.dbml dw.v_pedido --dialect postgres --materialized
 ```
 
 Detalhes em [Domínios e sequences](../avancado/dominios-e-sequences.md) e [Roles e permissões](../avancado/roles-e-permissoes.md). Para SQL personalizado, veja [SQL personalizado](../avancado/sql-personalizado.md).
@@ -304,12 +311,13 @@ kimball testdata vendas.dbml --rows 100 -o dados.sql
 |---|---|
 | `kimball diff <antes.dbml> <depois.dbml> [--dialect ID] [--target-version V] [--preset NOME] [--json] [--fail-on-destructive] [--allow arquivo]` | Diferenças entre duas versões do modelo, com o plano de ALTER. |
 | `kimball diff <modelo.dbml> --base <revisão git> [...]` | O mesmo, com o "antes" lido do git (por exemplo, `origin/main`). |
-| `kimball alter <banco.sql> <modelo.dbml> [--dialect ID] [--preset desenvolvimento\|homologacao\|producao] [-o saida.sql] [--json] [--fail-on-destructive]` | Script de alteração que leva o banco ao modelo. |
+| `kimball alter <banco.sql> <modelo.dbml> [--dialect ID] [--preset desenvolvimento\|homologacao\|producao] [-o saida.sql] [--json] [--fail-on-destructive] [--rename T.C=NOVO] [--rename-table DE=PARA]` | Script de alteração que leva o banco ao modelo. Renomeações registradas viram `RENAME`; `--rename` confirma uma possível renomeação. |
 | `kimball migration <modelo.dbml> --base <revisão> \| --from <antes.dbml> --tool flyway\|liquibase\|sqitch\|dbmate -o pasta [--name N] [--version V] [--preset NOME]` | A migração no formato da ferramenta do time, com o script de volta. |
 | `kimball drift <modelo.dbml> --conn postgres://usuario@servidor/banco [--json] [-o saida.sql] [--fail-on-drift] [--preset NOME]` | O banco mudou fora do modelo? Lê só o catálogo (PostgreSQL). |
 | `kimball export-diagram <modelo.dbml> [--format svg\|mermaid] [--changed-since <revisão git> \| --from <antes.dbml>] [-o saida]` | O diagrama inteiro ou só o que mudou, com novo, alterado e removido marcados. |
 | `kimball dict <modelo.dbml> [--format md\|html] [-o saida]` | Dicionário de dados em Markdown ou HTML. |
 | `kimball import <script.sql...\|modelo.pdm\|planilha.xlsx\|.csv> [--dialect ID] [-o modelo.dbml]` | Engenharia reversa para DBML. |
+| `kimball import <arquivos...> [--schemas a,b] [--filter P] [--exclude P] [--kinds table,view] [--no-deps] [--unknown-as-sql]` | Só parte do script: schemas (com `*` e `?`), `[tipo:]padrão` para incluir ou deixar de fora, tipos; as tabelas que as chaves usam vêm junto (`--no-deps` corta e relata); o que o leitor não entende vira bloco SQL no fim. |
 
 ### diff
 

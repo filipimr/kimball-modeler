@@ -36,9 +36,22 @@ O `kimball` é distribuído na [página de Releases](https://github.com/filipimr
 
     Feche e abra o terminal para o PATH novo valer.
 
-=== "Linux e macOS"
+=== "Linux"
 
-    O programa para Linux e macOS entra nas próximas versões. Acompanhe o [roadmap](../referencia/roadmap.md).
+    1. Baixe o `kimball-x86_64-unknown-linux-gnu` da [Release mais recente](https://github.com/filipimr/kimball-modeler/releases/latest).
+    2. Dê permissão de execução e ponha o arquivo numa pasta do PATH com o nome `kimball`.
+
+    ```bash
+    mkdir -p ~/.local/bin
+    curl -fsSL -o ~/.local/bin/kimball https://github.com/filipimr/kimball-modeler/releases/latest/download/kimball-x86_64-unknown-linux-gnu
+    chmod +x ~/.local/bin/kimball
+    ```
+
+    Na maioria das distribuições, `~/.local/bin` já está no PATH; se não estiver, acrescente-o no `~/.bashrc`.
+
+=== "macOS"
+
+    O programa para macOS entra nas próximas versões. Acompanhe o [roadmap](../referencia/roadmap.md).
 
 Para conferir, rode:
 

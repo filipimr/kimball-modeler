@@ -4,6 +4,7 @@ Tudo o que mudou em cada versão do Kimball Modeler: recursos novos, correções
 
 | Versão | Data | Tipo | Resumo |
 | --- | --- | --- | --- |
+| [0.12.0](0.12.0.md) | 08/12/2026 | Menor | Linux; relacionamentos identificadores; renomeações viram `RENAME`; views com linhagem; grupos e camadas por schema, importar para o modelo aberto e filtros na engenharia reversa |
 | [0.8.1](0.8.1.md) | 01/12/2026 | Correção | Script do SQL Server roda no `sqlcmd` com índice filtrado |
 | [0.8.0](0.8.0.md) | 01/12/2026 | Menor | Documentação conferida com o código em todos os bancos e correção ao acrescentar enum |
 | [0.7.0](0.7.0.md) | 30/11/2026 | Menor | Dados de carga com chave e upsert por banco, padrões de nome no projeto (`cliente_id` em modelos novos), índice por prefixo e domínio nativo no Oracle 23ai |

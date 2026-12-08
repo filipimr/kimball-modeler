@@ -13,19 +13,19 @@ O que já está no app e o que vem a seguir. Os itens planejados não têm data 
 - Importação de scripts SQL/DDL, planilhas e Modelo Físico XML (.pdm), e conexão com PostgreSQL.
 - Comparação com o banco, presets de ambiente e execução numa transação.
 - Exportação de diagramas, dicionário de dados, JSON Schema, XSD e dados de teste.
-- CLI, servidor MCP com 41 ferramentas e 5 skills.
+- CLI, servidor MCP com 47 ferramentas e 5 skills.
 - Assistente de IA com o seu provedor, e Claude Code pela assinatura.
 - Atualização automática assinada.
 
 ## Planejado
 
-- Pacotes para Linux e macOS na página de downloads.
+- Pacotes para macOS na página de downloads.
 - Instaladores do Windows com assinatura de código.
 - Login de conta pelo navegador nos provedores do assistente.
 - Conexão direta com SQL Server, Snowflake, MySQL e Oracle.
 - Novos bancos: BigQuery, Databricks e Redshift.
 - Integração com dbt e ODCS v3.
 - Camadas conceitual, lógica e física.
-- Views, funções, procedures e triggers no modelo.
+- Funções, procedures e triggers no modelo (views chegam na 0.11.0).
 - Dados de carga lidos de um arquivo CSV ao lado do modelo.
 - Padrão de nome escolhido por relacionamento e "Reaplicar padrões" com prévia das renomeações.

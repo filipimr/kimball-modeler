@@ -38,6 +38,22 @@ Passos seguros já vêm marcados. Passos destrutivos (apagam ou recriam objetos)
 | ++j++ / ++k++ | próximo / anterior |
 | ++enter++ | inclui ou tira o passo |
 
+## Renomeações
+
+Renomear uma coluna ou uma tabela no Kimball não apaga nada no banco. Cada renomeação feita pelo app, pelo terminal ou pelo MCP fica registrada em `<modelo>.changelog.jsonl`, ao lado do `.dbml` (o app grava ao salvar). A comparação lê esse arquivo e gera `RENAME`:
+
+| Banco | Coluna | Tabela | Tabela para outro schema |
+|---|---|---|---|
+| PostgreSQL | `RENAME COLUMN` | `RENAME TO` | `SET SCHEMA` |
+| SQL Server | `sp_rename` | `sp_rename` | `ALTER SCHEMA ... TRANSFER` |
+| Snowflake | `RENAME COLUMN` | `RENAME TO` | `RENAME TO outro.tabela` |
+| MySQL | `RENAME COLUMN` | `RENAME TO` | `RENAME TABLE` |
+| Oracle | `RENAME COLUMN` | `RENAME TO` | recria no outro schema copiando as linhas (passo com recriação) |
+
+Versione o `.changelog.jsonl` junto com o modelo. Uma renomeação que o banco já tem é ignorada.
+
+Quando o modelo foi editado à mão (sem registro), a folha mostra **Possíveis renomeações**: uma coluna saiu e outra do mesmo tipo entrou, ou uma tabela com as mesmas colunas trocou de nome. Clique **É renomeação** para confirmar; sem isso, a comparação continua removendo e criando, e os dados da coluna se perdem.
+
 ## Executar no banco
 
 Com PostgreSQL conectado, **Executar no banco** pede uma confirmação que lista os passos destrutivos e roda tudo numa única transação. Se algo falhar, nada muda.
@@ -84,3 +100,6 @@ ALTER TABLE cliente DROP COLUMN fax CASCADE;
 ```
 
 Com `--preset producao`, o `DROP COLUMN` não sai. `--preset` também vale em `kimball diff` e `kimball migration`, com os presets do projeto; um `modelo.presets.json` inválido para o comando com código 2, em vez de cair no padrão. Para comparar duas versões do modelo, use `kimball diff antes.dbml depois.dbml` (com `--json` para CI). Veja [Comandos](../cli/comandos.md).
+
+
+Para confirmar uma possível renomeação no terminal: `kimball alter banco.sql modelo.dbml --rename cliente.nome=nome_completo` (tabela: `--rename-table de=para`). Vale também em `diff`, `drift` e `migration`.

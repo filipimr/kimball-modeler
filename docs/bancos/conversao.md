@@ -9,6 +9,8 @@ Trocar o banco de destino de um modelo é uma conversão: tipos mudam de nome, e
 3. Leia o relatório: o que muda (tipos) e o que se perde (recursos que o outro banco não tem).
 4. Confirme para trocar o destino, ou cancele e o modelo fica como estava.
 
+Blocos de [SQL personalizado](../avancado/sql-personalizado.md) feitos só para um banco (um stream do Snowflake, um synonym do Oracle, uma publicação do PostgreSQL) aparecem no relatório como **não convertidos**: eles continuam no modelo, mas não entram no script do outro banco.
+
 Depois da troca, a [validação](../guia/validacao.md) passa a conferir o modelo contra o novo banco. Avisos indicam perdas; erros bloqueiam a exportação até serem corrigidos.
 
 ## Guardar o relatório

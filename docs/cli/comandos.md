@@ -32,7 +32,7 @@ Avisos de validação não mudam o código de saída. Só erros fazem `validate`
 
 ### Saída em JSON
 
-`--json` vale em `validate`, `export`, `ddl`, `fmt`, `diff`, `alter`, `migration`, `deps`, `show`, `dialects` e nos comandos de modelagem. `import`, `testdata`, `schema`, `sheet`, `lsp`, `mcp`, `mcp-config`, `skills` e `new` recusam a opção com código `2`, porque a saída deles já é um arquivo (DBML, SQL, CSV, JSON Schema) ou um servidor. Com `--json`, um erro também sai em JSON: `{"error": "...", "exit_code": 2}`. O formato do `diff` e do `alter` está em [Relatório da migração](relatorio.md).
+`--json` vale em `validate`, `export`, `ddl`, `fmt`, `diff`, `alter`, `migration`, `drift`, `deps`, `show`, `dialects` e nos comandos de modelagem. `import`, `testdata`, `schema`, `sheet`, `lsp`, `mcp`, `mcp-config`, `skills` e `new` recusam a opção com código `2`, porque a saída deles já é um arquivo (DBML, SQL, CSV, JSON Schema) ou um servidor. Com `--json`, um erro também sai em JSON: `{"error": "...", "exit_code": 2}`. O formato do `diff` e do `alter` está em [Relatório da migração](relatorio.md).
 
 ## Modelar
 
@@ -48,7 +48,8 @@ Cada comando muda só o trecho afetado do `.dbml`. Comentários e formatação d
 | `kimball rename-column <arquivo.dbml> <tabela> <coluna> <novo_nome>` | Renomeia a coluna; FKs, índices e dados seguem, e a comparação com o banco gera `RENAME`. |
 | `kimball rename-table <arquivo.dbml> <tabela> <novo_nome>` | Renomeia a tabela e atualiza as referências (`schema.novo_nome` muda de schema). |
 | `kimball drop-table <arquivo.dbml> <tabela>` | Remove a tabela e os relacionamentos dela. |
-| `kimball link <arquivo.dbml> <pai> <filho> [--kind 1:1\|1:N\|N:N] [--optional] [--logical] [--fk-index MÉTODO\|none]` | Relaciona pai e filho e cria a coluna FK no filho. |
+| `kimball link <arquivo.dbml> <pai> <filho> [--kind 1:1\|1:N\|N:N] [--optional] [--logical] [--identifying] [--fk-index MÉTODO\|none]` | Relaciona pai e filho e cria a coluna FK no filho. |
+| `kimball convert-rel <arquivo.dbml> <tabela N:N\|nome-da-FK\|número> [--to tabela\|identificador\|comum]` | Converte uma relação: a N:N vira tabela comum; a FK entra na chave primária do filho (identificador) ou sai dela (comum). |
 | `kimball deps <arquivo.dbml> <objeto> [--transitive]` | Quem usa o objeto (FKs, índices, blocos SQL, roles com permissão) e do que ele precisa. Aceita `role:nome` e `sql:bloco`. |
 | `kimball set-ddl <arquivo.dbml> <objeto> on\|off [--dependents]` | Liga ou desliga a DDL de um objeto (stub). |
 | `kimball detach-rel <arquivo.dbml> <nome-da-FK\|número>` | Converte uma relação propagada em FK manual. |
@@ -63,8 +64,9 @@ Cada comando muda só o trecho afetado do `.dbml`. Comentários e formatação d
 | `kimball grant <arquivo.dbml> <schema.*> "privilégios to role" --schema-wide [--future]` | Permissão no schema inteiro, guardada na role (também nas tabelas futuras com `--future`; `none to role` tira). |
 | `kimball sql <arquivo.dbml> <nome> --position before|after|start|end [--object tabela] (--body "SQL" | --file script.sql) [--run create|change|always] [--dialect ID] [--destructive] | --remove` | Grava SQL personalizado antes ou depois de uma tabela, ou no início ou fim do script. |
 | `kimball seed <arquivo.dbml> <tabela> --file dados.csv [--key a,b] [--name nome] | --remove` | Grava os dados de carga de uma tabela (CSV com `;` e cabeçalho), ou os tira com `--remove`. |
-| `kimball naming <arquivo.dbml> [--fk-column P] [--fk-name P] [--unique-name P] [--assoc-table P] [--fk-index-name P]` | Grava os padrões de nome do projeto. Sem opções, mostra os padrões em vigor e de onde vêm. |
+| `kimball naming <arquivo.dbml> [--fk-column P] [--fk-name P] [--unique-name P] [--assoc-table P] [--fk-index-name P] [--rel FK] [--reapply [--dry-run]]` | Grava os padrões de nome do projeto (ou só de uma relação, com `--rel`). Sem opções, mostra os padrões em vigor e de onde vêm. `--reapply` renomeia o que não segue o padrão. |
 | `kimball partition <arquivo.dbml> <tabela> --by "range (coluna)" [...]` | Particiona uma tabela, ou tira o particionamento com `--off`. |
+| `kimball group-by-schema <arquivo.dbml> [schema ...] [--replace] [--dry-run]` | Cria um grupo colorido por schema. Tabela que já está em outro grupo só muda com `--replace`. |
 | `kimball apply <arquivo.dbml> <operacoes.json\|-> [--dry-run]` | Aplica várias operações de uma vez, tudo ou nada. |
 
 ### link
@@ -80,6 +82,9 @@ O pai é o lado 1, o filho recebe a coluna FK (por exemplo `cliente_id`, ou o pa
 `--logical`
 :   Só documenta a relação, sem constraint no banco.
 
+`--identifying`
+:   Relacionamento identificador: a coluna FK entra na chave primária do filho, com ON DELETE CASCADE.
+
 `--fk-index btree|hash|...|none`
 :   Cria um índice nas colunas da FK com o método informado, ou nenhum com `none`.
 
@@ -87,6 +92,16 @@ O pai é o lado 1, o filho recebe a coluna FK (por exemplo `cliente_id`, ou o pa
 kimball link vendas.dbml cliente pedido
 kimball link vendas.dbml cliente pedido --fk-index btree
 kimball link vendas.dbml produto pedido --kind N:N
+kimball link vendas.dbml pedido item_pedido --identifying
+```
+
+### convert-rel
+
+Recebe a tabela N:N, o nome da FK ou o número da relação mostrado por `kimball show`. Numa N:N, transforma a relação numa tabela comum, com o mesmo DDL, que aceita colunas próprias. Numa FK, `--to identificador` põe as colunas dela na chave primária do filho e `--to comum` as tira de lá.
+
+```bash
+kimball convert-rel vendas.dbml many_pedido_has_many_produto
+kimball convert-rel vendas.dbml pedido_fk --to identificador
 ```
 
 ### deps
@@ -195,11 +210,12 @@ Grava no bloco `Project` como as relações nomeiam o que criam. Marcadores: `{s
 | `--assoc-table` | tabela N:N | `many_{st}_has_many_{dt}` |
 | `--fk-index-name` | índice da FK | `{st}_idx` |
 
-Sem padrão no projeto vale o que as FKs do modelo já seguem (um modelo com `id_cliente` continua nele), depois as Configurações do app, depois o padrão da tabela. Nada já criado é renomeado.
+Sem padrão no projeto vale o que as FKs do modelo já seguem (um modelo antigo com `id_cliente` continua nele), depois as Configurações do app, depois o padrão da tabela. `--rel FK` grava o padrão só naquela relação. Mudar o padrão não renomeia nada já criado: para isso há `--reapply`, que renomeia colunas FK, constraints e índices de FK (com `--dry-run`, só lista).
 
 ```bash
 kimball naming vendas.dbml
 kimball naming vendas.dbml --fk-column '{st}_{sc}' --fk-name '{st}_fk'
+kimball naming vendas.dbml --reapply --dry-run
 ```
 
 ### apply
@@ -210,12 +226,28 @@ Lê uma lista de operações em JSON (o mesmo formato das edições do app) de u
 kimball apply vendas.dbml operacoes.json --dry-run
 ```
 
+### group-by-schema
+
+Cria um grupo colorido para cada schema (todos, ou só os informados). `--dry-run` mostra sem gravar.
+
+```bash
+kimball group-by-schema vendas.dbml dw stg
+```
+
+### changelog
+
+Toda edição pelo Kimball (app, CLI e MCP) fica registrada em `<modelo>.changelog.jsonl`, ao lado do modelo: o tipo, o `schema.nome` e a ação de cada objeto, nunca dados nem SQL. Versione o arquivo junto. `--since` mostra só desde a data (UTC) e `--clear` apaga o registro (renomeações voltam a remover e criar). Edição à mão fora do Kimball não entra.
+
+```bash
+kimball changelog vendas.dbml --since 2026-12-01 --json
+```
+
 ## Gerar e validar
 
 | Comando | O que faz |
 |---|---|
 | `kimball validate <arquivo.dbml> [--dialect ID] [--target-version V] [--json]` | Erros e avisos para o banco de destino. |
-| `kimball export <arquivo.dbml> [--dialect ID] [--target-version V] [-o saida.sql] [--force]` | Script DDL completo. |
+| `kimball export <arquivo.dbml> [--dialect ID] [--target-version V] [-o saida.sql] [--force] [--quiet] [--deny-warnings] [--json]` | Script DDL completo. |
 | `kimball ddl <modelo.dbml> [opções]` | DDL com opções de divisão em arquivos, DROP e código de objetos. |
 | `kimball fmt <arquivo.dbml> [--check \| --write]` | Formata o DBML. |
 | `kimball testdata <arquivo.dbml> [--dialect ID] [--rows N] [--seed S] [-o dados.sql]` | INSERTs de dados de teste. |
@@ -233,7 +265,7 @@ kimball validate vendas.dbml --dialect snowflake --json
 
 ### export
 
-Gera o script de criação inteiro. Se o modelo tiver erros, não gera e sai com `1`. `--force` gera mesmo assim.
+Gera o script de criação inteiro. Se o modelo tiver erros, não gera e sai com `1`. `--force` gera mesmo assim. Os avisos saem no stderr: `--quiet` os cala e `--deny-warnings` faz o comando falhar quando há aviso (também no `ddl`).
 
 ```bash
 kimball export vendas.dbml -o criar.sql
@@ -270,6 +302,9 @@ Para repositórios de migração. Sem opções, gera um script único, como o `e
 
 `--force`
 :   Gera mesmo com erros de validação.
+
+`--quiet`, `--deny-warnings`
+:   Calam os avisos, ou fazem o comando falhar quando há aviso.
 
 Para o código de alguns objetos, use `--object` (pode repetir) com `schema.tabela`, só `tabela` (quando o nome não se repete em outro schema) ou `enum:nome`, e escolha o alcance:
 
@@ -309,15 +344,36 @@ kimball testdata vendas.dbml --rows 100 -o dados.sql
 
 | Comando | O que faz |
 |---|---|
-| `kimball diff <antes.dbml> <depois.dbml> [--dialect ID] [--target-version V] [--preset NOME] [--json] [--fail-on-destructive] [--allow arquivo]` | Diferenças entre duas versões do modelo, com o plano de ALTER. |
+| `kimball diff <antes.dbml> <depois.dbml> [--dialect ID] [--target-version V] [--preset NOME] [--rename T.C=NOVO] [--rename-table DE=PARA] [--json] [--fail-on-destructive] [--allow arquivo]` | Diferenças entre duas versões do modelo, com o plano de ALTER. |
 | `kimball diff <modelo.dbml> --base <revisão git> [...]` | O mesmo, com o "antes" lido do git (por exemplo, `origin/main`). |
-| `kimball alter <banco.sql> <modelo.dbml> [--dialect ID] [--preset desenvolvimento\|homologacao\|producao] [-o saida.sql] [--json] [--fail-on-destructive] [--rename T.C=NOVO] [--rename-table DE=PARA]` | Script de alteração que leva o banco ao modelo. Renomeações registradas viram `RENAME`; `--rename` confirma uma possível renomeação. |
-| `kimball migration <modelo.dbml> --base <revisão> \| --from <antes.dbml> --tool flyway\|liquibase\|sqitch\|dbmate -o pasta [--name N] [--version V] [--preset NOME]` | A migração no formato da ferramenta do time, com o script de volta. |
-| `kimball drift <modelo.dbml> --conn postgres://usuario@servidor/banco [--json] [-o saida.sql] [--fail-on-drift] [--preset NOME]` | O banco mudou fora do modelo? Lê só o catálogo (PostgreSQL). |
-| `kimball export-diagram <modelo.dbml> [--format svg\|mermaid] [--changed-since <revisão git> \| --from <antes.dbml>] [-o saida]` | O diagrama inteiro ou só o que mudou, com novo, alterado e removido marcados. |
+| `kimball alter <banco.sql> <modelo.dbml> [--dialect ID] [--preset desenvolvimento\|homologacao\|producao] [-o saida.sql] [--json] [--fail-on-destructive] [--rename T.C=NOVO] [--rename-table DE=PARA] [--allow arquivo]` | Script de alteração que leva o banco ao modelo. Renomeações registradas viram `RENAME`; `--rename` confirma uma possível renomeação. |
+| `kimball migration <modelo.dbml> --base <revisão> \| --from <antes.dbml> --tool flyway\|liquibase\|sqitch\|dbmate -o pasta [--name N] [--version V] [--dialect ID] [--preset NOME] [--rename ...] [--fail-on-destructive] [--json]` | A migração no formato da ferramenta do time, com o script de volta. |
+| `kimball drift <modelo.dbml> --conn postgres://usuario@servidor/banco [--json] [-o saida.sql] [--fail-on-drift] [--preset NOME] [--rename ...]` | O banco mudou fora do modelo? Lê só o catálogo (PostgreSQL). |
+| `kimball export-diagram <modelo.dbml> [--format svg\|mermaid] [--changed-since <revisão git> \| --from <antes.dbml>] [--layer NOME ...] [-o saida]` | O diagrama inteiro, só o que mudou (novo, alterado e removido marcados) ou só as camadas pedidas. |
+| `kimball layers <modelo.dbml> [--by-schema] [--show NOME] [--hide NOME] [--json]` | Camadas do diagrama, guardadas no `.layout.json`: lista, cria uma por schema, mostra ou oculta. |
 | `kimball dict <modelo.dbml> [--format md\|html] [-o saida]` | Dicionário de dados em Markdown ou HTML. |
 | `kimball import <script.sql...\|modelo.pdm\|planilha.xlsx\|.csv> [--dialect ID] [-o modelo.dbml]` | Engenharia reversa para DBML. |
+| `kimball import <arquivos...> --into modelo.dbml [--on-conflict rename\|keep\|replace] [--dry-run]` | Importa para um modelo existente: o novo entra, o igual fica e, por padrão, o que conflita entra com outro nome. |
 | `kimball import <arquivos...> [--schemas a,b] [--filter P] [--exclude P] [--kinds table,view] [--no-deps] [--unknown-as-sql]` | Só parte do script: schemas (com `*` e `?`), `[tipo:]padrão` para incluir ou deixar de fora, tipos; as tabelas que as chaves usam vêm junto (`--no-deps` corta e relata); o que o leitor não entende vira bloco SQL no fim. |
+
+### Filtros e renomeações
+
+Valem em `diff`, `alter`, `migration` e `drift`.
+
+`--filter [tipo:]padrão`
+:   Compara só os objetos que casam (pode repetir). `*` e `?` valem, sem diferenciar maiúsculas; sem ponto, vale para qualquer schema. Tipos: `table`, `view`, `enum`, `sequence`, `domain`, `role`, `sql`.
+
+`--since AAAA-MM-DD[THH:MM]`
+:   Compara só os objetos que o [registro de mudanças](#changelog) diz que mudaram desde a data (UTC). Com `--filter` junto, valem os dois.
+
+`--rename tabela.coluna=novo`, `--rename-table de=para`
+:   Confirmam uma possível renomeação, que vira `RENAME` em vez de remover e criar. As renomeações feitas no app, no MCP ou com `rename-column`/`rename-table` já ficam no registro e não precisam da opção.
+
+```bash
+kimball alter banco.sql vendas.dbml --filter "dw.*" --filter "table:vendas.ped*"
+kimball diff vendas.dbml --base origin/main --since 2026-12-01
+kimball alter banco.sql vendas.dbml --rename cliente.nome=nome_completo
+```
 
 ### diff
 
@@ -396,6 +452,14 @@ Desenha o diagrama em SVG ou Mermaid. Com `--changed-since`, mostra só o que mu
 ```bash
 kimball export-diagram modelo/vendas.dbml --changed-since origin/main --format mermaid > mudou.mmd
 kimball export-diagram modelo/vendas.dbml -o diagrama.svg
+kimball export-diagram modelo/vendas.dbml --layer dw -o dw.svg
+```
+
+`--layer` (pode repetir) desenha só as tabelas das camadas pedidas. As camadas ficam no `.layout.json` e são gerenciadas com `kimball layers`:
+
+```bash
+kimball layers modelo/vendas.dbml --by-schema
+kimball layers modelo/vendas.dbml --hide stg
 ```
 
 O Mermaid aparece desenhado num comentário de pull request no GitHub, no GitLab e no Azure DevOps. O SVG segue o tema claro ou escuro de quem abre e usa as posições salvas no `.layout.json`. PNG e PDF saem pelo app, em **Exportar → Diagrama**.
@@ -417,7 +481,13 @@ Aceita um ou mais scripts SQL, um Modelo Físico XML (.pdm) ou uma planilha (.xl
 ```bash
 kimball import schema.sql --dialect postgres -o vendas.dbml
 kimball import tabelas.xlsx -o vendas.dbml
+kimball import novo.sql --into vendas.dbml --on-conflict keep --dry-run
+kimball import banco.sql --schemas vendas,stg_* --exclude '*_bkp' --kinds table,view -o vendas.dbml
 ```
+
+Com `--into`, o resultado entra no modelo existente pelas mesmas edições do app: com `rename` (padrão) o objeto em conflito entra com outro nome, `keep` mantém o do modelo e `replace` troca pelo importado. `--dry-run` só mostra.
+
+Os filtros escolhem schemas (`--schemas`, com `*` e `?`), objetos (`[tipo:]padrão` em `--filter` e `--exclude`) e tipos (`--kinds`). As tabelas que as chaves usam vêm junto; `--no-deps` as corta e relata. `--unknown-as-sql` guarda o que o leitor não entende num bloco SQL no fim do modelo.
 
 ## IA
 

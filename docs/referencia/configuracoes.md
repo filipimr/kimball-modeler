@@ -47,7 +47,7 @@ Os padrões servem para a maioria dos modelos. Mude só se o seu time usa outra 
 :   Acende as linhas ligadas à tabela que você selecionar.
 
 **Coluna FK**
-:   O nome da coluna criada ao ligar duas tabelas. Usa os marcadores `{coluna_pk}`, `{tabela_pai}` e `{tabela}`, com prévia ao lado. O padrão gera nomes como `id_cliente`.
+:   O nome da coluna criada ao ligar duas tabelas. Usa os marcadores `{coluna_pk}`, `{tabela_pai}` e `{tabela}`, com prévia ao lado. O padrão, `{tabela_pai}_{coluna_pk}`, gera nomes como `cliente_id`; um padrão como `{coluna_pk}_{tabela_pai}` gera `id_cliente`. O padrão gravado no projeto (`kimball naming`) vence o das Configurações.
 
 **Nome da constraint FK**
 :   O padrão de nome da restrição de chave estrangeira, em **Mais padrões de nome e regras da FK**.

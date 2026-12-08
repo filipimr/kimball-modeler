@@ -51,10 +51,10 @@
 
 <section data-theme="light" class="km-root lp-hero">
   <div class="lp-hero__text">
-    <p class="km-announce"><span class="km-badge">Novo</span>Assistente de IA: ele propõe, você revisa no diagrama e decide o que entra. <a href="#assistente">Ver como funciona</a></p>
+    <p class="km-announce"><span class="km-badge">Novo</span>Versão 0.12: views com linhagem, camadas para DW grande, renomeação que vira RENAME e app para Linux. <a href="/docs/notas-de-versao/0.12.0/">Ver o que mudou</a></p>
     <h1 class="lp-h1">Modelagem de dados que cabe no seu <span class="km-hl">Git</span></h1>
     <p class="lp-lead lp-lead--hero">Desenhe no diagrama ou escreva em DBML: os dois são o mesmo arquivo. Valide para PostgreSQL, SQL Server, Snowflake, MySQL ou Oracle e gere o DDL e o ALTER sem surpresa em produção.</p>
-    <div class="lp-actions"><a class="km-btn km-btn--primary lp-btn-lg" href="https://github.com/filipimr/kimball-modeler/releases/latest">Baixar para Windows</a><a class="km-btn km-btn--ghost lp-btn-lg" href="#modelar">Ver como funciona</a></div>
+    <div class="lp-actions"><a class="km-btn km-btn--primary lp-btn-lg" href="https://github.com/filipimr/kimball-modeler/releases/latest">Baixar o Kimball</a><a class="km-btn km-btn--ghost lp-btn-lg" href="#modelar">Ver como funciona</a></div>
     <p class="lp-platforms">Windows 10 e 11 e Linux · macOS nas próximas versões</p>
     <div class="lp-stats"><span><b>5</b> bancos de destino</span><span><b>500+</b> tabelas sem travar</span><span><b>500</b> passos de desfazer</span><span><b>100%</b> offline para modelar</span></div>
   </div>
@@ -112,7 +112,7 @@
     <div class="lp-grid lp-grid--2">
       <div class="km-card lp-card-col">
         <div><h3 class="km-card__title">O trabalho repetitivo fica com o Kimball</h3><p class="km-card__text">Você pensa no modelo. Propagar, nomear e organizar é com ele.</p></div>
-        <ul class="km-list"><li class="is-active">FK criada no padrão id_cliente</li><li>Tabela associativa pronta no N:N</li><li>Apagou a relação, as colunas dela vão junto</li><li>Diagrama organizado com Shift L</li><li>Fluido com 500+ tabelas abertas</li></ul>
+        <ul class="km-list"><li class="is-active">FK criada no padrão cliente_id</li><li>Tabela associativa pronta no N:N</li><li>Apagou a relação, as colunas dela vão junto</li><li>Views com a linhagem desenhada no diagrama</li><li>Diagrama organizado com Shift L</li><li>Grupos e camadas por schema: 500+ tabelas sem se perder</li></ul>
         <a class="km-btn km-btn--outline km-btn--block lp-push" href="/docs/referencia/atalhos/">Ver os atalhos</a>
       </div>
       <div class="km-terminal lp-code" role="region" aria-label="Exemplo de DBML">
@@ -124,12 +124,12 @@
 <span class="km-terminal__line"> </span>
 <span class="km-terminal__line"><span class="t-kw">Table</span> <span class="km-terminal__cmd">pedido</span> {</span>
 <span class="km-terminal__line">  id         <span class="t-number">bigint</span> [pk]</span>
-<span class="km-terminal__line">  id_cliente <span class="t-number">integer</span> [not null, <span class="km-terminal__dim">propagated: true</span>]</span>
+<span class="km-terminal__line">  cliente_id <span class="t-number">integer</span> [not null, <span class="km-terminal__dim">propagated: true</span>]</span>
 <span class="km-terminal__line">  status     <span class="t-custom">status_pedido</span></span>
 <span class="km-terminal__line">  criado_em  <span class="t-time">timestamptz</span> [default: `now()`]</span>
 <span class="km-terminal__line">}</span>
 <span class="km-terminal__line"> </span>
-<span class="km-terminal__line"><span class="t-kw">Ref</span>: pedido.id_cliente &gt; cliente.id</span>
+<span class="km-terminal__line"><span class="t-kw">Ref</span>: pedido.cliente_id &gt; cliente.id</span>
       </div>
     </div>
   </div>
@@ -182,7 +182,7 @@
               <div class="lp-proposal__head">Proposta · 3 mudanças<span class="lp-proposal__link">ver no DBML</span></div>
               <div class="lp-change lp-change--add"><span class="lp-change__sign">+</span><span><code>pedido.cancelado_em timestamptz</code><small>opcional, vazio enquanto o pedido estiver ativo</small></span></div>
               <div class="lp-change lp-change--mod"><span class="lp-change__sign">~</span><span><code>status_pedido</code><small>ganha o valor cancelado</small></span></div>
-              <div class="lp-change lp-change--add"><span class="lp-change__sign">+</span><span><code>índice pedido(id_cliente, criado_em)</code><small>consultas por cliente e período</small></span></div>
+              <div class="lp-change lp-change--add"><span class="lp-change__sign">+</span><span><code>índice pedido(cliente_id, criado_em)</code><small>consultas por cliente e período</small></span></div>
               <div class="lp-proposal__foot"><span class="lp-proposal__hint">Desfaz com Ctrl Z</span><span class="km-btn km-btn--ghost km-btn--sm">Descartar</span><span class="km-btn km-btn--accent km-btn--sm">Aplicar <kbd>Ctrl Enter</kbd></span></div>
             </div>
           </div>
@@ -203,7 +203,7 @@
     <div class="lp-head">
       <div class="km-slash"><a href="#modelar">/model</a><a href="#validar">/validate</a><a class="is-active" href="#exportar">/export</a></div>
       <h2 class="lp-h2">Mude o banco sem medo do <span class="km-hl">ALTER</span></h2>
-      <p class="lp-lead">Compare o banco de hoje com o modelo e receba o script pronto. O que é seguro já vem marcado. DROP e recriação de tabela esperam você ler o SQL e decidir.</p>
+      <p class="lp-lead">Compare o banco de hoje com o modelo e receba o script pronto. O que é seguro já vem marcado. Coluna renomeada no modelo vira RENAME, não DROP. DROP e recriação de tabela esperam você ler o SQL e decidir.</p>
     </div>
     <div class="lp-grid lp-grid--2">
       <div class="km-terminal lp-code" role="region" aria-label="Exemplo de script de alteração">
@@ -243,9 +243,9 @@
     </div>
     <div class="lp-grid lp-grid--4">
       <div class="km-card"><svg class="lp-ico lp-ico--accent lp-ico--lg" aria-hidden="true"><use href="#i-code"/></svg><h3 class="km-card__title lp-card-title">Editor que entende DBML</h3><p class="km-card__text">Autocompletar, erro sublinhado na hora, ir para a definição (F12) e renomear em todo o arquivo (F2). Fora do app, o mesmo servidor de linguagem roda com <code>kimball lsp</code>.</p></div>
-      <div class="km-card"><svg class="lp-ico lp-ico--accent lp-ico--lg" aria-hidden="true"><use href="#i-upload"/></svg><h3 class="km-card__title lp-card-title">Comece do banco que já existe</h3><p class="km-card__text">Importe scripts do pg_dump, do SSMS, do Snowflake, do mysqldump ou do Oracle, um Modelo Físico XML (.pdm) ou uma planilha. Ou conecte direto no PostgreSQL.</p></div>
+      <div class="km-card"><svg class="lp-ico lp-ico--accent lp-ico--lg" aria-hidden="true"><use href="#i-upload"/></svg><h3 class="km-card__title lp-card-title">Comece do banco que já existe</h3><p class="km-card__text">Importe scripts do pg_dump, do SSMS, do Snowflake, do mysqldump ou do Oracle, um Modelo Físico XML (.pdm) ou uma planilha. Ou conecte direto no PostgreSQL. Filtre por schema e objeto, e traga para o modelo aberto só o que falta.</p></div>
       <div class="km-card"><svg class="lp-ico lp-ico--accent lp-ico--lg" aria-hidden="true"><use href="#i-dataset"/></svg><h3 class="km-card__title lp-card-title">Dados de teste com integridade</h3><p class="km-card__text">INSERTs ou CSV com pais antes de filhos, UNIQUE e enum respeitados, e uma semente para repetir o mesmo resultado.</p></div>
-      <div class="km-card"><svg class="lp-ico lp-ico--accent lp-ico--lg" aria-hidden="true"><use href="#i-keyboard"/></svg><h3 class="km-card__title lp-card-title">A IA da sua IDE também modela</h3><p class="km-card__text">Claude Code, Cursor, VS Code com Copilot, Windsurf, Codex e Claude Desktop usam o Kimball por MCP: 39 ferramentas, com as mesmas regras do app.</p></div>
+      <div class="km-card"><svg class="lp-ico lp-ico--accent lp-ico--lg" aria-hidden="true"><use href="#i-keyboard"/></svg><h3 class="km-card__title lp-card-title">A IA da sua IDE também modela</h3><p class="km-card__text">Claude Code, Cursor, VS Code com Copilot, Windsurf, Codex e Claude Desktop usam o Kimball por MCP: 47 ferramentas, com as mesmas regras do app.</p></div>
     </div>
   </div>
 </section>
@@ -271,7 +271,7 @@
     <div class="lp-faq">
       <details open><summary>Preciso saber DBML para usar?<svg class="lp-ico" aria-hidden="true"><use href="#i-chevron"/></svg></summary><p>Não. Dá para fazer tudo no diagrama, e o DBML é escrito para você. Quem prefere código edita o texto direto, com autocompletar e checagem de erro.</p></details>
       <details><summary>Funciona com o meu banco?<svg class="lp-ico" aria-hidden="true"><use href="#i-chevron"/></svg></summary><p>O Kimball gera e valida DDL para PostgreSQL (12 a 18), SQL Server (2016 a 2025), Snowflake, MySQL (8.0 a 9.0) e Oracle (19c a 23ai), com as regras da versão que você escolher. A conexão direta com o banco, por enquanto, é só com PostgreSQL.</p></details>
-      <details><summary>Consigo trazer o banco que eu já tenho?<svg class="lp-ico" aria-hidden="true"><use href="#i-chevron"/></svg></summary><p>Sim. Importe scripts SQL ou DDL (vários de uma vez), um Modelo Físico XML (.pdm) com as posições do diagrama, ou uma planilha .xlsx, .ods ou .csv com tabelas e colunas. No PostgreSQL, dá para conectar e ler o schema direto.</p></details>
+      <details><summary>Consigo trazer o banco que eu já tenho?<svg class="lp-ico" aria-hidden="true"><use href="#i-chevron"/></svg></summary><p>Sim. Importe scripts SQL ou DDL (vários de uma vez), um Modelo Físico XML (.pdm) com as posições do diagrama, ou uma planilha .xlsx, .ods ou .csv com tabelas e colunas. No PostgreSQL, dá para conectar e ler o schema direto. Filtros escolhem schemas e objetos, e a importação pode entrar no modelo aberto, sem refazer o que você já desenhou.</p></details>
       <details><summary>A IA vê os meus dados?<svg class="lp-ico" aria-hidden="true"><use href="#i-chevron"/></svg></summary><p>Não. O assistente recebe só a estrutura do modelo: tabelas, colunas, tipos e relações. Você escolhe o provedor e pode usar um modelo local com Ollama, sem nada sair da sua máquina.</p></details>
       <details><summary>Onde o meu modelo fica salvo?<svg class="lp-ico" aria-hidden="true"><use href="#i-chevron"/></svg></summary><p>Na sua máquina, em dois arquivos: o .dbml com o modelo e o .layout.json com as posições do diagrama. Versione os dois no Git.</p></details>
       <details><summary>O script de alteração pode apagar dados?<svg class="lp-ico" aria-hidden="true"><use href="#i-chevron"/></svg></summary><p>Só se você mandar. Todo DROP e toda recriação de tabela aparecem destacados e desmarcados, e você vê o SQL antes de incluir. Para rodar direto no banco, o app lista cada passo destrutivo e pede confirmação.</p></details>

@@ -50,9 +50,32 @@ Renomear uma coluna ou uma tabela no Kimball não apaga nada no banco. Cada reno
 | MySQL | `RENAME COLUMN` | `RENAME TO` | `RENAME TABLE` |
 | Oracle | `RENAME COLUMN` | `RENAME TO` | recria no outro schema copiando as linhas (passo com recriação) |
 
-Versione o `.changelog.jsonl` junto com o modelo. Uma renomeação que o banco já tem é ignorada.
+Versione o `.changelog.jsonl` junto com o modelo (no Git, no mesmo commit do `.dbml`): sem ele, a comparação não sabe das renomeações e volta a remover e criar. Uma renomeação que o banco já tem é ignorada. Isso vale também para as renomeações de **Reaplicar padrões**.
 
 Quando o modelo foi editado à mão (sem registro), a folha mostra **Possíveis renomeações**: uma coluna saiu e outra do mesmo tipo entrou, ou uma tabela com as mesmas colunas trocou de nome. Clique **É renomeação** para confirmar; sem isso, a comparação continua removendo e criando, e os dados da coluna se perdem.
+
+Pelo terminal, `kimball rename-column` renomeia a coluna junto com FKs, índices e dados de carga e registra a renomeação.
+
+## Views
+
+As views entram na comparação como as tabelas:
+
+| Mudança | Passo |
+|---|---|
+| corpo diferente | `CREATE OR REPLACE VIEW` (no SQL Server, `CREATE OR ALTER VIEW`) |
+| view materializada alterada | recriada |
+| view que existe só no banco | `DROP VIEW`, destrutivo e desmarcado |
+
+O SELECT que o banco reescreve (caixa, aspas, parênteses, conversões) não aparece como mudança.
+
+## Comparar só uma parte
+
+Em modelos grandes, **Comparar só** na folha deixa a comparação bem mais rápida:
+
+- **o que mudou desde** uma data: só os objetos citados no registro de mudanças depois dela (as edições ainda não salvas contam);
+- **um filtro**: só os objetos que casam, como `dw.*` ou `table:vendas.ped*`.
+
+O registro de mudanças (`<modelo>.changelog.jsonl`) guarda, além das renomeações, cada tabela, view, enum, sequence, domínio, role ou bloco SQL criado, alterado ou apagado, com a data. Nunca guarda dados nem SQL. Ele aparece na folha com **Ver** e **Limpar** (Limpar tem Desfazer). No terminal: `kimball changelog`, e `--since` / `--filter` em `diff`, `alter`, `migration` e `drift`.
 
 ## Executar no banco
 

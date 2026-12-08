@@ -8,7 +8,7 @@
 
 # Kimball Modeler
 
-Modelador de bancos de dados multi-dialeto para desktop (Windows, Linux e macOS), com canvas visual, editor DBML, CLI e servidor MCP para agentes de IA.
+Modelador de bancos de dados multi-dialeto para desktop (Windows e Linux; macOS planejado), com canvas visual, editor DBML, CLI e servidor MCP para agentes de IA.
 
 <p>
   <a href="https://kimball-modeler.pages.dev/"><strong>Site</strong></a> &middot;
@@ -25,9 +25,9 @@ Modelador de bancos de dados multi-dialeto para desktop (Windows, Linux e macOS)
 <p>
   <a href="https://github.com/filipimr/kimball-modeler/releases/latest"><img src="https://img.shields.io/github/v/release/filipimr/kimball-modeler?style=flat-square&label=Release&color=EF8943" alt="Última Release" /></a>
   <a href="https://kimball-modeler.pages.dev/docs/"><img src="https://img.shields.io/badge/Docs-kimball--modeler.pages.dev-1a1a1a?style=flat-square" alt="Documentação" /></a>
-  <img src="https://img.shields.io/badge/Plataformas-Windows_%C2%B7_Linux_%C2%B7_macOS-1a1a1a?style=flat-square" alt="Plataformas" />
+  <img src="https://img.shields.io/badge/Plataformas-Windows_%C2%B7_Linux-1a1a1a?style=flat-square" alt="Plataformas" />
   <img src="https://img.shields.io/badge/Dialetos-PostgreSQL_%C2%B7_SQL_Server_%C2%B7_Snowflake_%C2%B7_MySQL_%C2%B7_Oracle-EF8943?style=flat-square" alt="Dialetos" />
-  <img src="https://img.shields.io/badge/MCP-39_Tools_%2B_5_Skills-8A2BE2?style=flat-square" alt="MCP Server" />
+  <img src="https://img.shields.io/badge/MCP-47_Tools_%2B_5_Skills-8A2BE2?style=flat-square" alt="MCP Server" />
   <img src="https://img.shields.io/badge/Auto--Update-Assinado_(HTTPS)-22c55e?style=flat-square" alt="Auto-Update Assinado" />
 </p>
 
@@ -74,10 +74,10 @@ Passo a passo de instalação e atualização, por sistema: [Instalação e atua
 |---|---|---|
 | **Windows** | `.exe` (NSIS), `.msi` | abra o instalador |
 | **Linux** | `.AppImage`, `.deb`, `.rpm` | `chmod +x Kimball*.AppImage` e abrir, `sudo apt install ./Kimball*.deb` ou `sudo dnf install ./Kimball*.rpm` |
-| **macOS** | `.dmg` | abra e arraste o app para **Aplicativos** |
+| **macOS** | — | planejado |
 
 - O pacote instala também o programa de linha de comando **`kimball`** (CLI + servidor MCP).
-- **Atualizações automáticas:** no Windows, macOS e Linux (`.AppImage`), o Kimball verifica novas versões assinadas automaticamente ao abrir e atualiza com um clique. Em `.deb`/`.rpm`, o app avisa quando há nova versão e oferece o link direto da release.
+- **Atualizações automáticas:** no Windows e no Linux (`.AppImage`), o Kimball verifica novas versões assinadas automaticamente ao abrir e atualiza com um clique. Em `.deb`/`.rpm`, o app avisa quando há nova versão e oferece o link direto da release.
 - No Linux, o aplicativo roda em qualquer distribuição com `WebKitGTK 4.1` (Ubuntu 22.04+, Debian 12+, Fedora 38+, Arch Linux e derivados).
 
 ## Uso rápido
@@ -93,7 +93,7 @@ Comandos principais do aplicativo e do terminal:
 
 ### Conectar agentes de IA na IDE (MCP e skills)
 
-O binário `kimball` inclui um servidor **MCP** (JSON-RPC 2.0 via stdio) com **39 ferramentas** e **5 skills** embutidas para Claude Code, Cursor, VS Code (GitHub Copilot), Windsurf e Codex. No aplicativo, abra `Ctrl K` → **"Conectar a IA da IDE (MCP)…"** ou execute no terminal:
+O binário `kimball` inclui um servidor **MCP** (JSON-RPC 2.0 via stdio) com **47 ferramentas** e **5 skills** embutidas para Claude Code, Cursor, VS Code (GitHub Copilot), Windsurf e Codex. No aplicativo, abra `Ctrl K` → **"Conectar a IA da IDE (MCP)…"** ou execute no terminal:
 
 ```bash
 kimball mcp-config modelo.dbml
@@ -104,7 +104,7 @@ Quando a IA ou o terminal salvam mudanças no `.dbml`, o aplicativo aberto detec
 
 ### Modelar pelo terminal e em pipelines de CI
 
-A CLI oferece **mais de 25 subcomandos** que aplicam as mesmas operações estruturadas do canvas:
+A CLI oferece **mais de 40 subcomandos** que aplicam as mesmas operações estruturadas do canvas:
 
 ```bash
 # Criar um modelo novo e adicionar tabelas com propagação automática de chave estrangeira
@@ -127,7 +127,10 @@ kimball testdata     vendas.dbml --rows 50 -o seed.sql
 
 ## Recursos
 
-- **Relacionamentos com propagação automática:** desenhe relações 1:1, 1:N ou N:N arrastando da tabela pai para a filha. O Kimball cria as colunas de FK (`{pk}_{tabela_pai}`), a tabela associativa `many_a_has_many_b`, o índice da FK e as ações padrão `ON DELETE` e `ON UPDATE`. Ao mudar a chave do pai, as colunas dos filhos acompanham automaticamente.
+- **Relacionamentos com propagação automática:** desenhe relações 1:1, 1:N ou N:N arrastando da tabela pai para a filha. O Kimball cria as colunas de FK (`cliente_id` em modelos novos, com o padrão ajustável no projeto e em cada relação), a tabela associativa `many_a_has_many_b`, o índice da FK e as ações padrão `ON DELETE` e `ON UPDATE`. Ao mudar a chave do pai, as colunas dos filhos acompanham automaticamente.
+- **Relacionamento identificador e N:N em tabela:** a FK entra na chave primária da filha com um clique, e a tabela associativa de um N:N vira uma tabela comum para receber colunas e índices.
+- **Views e views materializadas:** cartão no canvas com a linhagem desenhada, SQL com uma aba por banco, referências `{schema.tabela}` que acompanham renomeações e DDL na ordem das dependências.
+- **Data warehouse grande:** um grupo colorido por schema e **camadas** que mostram ou ocultam partes do diagrama (staging, dw, marts), também na exportação do diagrama.
 - **Assistente de IA no app** (`Ctrl J`): conecte seu provedor (Anthropic, OpenAI, Google, Ollama local ou servidor compatível com a API da OpenAI); a chave fica no cofre do sistema e só a estrutura do modelo é enviada, nunca dados. Pergunte sobre uma tabela, um problema ou um trecho do DBML; mudanças viram proposta tracejada em laranja e só entram com **Aplicar** (`Ctrl Enter`), desfazível com `Ctrl Z`. Ele age como um **DBA sênior** e, nos provedores com ferramentas, consulta sozinho a validação, as tabelas, o SQL, as capacidades do banco e o diagrama antes de responder.
 - **Desempenho em modelos grandes:** projetado para trabalhar com fluidez em modelos com **500+ tabelas**, com auto-layout automático (`Shift L`) e edição instantânea.
 - **Editor DBML com LSP próprio:** autocompletar contextual (`Ctrl Espaço`), diagnósticos em tempo real, ir para definição (`F12`), renomear em todo o arquivo (`F2`) e formatador (`Shift Alt F`), disponível no editor embutido e via `kimball lsp`.
@@ -137,7 +140,7 @@ kimball testdata     vendas.dbml --rows 50 -o seed.sql
 - **Código por objeto (`Alt S`):** exibe o SQL da seleção em qualquer banco e versão sem trocar o destino do projeto (só o objeto, com filhos ou com todas as dependências).
 - **Análise de dependências e tabelas stub:** a aba **Associações** (e `kimball deps`) lista quem usa cada objeto e do que ele precisa. Tabelas externas podem ser marcadas como **DDL off** (`[ddl: false]`) para servir de referência às FKs sem entrar no script de criação nem no diff.
 - **Conexão com PostgreSQL e cofre do sistema:** lê o catálogo com suporte a SSL/TLS, compara o banco ativo com o modelo e executa o script de alteração em uma única transação. As senhas ficam no cofre nativo do sistema operacional (Windows Credential Manager, macOS Keychain ou Linux Secret Service), nunca no arquivo do projeto.
-- **Importação e engenharia reversa:** lê bancos PostgreSQL conectados, scripts SQL/DDL (`pg_dump`, SSMS, `GET_DDL` do Snowflake, `mysqldump --no-data`, `DBMS_METADATA.GET_DDL` do Oracle), planilhas Excel e CSV (`.xlsx`, `.xls`, `.ods`, `.csv`) e arquivos de Modelo Físico XML (`.pdm`) preservando as posições do diagrama original.
+- **Importação e engenharia reversa:** lê bancos PostgreSQL conectados, scripts SQL/DDL (`pg_dump`, SSMS, `GET_DDL` do Snowflake, `mysqldump --no-data`, `DBMS_METADATA.GET_DDL` do Oracle), planilhas Excel e CSV (`.xlsx`, `.xls`, `.ods`, `.csv`) e arquivos de Modelo Físico XML (`.pdm`) preservando as posições do diagrama original. Filtros escolhem schemas, objetos e tipos; a importação pode entrar no modelo aberto, com escolha nos conflitos, ou reimportar mantendo layout e metadados.
 - **Conversão entre bancos com relatório de perdas:** adapta tipos automaticamente e gera um relatório em Markdown com todas as adaptações antes de trocar o dialeto do projeto.
 - **Exportação de DDL, diagramas, dicionário e contratos:**
   - DDL em arquivo único, um arquivo numerado por objeto (`001_schema.sql`, `002_table.sql`...) em ordem topológica, agrupado por tipo, ou script de `DROP` na ordem inversa;
@@ -164,7 +167,7 @@ kimball testdata     vendas.dbml --rows 50 -o seed.sql
 
 Ao comparar dois modelos (`kimball diff`) ou comparar o modelo com um script `.sql` / servidor PostgreSQL conectado (`kimball alter` e folha **Atualizar o banco**), o Kimball classifica cada diferença como `Direct`, `Rebuild` ou `Unsupported` e pinta o resultado no canvas (verde para objetos novos, amarelo para alterados ou recriados e vermelho tracejado para removidos).
 
-Os passos destrutivos (`DROP` e `REBUILD`) chegam desmarcados por padrão e exigem revisão explícita do SQL antes de salvar ou executar. Você pode filtrar por objetos novos, removidos ou alterados, ignorar comentários e propriedades físicas, ou aplicar os presets de **desenvolvimento**, **homologação** e **produção**.
+Os passos destrutivos (`DROP` e `REBUILD`) chegam desmarcados por padrão e exigem revisão explícita do SQL antes de salvar ou executar. Renomeações feitas no Kimball ficam no `<modelo>.changelog.jsonl` e viram `RENAME`, não `DROP` e `CREATE`. Você pode comparar só o que mudou desde uma data ou por filtro, filtrar por objetos novos, removidos ou alterados, ignorar comentários e propriedades físicas, ou aplicar os presets de **desenvolvimento**, **homologação** e **produção**.
 
 <div align="center">
   <picture>
@@ -182,7 +185,7 @@ Os passos destrutivos (`DROP` e `REBUILD`) chegam desmarcados por padrão e exig
 | `Ctrl 1` / `Ctrl 2` / `Ctrl 3` | ver Diagrama / Dividido (canvas + DBML) / DBML |
 | `Ctrl \` | alternar entre Diagrama e Dividido |
 | `Ctrl K` | paleta de comandos: buscar tabelas, colunas, relações e rodar ações |
-| `T` / `G` / `N` | nova tabela / agrupar a seleção / criar nota |
+| `T` / `W` / `G` / `N` | nova tabela / nova view / agrupar a seleção / criar nota |
 | `1` / `2` / `3` | desenhar relação 1:1 / 1:N / N:N (arraste da tabela pai para a filha) |
 | `Shift + Clique` (com `1`/`2`/`3`) | criar autorrelacionamento (ligar tabela a ela mesma / hierarquia) |
 | `V` / `Espaço` (segurar) | selecionar / mover (pan) o canvas |
@@ -221,11 +224,16 @@ Problemas e sugestões: [Issues](https://github.com/filipimr/kimball-modeler/iss
 - ✅ Engenharia reversa de scripts SQL/DDL, planilhas Excel/CSV, **Modelo Físico XML (`.pdm`)** e PostgreSQL via SSL
 - ✅ Diff visual Modelo × Banco com presets de ambiente, passos destrutivos protegidos e execução transacional
 - ✅ Exportação de diagramas (SVG vetorial, PNG, JPG, PDF, Mermaid), Dicionário (HTML, Word `.rtf`, Excel), JSON Schema, XSD e Dados de Teste
-- ✅ CLI completa de modelagem/CI, Servidor MCP com **39 ferramentas** e **5 skills** de IA embutidas
+- ✅ Relacionamento identificador, N:N convertida em tabela e padrões de nome por relação
+- ✅ Views e views materializadas com linhagem; renomeações que viram `RENAME` na comparação
+- ✅ Grupos e camadas por schema, importar para o modelo aberto e filtros na engenharia reversa
+- ✅ Instaladores para Linux (AppImage, `.deb`, `.rpm`)
+- ✅ CLI completa de modelagem/CI, Servidor MCP com **47 ferramentas** e **5 skills** de IA embutidas
 - ✅ Atualização automática assinada via GitHub Releases
 - ✅ Assistente de IA com o seu provedor (chave no cofre do sistema), propostas revisáveis no canvas
 - ✅ Assistente DBA que consulta o modelo com ferramentas antes de responder
 - ✅ Claude Code pela sua assinatura, com três níveis de permissão
+- 🟡 Instaladores para **macOS**
 - 🟡 Assistente: login de conta pelo navegador nos outros provedores
 - 🟡 Conectores diretos de catálogo para **SQL Server**, **Snowflake**, **MySQL** e **Oracle**
 - 🟡 Novos dialetos: **BigQuery** e **Databricks (Unity Catalog)**

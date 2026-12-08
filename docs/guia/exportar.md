@@ -57,7 +57,7 @@ O Excel tem as abas Tabelas, Colunas e Relacionamentos. A aba Colunas pode volta
 | Markdown | diagrama Mermaid, a imagem PNG ao lado e o dicionário de dados |
 
 O que exportar
-:   o diagrama inteiro, a tabela selecionada e as ligadas, um grupo ou um schema.
+:   o diagrama inteiro, a tabela selecionada e as ligadas, um grupo, um schema, uma camada ou só as camadas visíveis.
 
 Cores
 :   como na tela, claro (para imprimir) ou escuro.

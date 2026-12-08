@@ -6,7 +6,7 @@ Tudo no Kimball tem atalho, e os botões mostram o deles na dica. No macOS, use 
 
 | Atalho | O que faz |
 |---|---|
-| ++ctrl+k++ | Paleta: acha tabelas, colunas e relações e roda qualquer comando |
+| ++ctrl+k++ | Paleta: acha tabelas, views, colunas e relações e roda qualquer comando |
 | ++f1++ | Guia "Como usar" |
 | ++ctrl+n++ / ++ctrl+o++ | Modelo em branco / abrir |
 | ++ctrl+s++ / ++ctrl+shift+s++ | Salvar / salvar como |
@@ -41,6 +41,7 @@ Tudo no Kimball tem atalho, e os botões mostram o deles na dica. No macOS, use 
 | ++shift++ + clique numa tabela, com ++1++, ++2++ ou ++3++ | Ligar a tabela a ela mesma (autorrelação) |
 | ++g++ | Agrupar a tabela selecionada |
 | ++n++ | Nova nota |
+| ++w++ | Nova view (com uma tabela selecionada, já com o SELECT dela) |
 | ++del++ | Apagar a seleção (o aviso tem **Desfazer**) |
 | Clique duplo no nome | Renomear a tabela |
 | Clique duplo na coluna | Editar a coluna no lugar |
@@ -83,5 +84,7 @@ Mais em [Assistente de IA](../assistente/index.md).
 |---|---|
 | ++j++ / ++k++ | Próxima / anterior diferença |
 | ++enter++ | Incluir ou tirar o passo do script |
+| ++ctrl+shift+c++ | Copiar o SQL |
+| ++ctrl+s++ | Salvar o `.sql` |
 
 Mais em [Comparar e atualizar o banco](../bancos/comparar-e-atualizar.md).

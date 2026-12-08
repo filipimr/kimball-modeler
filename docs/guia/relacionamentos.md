@@ -66,6 +66,49 @@ Sem índice, apagar o pai e juntar as tabelas varre a filha inteira. **Índice d
 
 Para hierarquias (funcionário → gestor), com ++1++, ++2++ ou ++3++ faça ++shift++ + clique na tabela, ou use **Mais** › Ligar à própria tabela. A FK nasce opcional, porque as raízes não têm pai, e a relação aparece como um laço à direita. Se a FK virar obrigatória, o Kimball avisa que a primeira linha nunca poderá ser inserida.
 
+## Relacionamento identificador
+
+Para entidades fracas, como o item de um pedido, marque **Identificador** no popover da relação ou em Propriedades. As colunas da FK passam a fazer parte da chave primária da filha, ficam obrigatórias e a FK usa ON DELETE CASCADE: a filha não existe sem o pai. A linha da relação fica mais grossa.
+
+Desmarcar devolve à filha só a chave que era dela. Não vale para uma tabela ligada a ela mesma. No DBML:
+
+```dbml
+Table vendas.pedido_item {
+  pedido_id bigint [pk, not null]
+  linha int [pk, not null]
+  quantidade int [not null]
+}
+
+Ref: vendas.pedido_item.pedido_id > vendas.pedido.id [propagated: true, identifying: true, delete: cascade]
+```
+
+No PostgreSQL, a chave e a FK saem assim:
+
+```sql
+CONSTRAINT pedido_item_pk PRIMARY KEY (pedido_id, linha)
+
+ALTER TABLE vendas.pedido_item ADD CONSTRAINT pedido_item_pedido_id_fk FOREIGN KEY (pedido_id) REFERENCES vendas.pedido (id) ON DELETE CASCADE;
+```
+
+!!! note
+    O CASCADE segue o banco do projeto, como nas [ações padrão](#acoes-padrao). Relações que já existiam não mudam.
+
+## Converter N:N em tabela
+
+A tabela criada por uma N:N só tem as duas FKs. Para dar a ela colunas próprias (peso, vigência), índices ou relações, use **Converter em tabela** no popover da relação N:N. Ela vira uma tabela comum, ligada às duas pontas por relações identificadoras. O script do banco não muda.
+
+## Padrões de nome da relação
+
+Em Propriedades da relação, **Padrões desta relação** definem o nome da coluna, da FK, do UNIQUE e do índice só para ela. Campo vazio usa o padrão do projeto.
+
+Em modelos novos, a coluna da FK segue `{tabela}_{coluna}` (ex.: `cliente_id`). Os padrões do projeto ficam em Propriedades do projeto › Padrões de nome.
+
+### Reaplicar padrões
+
+Mudou um padrão e quer que o modelo siga? Em Propriedades do projeto, **Reaplicar padrões** lista as colunas FK, constraints e índices de FK que não seguem os padrões atuais. Desmarque o que deve ficar e clique em **Renomear**. É um passo de desfazer.
+
+As renomeações ficam registradas no `<modelo>.changelog.jsonl`, e a [comparação com o banco](../bancos/comparar-e-atualizar.md) gera `RENAME` no lugar de apagar e criar: os dados ficam.
+
 ## Converter em FK manual
 
 Para editar as colunas da FK por conta própria (nome, tipo, nulo), use **Converter em FK manual** no popover ou em Propriedades. A relação continua desenhada; depois, apagá-la remove só a FK. **Desfazer** volta atrás.
@@ -76,6 +119,7 @@ Para editar as colunas da FK por conta própria (nome, tipo, nulo), use **Conver
 |---|---|
 | chave amarela | chave primária |
 | elo laranja | chave estrangeira (itálico: criada pela relação) |
+| linha mais grossa | relacionamento identificador |
 | linha tracejada | FK lógica, sem constraint no SQL |
 | pé de galinha | lado "muitos" |
 

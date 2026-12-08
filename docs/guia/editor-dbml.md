@@ -32,7 +32,7 @@ Table cliente {
 
 Table pedido {
   id bigint [pk]
-  id_cliente bigint [ref: > cliente.id]
+  cliente_id bigint [ref: > cliente.id]
 }
 ```
 

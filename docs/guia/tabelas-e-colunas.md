@@ -36,7 +36,7 @@ A tabela selecionada ganha borda laranja e, logo acima, uma barra:
 | **+ Coluna** | abre uma coluna nova |
 | **Índice** | cria um índice |
 | **Ver DDL** | mostra o SQL da tabela no banco de destino |
-| **Mais** | renomear, nota, propriedades, apagar, Dependências, Ligar à própria tabela |
+| **Mais** | renomear, nota, propriedades, apagar, Dependências, Ligar à própria tabela, [Nova view a partir desta tabela](views.md), [Grupo a partir do schema](grupos-e-notas.md#um-grupo-por-schema) |
 | **Perguntar** | abre o [assistente](../assistente/index.md) sobre esta tabela |
 
 ## Propriedades

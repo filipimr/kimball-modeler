@@ -8,6 +8,9 @@
 ??? question "Com quais bancos funciona?"
     O Kimball valida e gera DDL para PostgreSQL, SQL Server, Snowflake, MySQL e Oracle. A conexão direta com o banco, por enquanto, é só com PostgreSQL. Veja [Bancos de dados](../bancos/index.md).
 
+??? question "Funciona no Linux?"
+    Sim. Há pacotes `.deb`, `.rpm` e `.AppImage` na página de downloads. O macOS ainda está planejado. Veja [Instalação](../instalacao.md).
+
 ??? question "Onde o modelo fica salvo?"
     No seu computador, em dois arquivos: o `.dbml` com o modelo e o `.layout.json` com as posições do diagrama. Versione os dois no Git.
 

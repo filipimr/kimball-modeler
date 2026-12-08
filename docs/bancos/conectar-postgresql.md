@@ -23,9 +23,13 @@ A conexão usa SSL quando o servidor oferece. Marque **Exigir SSL** se o servido
 
 ## O que é lido
 
-O Kimball lê a estrutura do banco: tabelas, colunas, chaves, índices, enums e comentários. Os dados das tabelas não são lidos.
+O Kimball lê a estrutura do banco: tabelas, colunas, chaves, índices, enums, comentários e views (inclusive as materializadas), com as dependências de cada view tiradas do catálogo. Os dados das tabelas não são lidos.
+
+## Só alguns schemas
+
+No campo de schemas, `*` e `?` valem (`vendas, stg_*`), e o filtro roda no próprio servidor: o que fica de fora nem é lido. **Filtros** abre os demais campos (objetos a incluir ou deixar de fora, tipos de objeto, dependências). Veja [Filtrar o que entra](importar.md#filtrar-o-que-entra).
 
 ## Onde usar a conexão
 
-- **Importar → Banco PostgreSQL conectado:** abre o banco como um modelo novo.
+- **Importar → Banco PostgreSQL conectado:** abre o banco como um modelo novo. Com um modelo aberto, dá também para **Adicionar ao modelo aberto** ([Importar para o modelo aberto](importar.md#importar-para-o-modelo-aberto)) ou reimportar com **Manter layout e metadados do modelo aberto** ([Reimportar sem perder o diagrama](importar.md#reimportar-sem-perder-o-diagrama)).
 - **Exportar → Comparar com banco PostgreSQL conectado:** mostra cada diferença entre o banco e o modelo e permite executar a atualização. Veja [Comparar e atualizar](comparar-e-atualizar.md).

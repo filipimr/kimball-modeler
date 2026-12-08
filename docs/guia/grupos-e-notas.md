@@ -1,6 +1,6 @@
-# Grupos, notas e navegação
+# Grupos, camadas, notas e navegação
 
-Esta página cobre o que ajuda a organizar e percorrer um diagrama grande: grupos, notas, organização automática, zoom e busca.
+Esta página cobre o que ajuda a organizar e percorrer um diagrama grande: grupos, camadas, notas, organização automática, zoom e busca.
 
 ## Grupos
 
@@ -15,6 +15,34 @@ TableGroup vendas [color: #22C55E] {
 ```
 
 Um grupo também serve de recorte ao [exportar o diagrama](exportar.md).
+
+### Um grupo por schema
+
+Num modelo importado, ++ctrl+k++ › **Um grupo por schema (com cores)** cria um grupo por schema, cada um com sua cor, numa ação só. A cor aparece no cabeçalho das tabelas.
+
+Para só o schema de uma tabela, use **Mais** › Grupo a partir do schema na barra dela (ou ++ctrl+k++ com a tabela selecionada).
+
+Se alguma tabela já estiver em outro grupo, o Kimball pergunta antes: **Mover para o grupo do schema** ou **Manter onde estão**. Um grupo que fica sem tabelas é removido. Tudo é um passo só: ++ctrl+z++ desfaz.
+
+## Camadas
+
+Num data warehouse grande, as camadas mostram só uma parte do diagrama (staging, dw, marts, um assunto). O botão **Camadas** fica ao lado do zoom.
+
+| Ação | O que faz |
+|---|---|
+| **Uma por schema** | cria uma camada para cada schema |
+| olho | mostra ou oculta a camada |
+| **Mostrar todas** / **Ocultar todas** | muda todas de uma vez |
+| **Nova camada** | cria uma camada; com uma tabela selecionada, ela já entra |
+| clique duplo no nome | renomeia |
+| caixa **seleção** | põe a tabela ou view selecionada na camada, ou a tira |
+
+Um objeto pode estar em várias camadas e aparece se alguma delas estiver visível. O que não está em nenhuma fica na camada **Padrão**. As relações seguem as tabelas: só aparecem quando as duas pontas aparecem.
+
+As camadas ficam no `.layout.json`, nunca no DBML. Criar, renomear e mudar quem está numa camada se desfaz com ++ctrl+z++; mostrar e ocultar não entra no histórico. Para gerar a imagem de uma camada só, veja [Exportar diagrama](exportar.md#exportar-diagrama-ctrl-shift-e).
+
+!!! note
+    Pelo terminal, `kimball layers` e `kimball export-diagram --layer` fazem o mesmo. Veja [Comandos](../cli/comandos.md).
 
 ## Notas
 

@@ -29,7 +29,7 @@ Os detalhes estão em [Tabelas e colunas](guia/tabelas-e-colunas.md).
 
 ## 4. Ligue duas tabelas
 
-Selecione a tabela pai e arraste a alça laranja até a tabela filha. Outra forma: aperte ++2++ (1:N) e arraste do pai para o filho. A coluna de chave estrangeira nasce sozinha, com o nome no padrão `id_cliente`.
+Selecione a tabela pai e arraste a alça laranja até a tabela filha. Outra forma: aperte ++2++ (1:N) e arraste do pai para o filho. A coluna de chave estrangeira nasce sozinha, com o nome no padrão `cliente_id` ({tabela}_{coluna}).
 
 ++1++ cria uma relação 1:1, e ++3++ cria uma N:N com a tabela associativa pronta. Veja [Relacionamentos](guia/relacionamentos.md).
 

@@ -20,7 +20,7 @@ Toda ferramenta aceita o argumento `file` para trabalhar num `.dbml` diferente d
 | Ferramenta | O que faz |
 |---|---|
 | `new_model` | Cria um `.dbml` novo só com o bloco Project. Não sobrescreve. |
-| `set_project` | Muda o nome do projeto, o banco de destino e a versão, e os padrões de nome (`naming`: `fk_column`, `fk_name`, `unique_name`, `assoc_table`, `fk_index`). Sem argumentos, mostra os padrões em vigor. |
+| `set_project` | Muda o nome do projeto, o banco de destino e a versão, e os padrões de nome (`naming`: `fk_column`, `fk_name`, `unique_name`, `assoc_table`, `fk_index`), também só para uma relação (`relationship`). `reapply` renomeia o que não segue os padrões. Sem argumentos, mostra os padrões em vigor. |
 | `create_table` | Cria uma tabela com colunas, descrição e cor. |
 | `set_table_note` | Define ou apaga a descrição de uma tabela. |
 | `rename_table` | Renomeia a tabela e atualiza as referências. |
@@ -28,11 +28,11 @@ Toda ferramenta aceita o argumento `file` para trabalhar num `.dbml` diferente d
 | `add_column` | Acrescenta uma coluna. |
 | `update_column` | Muda só os campos informados de uma coluna (`name` renomeia). |
 | `delete_column` | Remove uma coluna. |
-| `create_relationship` | Relaciona pai e filho e cria a coluna FK no filho. `1:1`, `1:N` ou `N:N` (tabela associativa), opcional, lógico, ações e índice da FK. |
+| `create_relationship` | Relaciona pai e filho e cria a coluna FK no filho. `1:1`, `1:N` ou `N:N` (tabela associativa), opcional, lógico, identificador (`identifying`: a FK entra na chave primária do filho), ações e índice da FK. |
 | `link_columns` | Liga colunas que já existem, sem criar colunas. |
 | `delete_relationship` | Remove um relacionamento pelo número mostrado em `model_overview`. |
 | `detach_relationship` | Converte uma relação propagada em FK manual. |
-| `convert_relationship` | Converte uma N:N em tabela comum (mesmo DDL) ou torna uma relação identificadora (a FK entra na chave primária do filho). |
+| `convert_relationship` | Converte uma N:N em tabela comum (mesmo DDL), ou faz a FK de uma relação 1:1/1:N entrar na chave primária do filho (identificadora) ou sair dela (comum). |
 | `set_ddl_enabled` | Liga ou desliga a DDL de um objeto (stub), opcionalmente também nos dependentes. |
 | `create_enum` | Cria um tipo enumerado. |
 | `add_check` | Acrescenta uma regra CHECK à tabela. |
@@ -89,11 +89,11 @@ Veja [Skills](skills.md).
 
 | Modo | Ferramentas |
 |---|---|
-| Sem trava | Todas as 41. |
+| Sem trava | Todas as 47. |
 | `--locked` | Todas, menos `new_model`, `dbml_write` e `diff_models`. `import_sql` funciona, mas sem `save_as`. |
-| `--locked --read-only` | Só as que não mudam nada: `model_overview`, `table_show`, `object_dependencies`, `dbml_read`, `validate`, `diagram_view`, `generate_ddl`, `test_data`, `alter_script`, `list_dialects`, `dialect_info`, `convert_report` e `read_skill`. |
+| `--locked --read-only` | Só as que não mudam nada: `model_overview`, `table_show`, `object_dependencies`, `dbml_read`, `validate`, `diagram_view`, `generate_ddl`, `test_data`, `alter_script`, `model_changelog`, `list_dialects`, `dialect_info`, `convert_report` e `read_skill`. |
 
-As ferramentas que só leem vêm marcadas como somente leitura, e as que removem (`delete_table`, `delete_column`, `delete_relationship`, `dbml_write`, `apply_operations`) como destrutivas. Se a sua IDE estiver configurada para isso, ela pede confirmação antes das destrutivas. Destrutivo aqui quer dizer que remove do modelo, nunca do banco.
+As ferramentas que só leem vêm marcadas como somente leitura, e as que removem ou trocam conteúdo (`delete_table`, `delete_column`, `delete_relationship`, `update_view`, `set_seed`, `dbml_write`, `apply_operations`) como destrutivas. Se a sua IDE estiver configurada para isso, ela pede confirmação antes das destrutivas. Destrutivo aqui quer dizer que remove do modelo, nunca do banco.
 
 ## Prompt
 

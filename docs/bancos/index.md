@@ -22,7 +22,8 @@ Propriedades físicas de um banco só vão para o DBML com o prefixo dele, e os 
 
     - Domínios viram `CREATE DOMAIN`.
     - Colunas geradas **virtuais** exigem PostgreSQL 18 ou mais novo; as armazenadas funcionam nas outras versões.
-    - Único banco com conexão direta: importar e comparar/executar sem script.
+    - Único banco com conexão direta: importar (com views e filtro de schemas no servidor) e comparar/executar sem script.
+    - View materializada: `CREATE MATERIALIZED VIEW`.
 
 === "SQL Server"
 

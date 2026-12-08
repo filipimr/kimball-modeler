@@ -80,11 +80,11 @@ Table cliente {
 
 Table pedido {
   id bigint [pk]
-  id_cliente integer [not null]
+  cliente_id integer [not null]
   criado_em timestamp [default: `now()`]
 }
 
-Ref: pedido.id_cliente > cliente.id
+Ref: pedido.cliente_id > cliente.id
 ```
 
 === "PostgreSQL"
@@ -99,12 +99,12 @@ Ref: pedido.id_cliente > cliente.id
 
     CREATE TABLE pedido (
         id bigint NOT NULL,
-        id_cliente integer NOT NULL,
+        cliente_id integer NOT NULL,
         criado_em timestamp DEFAULT now(),
         CONSTRAINT pedido_pk PRIMARY KEY (id)
     );
 
-    ALTER TABLE pedido ADD CONSTRAINT pedido_id_cliente_fk FOREIGN KEY (id_cliente) REFERENCES cliente (id);
+    ALTER TABLE pedido ADD CONSTRAINT pedido_cliente_id_fk FOREIGN KEY (cliente_id) REFERENCES cliente (id);
     ```
 
 === "SQL Server"
@@ -124,13 +124,13 @@ Ref: pedido.id_cliente > cliente.id
 
     CREATE TABLE pedido (
         id bigint NOT NULL,
-        id_cliente int NOT NULL,
+        cliente_id int NOT NULL,
         criado_em datetime2 CONSTRAINT pedido_criado_em_df DEFAULT SYSDATETIMEOFFSET(),
         CONSTRAINT pedido_pk PRIMARY KEY (id)
     );
     GO
 
-    ALTER TABLE pedido ADD CONSTRAINT pedido_id_cliente_fk FOREIGN KEY (id_cliente) REFERENCES cliente (id);
+    ALTER TABLE pedido ADD CONSTRAINT pedido_cliente_id_fk FOREIGN KEY (cliente_id) REFERENCES cliente (id);
     GO
     ```
 
@@ -146,12 +146,12 @@ Ref: pedido.id_cliente > cliente.id
 
     CREATE TABLE pedido (
         id BIGINT NOT NULL,
-        id_cliente INTEGER NOT NULL,
+        cliente_id INTEGER NOT NULL,
         criado_em TIMESTAMP_NTZ DEFAULT CURRENT_TIMESTAMP(),
         CONSTRAINT pedido_pk PRIMARY KEY (id)
     );
 
-    ALTER TABLE pedido ADD CONSTRAINT pedido_id_cliente_fk FOREIGN KEY (id_cliente) REFERENCES cliente (id);
+    ALTER TABLE pedido ADD CONSTRAINT pedido_cliente_id_fk FOREIGN KEY (cliente_id) REFERENCES cliente (id);
     ```
 
 === "MySQL"
@@ -166,12 +166,14 @@ Ref: pedido.id_cliente > cliente.id
 
     CREATE TABLE pedido (
         id bigint NOT NULL,
-        id_cliente int NOT NULL,
+        cliente_id int NOT NULL,
         criado_em datetime DEFAULT CURRENT_TIMESTAMP,
         CONSTRAINT pedido_pk PRIMARY KEY (id)
     );
 
-    ALTER TABLE pedido ADD CONSTRAINT pedido_id_cliente_fk FOREIGN KEY (id_cliente) REFERENCES cliente (id);
+    CREATE INDEX pedido_cliente_id_idx ON pedido (cliente_id);
+
+    ALTER TABLE pedido ADD CONSTRAINT pedido_cliente_id_fk FOREIGN KEY (cliente_id) REFERENCES cliente (id);
     ```
 
 === "Oracle"
@@ -186,12 +188,12 @@ Ref: pedido.id_cliente > cliente.id
 
     CREATE TABLE pedido (
         id NUMBER(19) NOT NULL,
-        id_cliente NUMBER(10) NOT NULL,
+        cliente_id NUMBER(10) NOT NULL,
         criado_em TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
         CONSTRAINT pedido_pk PRIMARY KEY (id)
     );
 
-    ALTER TABLE pedido ADD CONSTRAINT pedido_id_cliente_fk FOREIGN KEY (id_cliente) REFERENCES cliente (id);
+    ALTER TABLE pedido ADD CONSTRAINT pedido_cliente_id_fk FOREIGN KEY (cliente_id) REFERENCES cliente (id);
     ```
 
 A pílula do banco, no topo do app, troca o destino. A página [Bancos de dados](bancos/index.md) mostra as versões suportadas e o que muda em cada um, e [Converter para outro banco](bancos/conversao.md) explica o relatório de perdas.

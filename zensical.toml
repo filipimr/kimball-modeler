@@ -20,7 +20,8 @@ nav = [
     { "Modelagem" = [
       { "Tabelas e colunas" = "guia/tabelas-e-colunas.md" },
       { "Relacionamentos" = "guia/relacionamentos.md" },
-      { "Grupos, notas e organização" = "guia/grupos-e-notas.md" },
+      { "Grupos, camadas e notas" = "guia/grupos-e-notas.md" },
+      { "Views" = "guia/views.md" },
       { "Editor DBML" = "guia/editor-dbml.md" },
       { "Validação e correções" = "guia/validacao.md" },
     ] },

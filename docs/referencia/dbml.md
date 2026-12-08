@@ -38,7 +38,7 @@ Configurações de coluna: `pk`, `not null`, `null`, `unique`, `increment`, `def
 ## Relacionamentos
 
 ```dbml
-Ref fk_endereco_cliente: cadastro.endereco.id_cliente > cadastro.cliente.id [delete: cascade, update: cascade]
+Ref fk_endereco_cliente: cadastro.endereco.cliente_id > cadastro.cliente.id [delete: cascade, update: cascade]
 ```
 
 | Operador | Significado |
@@ -79,10 +79,13 @@ Note leia_me {
 | Ref | `match: full` | MATCH FULL, em FK de várias colunas |
 | Ref | `fk_constraint: false` | FK lógica: aparece no diagrama e na documentação, sem constraint no DDL |
 | Ref | `inactive` | só desenho e documentação |
+| Ref | `identifying: true` | relacionamento identificador: as colunas FK fazem parte da chave primária do filho |
+| Ref | `naming_fk_column: '...'` (e os outros `naming_*`) | padrão de nome só desta relação |
 | Table | `associative: true` | tabela associativa criada por uma relação N:N |
 | Table | `headercolor: #RRGGBB` | cor da tabela no diagrama |
 | Table, Enum, Ref, Index | `ddl: false` | stub: fica no modelo, sem CREATE, e a comparação com o banco ignora |
 | Project | `fk_on_delete`, `fk_on_update`, `fk_index` | padrões das relações novas do projeto |
+| Project | `naming_fk_column`, `naming_fk_name`, `naming_unique`, `naming_assoc_table`, `naming_fk_index` | padrões de nome do projeto (marcadores `{st}`, `{sc}`, `{dt}`; o padrão da coluna FK é `{st}_{sc}`, que gera `cliente_id`) |
 | Project | `disabled_ddl: 'comment'` | stubs saem comentados no script em vez de omitidos |
 | Project | `expand_domains: true` | expande os domínios em colunas comuns em qualquer banco |
 
@@ -91,13 +94,40 @@ Os recursos maiores têm página própria, com exemplos:
 | Recurso | Marcações principais | Página |
 |---|---|---|
 | Domínios | `Note nome [domain: true, type: ..., check_<regra>: ...]` | [Domínios e sequences](../avancado/dominios-e-sequences.md) |
+| Views | `Note nome [view: 'schema.nome', dialect: ..., materialized: true, depends_on: ...]` | [Views](../guia/views.md) |
 | Sequences | `Note nome [sequence: true, start: ..., owned_by: ...]` | [Domínios e sequences](../avancado/dominios-e-sequences.md) |
 | Colunas geradas e identidade | `generated`, `generated_storage`, `identity`, `identity_start` | [Valores de coluna e índices](../avancado/colunas-e-indices.md) |
 | Índices avançados | `where`, `include`, `order`, `collate`, `opclass`, `concurrently` | [Valores de coluna e índices](../avancado/colunas-e-indices.md) |
 | Particionamento | `partition_by`, `partitions` | [Particionamento](../avancado/particionamento.md) |
 | Roles e permissões | `Note nome [role: true]`, `grants` | [Roles e permissões](../avancado/roles-e-permissoes.md) |
 | SQL personalizado | `Note nome [sql: 'after', object: 'schema.tabela']` | [SQL personalizado](../avancado/sql-personalizado.md) |
+| Dados de carga | `Note nome [seed: 'schema.tabela', key: 'id']`, ou `seed_file: 'dados/uf.csv'` para ler um CSV ao lado do modelo | [Dados de carga](../avancado/sql-personalizado.md#dados-de-carga) |
 | Stubs | `ddl: false` | [Tabelas stub e código por objeto](../avancado/stubs-e-codigo.md) |
+
+## Views e relacionamento identificador
+
+Uma view é um bloco `Note` com `view:`. O corpo cita tabelas e views do modelo entre chaves, e o nome acompanha renomeações. Um segundo bloco com `dialect:` dá o corpo de um banco específico; `materialized: true` faz dela uma view materializada onde o banco tem.
+
+```dbml
+Table vendas.item {
+  id int [pk]
+  pedido_id bigint [pk, not null]
+}
+
+Ref pedido_fk: vendas.item.pedido_id > vendas.pedido.id [delete: cascade, update: cascade, propagated: true, identifying: true]
+
+Note view_dw_v_pedido [view: 'dw.v_pedido'] {
+  '''
+    SELECT id, total FROM {vendas.pedido}
+  '''
+}
+
+Note view_dw_v_pedido_postgres [view: 'dw.v_pedido', materialized: true, dialect: 'postgres'] {
+  '''
+    SELECT id FROM {vendas.pedido}
+  '''
+}
+```
 
 ## Opções físicas
 

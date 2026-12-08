@@ -55,7 +55,7 @@ Note stream_pedidos [sql: 'end', dialect: 'snowflake'] {
 }
 ```
 
-Chaves dentro de aspas ou de comentário `--` ficam como estão. Um nome que o modelo não tem também fica, e a validação avisa.
+Chaves dentro de aspas ou de comentário `--` ficam como estão. Um nome que o modelo não tem também fica, e a validação avisa. Na [conversão para outro banco](../bancos/conversao.md), um bloco feito só para um banco aparece como "não convertido".
 
 ## Procedures, triggers e blocos BEGIN ... END
 
@@ -180,10 +180,22 @@ Note uf_carga [seed: 'cadastro.uf', key: 'id'] {
 
 O MySQL usa `ON DUPLICATE KEY UPDATE`, e o Oracle e o Snowflake, `MERGE`. Depois da carga, a identidade avança para depois do maior ID (no Oracle, `START WITH LIMIT VALUE`; no SQL Server e no MySQL é automático). O Snowflake não ajusta a identidade e avisa.
 
+### Dados num arquivo CSV
+
+Com muitas linhas, guarde o CSV ao lado do modelo e cite o caminho, relativo ao `.dbml`:
+
+```dbml
+Note uf_carga [seed: 'cadastro.uf', seed_file: 'dados/uf.csv'] {
+  ''
+}
+```
+
+O DBML guarda só o caminho. O script, a validação e a comparação leem o arquivo (o modelo precisa estar salvo). Em Propriedades › **Dados de carga**, as linhas e a contagem do arquivo aparecem e podem ser editadas: o app grava o CSV, não o DBML, e essa edição não tem desfazer. Versione o CSV junto com o modelo.
+
 - **Comparar duas versões do modelo** gera só as linhas novas, alteradas e apagadas. Apagar linha é destrutivo e fica fora do preset produção.
 - **Diante de um banco**, os dados do modelo contam como já aplicados, como os blocos SQL. Uma tabela nova recebe todas as linhas.
 - **Tirar os dados do modelo** não apaga nada no banco.
-- **Privacidade:** as linhas nunca vão para a IA. O assistente e as ferramentas MCP veem só o cabeçalho e o número de linhas.
+- **Privacidade:** as linhas nunca vão para a IA. O assistente e as ferramentas MCP veem só o cabeçalho e o número de linhas, também quando os dados estão num `seed_file`.
 
 Pelo terminal: `kimball seed modelo.dbml cadastro.uf --file uf.csv`. Pela IA na IDE: `set_seed`.
 

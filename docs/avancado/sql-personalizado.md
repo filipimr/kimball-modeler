@@ -4,6 +4,9 @@
 
 ## Antes ou depois de uma tabela
 
+![Bloco de SQL personalizado depois da tabela, nas Propriedades](../assets/tela-sql-personalizado.png#only-dark){ .km-shot }
+![Bloco de SQL personalizado depois da tabela, nas Propriedades](../assets/tela-sql-personalizado-claro.png#only-light){ .km-shot }
+
 1. Abra Propriedades da tabela › **SQL personalizado** e clique em **+ SQL**.
 2. Escolha **antes da tabela** ou **depois da tabela** e escreva o SQL.
 
@@ -133,6 +136,9 @@ O bloco vai para o script como foi escrito, com um `;` no fim. O bloco depois da
 O bloco `sessao` é só do PostgreSQL, por isso não aparece no SQL Server.
 
 ## Dados de carga
+
+![Dados de carga da tabela em grade, com as linhas que entram no script](../assets/tela-dados-de-carga.png#only-dark){ .km-shot }
+![Dados de carga da tabela em grade, com as linhas que entram no script](../assets/tela-dados-de-carga-claro.png#only-light){ .km-shot }
 
 Para tabelas de referência (UFs, status, tipos) com IDs fixos, use os dados de carga em vez de INSERTs num bloco SQL: o Kimball sabe a chave de cada linha, roda de novo sem duplicar e compara linha a linha.
 

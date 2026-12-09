@@ -4,6 +4,9 @@ Esta página cobre de onde vem o valor de uma coluna (default, autoincremento, c
 
 ## Valor da coluna (fx)
 
+![Propriedades da tabela com a escolha de onde vem o valor da coluna](../assets/tela-valor-da-coluna.png#only-dark){ .km-shot }
+![Propriedades da tabela com a escolha de onde vem o valor da coluna](../assets/tela-valor-da-coluna-claro.png#only-light){ .km-shot }
+
 Em Propriedades da tabela, o botão **fx** na linha da coluna escolhe de onde vem o valor. É uma opção por coluna:
 
 informado na gravação
@@ -52,6 +55,9 @@ Para a virtual, acrescente `generated_storage: 'virtual'`. Ter duas fontes de va
     O Snowflake não tem coluna gerada: `valor_total` sai como coluna comum, com aviso. Calcule na carga ou numa view.
 
 ## Índices avançados
+
+![Propriedades da tabela com as opções avançadas de um índice](../assets/tela-indices.png#only-dark){ .km-shot }
+![Propriedades da tabela com as opções avançadas de um índice](../assets/tela-indices-claro.png#only-light){ .km-shot }
 
 Em Propriedades da tabela, o botão **opções** no índice abre:
 

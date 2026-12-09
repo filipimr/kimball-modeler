@@ -15,6 +15,9 @@ O assistente usa o provedor de IA que você escolher. O Kimball não inclui assi
 
 ## Conectar em três passos
 
+![Configurações › Assistente com a lista de provedores e o teste de conexão](../assets/tela-provedores.png#only-dark){ .km-shot }
+![Configurações › Assistente com a lista de provedores e o teste de conexão](../assets/tela-provedores-claro.png#only-light){ .km-shot }
+
 1. Em **Configurações → Assistente**, escolha o provedor em **Quem responde** e gere a chave no site dele (no Ollama e nos compatíveis, informe o endereço).
 2. Cole a chave e clique em **Testar**. Se der certo, a tela mostra "Funcionou em N ms".
 3. Clique em **Salvar**.

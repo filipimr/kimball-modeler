@@ -4,6 +4,9 @@ Trocar o banco de destino de um modelo é uma conversão: tipos mudam de nome, e
 
 ## Como converter
 
+![Conversão de PostgreSQL para Snowflake com o relatório do que muda](../assets/tela-conversao.png#only-dark){ .km-shot }
+![Conversão de PostgreSQL para Snowflake com o relatório do que muda](../assets/tela-conversao-claro.png#only-light){ .km-shot }
+
 1. Clique na pílula do banco de destino, no topo (por exemplo, "PostgreSQL 16").
 2. Escolha **Converter para outro banco** e o banco e a versão de destino.
 3. Leia o relatório: o que muda (tipos) e o que se perde (recursos que o outro banco não tem).

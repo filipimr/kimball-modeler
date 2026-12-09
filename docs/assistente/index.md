@@ -37,6 +37,9 @@ Ao perguntar sobre uma tabela, o popover oferece atalhos:
 
 ## Da pergunta à mudança
 
+![Painel do assistente com a pergunta, a resposta e a proposta de mudança](../assets/tela-assistente.png#only-dark){ .km-shot }
+![Painel do assistente com a pergunta, a resposta e a proposta de mudança](../assets/tela-assistente-claro.png#only-light){ .km-shot }
+
 1. Você pergunta (ou usa uma pergunta pronta).
 2. O assistente consulta o modelo e responde. Com provedores que aceitam ferramentas, ele investiga antes (validação, tabelas, dependências, o SQL do banco), e o painel mostra "Consultando…" a cada consulta.
 3. Se a resposta inclui uma mudança, ela aparece tracejada em laranja no canvas.

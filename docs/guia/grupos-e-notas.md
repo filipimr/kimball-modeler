@@ -26,6 +26,9 @@ Se alguma tabela já estiver em outro grupo, o Kimball pergunta antes: **Mover p
 
 ## Camadas
 
+![Popover de camadas com uma camada por schema e a camada staging oculta](../assets/tela-camadas.png#only-dark){ .km-shot }
+![Popover de camadas com uma camada por schema e a camada staging oculta](../assets/tela-camadas-claro.png#only-light){ .km-shot }
+
 Num data warehouse grande, as camadas mostram só uma parte do diagrama (staging, dw, marts, um assunto). O botão **Camadas** fica ao lado do zoom.
 
 | Ação | O que faz |
@@ -76,6 +79,9 @@ As posições das tabelas ficam num arquivo `.layout.json` ao lado do `.dbml`, n
 ++ctrl+k++ acha tabelas, colunas e relações e leva até elas. Também roda comandos, como **Novo domínio**, **Nova sequence** e **Nova role**.
 
 ## Dependências
+
+![Dependências da tabela selecionada destacadas no canvas](../assets/tela-dependencias.png#only-dark){ .km-shot }
+![Dependências da tabela selecionada destacadas no canvas](../assets/tela-dependencias-claro.png#only-light){ .km-shot }
 
 Antes de mudar algo, veja o que quebra. Em Propriedades, aba **Associações** (ou **Mais** › Dependências), escolha a tabela, uma coluna ou um índice:
 

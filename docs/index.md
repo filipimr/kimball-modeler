@@ -11,8 +11,8 @@ title: Visão geral
 [Primeiros passos](primeiros-passos.md){ .md-button }
 </div>
 
-![Kimball Modeler no modo Dividido: diagrama à esquerda e DBML à direita](assets/tela-area-de-trabalho.png#only-dark){ .km-shot }
-![Kimball Modeler no modo Dividido: diagrama à esquerda e DBML à direita](assets/tela-area-de-trabalho-claro.png#only-light){ .km-shot }
+![Kimball Modeler no modo Dividido: data warehouse agrupado por schema, uma view sobre a fato e o DBML à direita](assets/tela-area-de-trabalho.png#only-dark){ .km-shot }
+![Kimball Modeler no modo Dividido: data warehouse agrupado por schema, uma view sobre a fato e o DBML à direita](assets/tela-area-de-trabalho-claro.png#only-light){ .km-shot }
 
 ## O que dá para fazer
 

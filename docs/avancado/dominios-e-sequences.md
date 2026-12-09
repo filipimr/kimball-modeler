@@ -4,6 +4,9 @@ Domínios são tipos de negócio reutilizáveis (e-mail, CPF, dinheiro). Sequenc
 
 ## Domínios
 
+![Edição de um domínio com tipo base, default e regra de validação](../assets/tela-dominios.png#only-dark){ .km-shot }
+![Edição de um domínio com tipo base, default e regra de validação](../assets/tela-dominios-claro.png#only-light){ .km-shot }
+
 1. ++ctrl+k++ › **Novo domínio**, ou **+ domínio** nas Propriedades do projeto.
 2. Escolha o tipo base, o default, NOT NULL e as regras. Numa regra, `VALUE` é o valor da coluna (`VALUE LIKE '%@%'`).
 3. Escreva o nome do domínio como tipo da coluna. O autocompletar do tipo o oferece.
@@ -77,6 +80,9 @@ Table cadastro.cliente {
 `expand_domains: true` no bloco `Project` repete tipo, default e regras em cada coluna, em qualquer banco.
 
 ## Sequences
+
+![Edição de uma sequence com início, passo e limites](../assets/tela-sequences.png#only-dark){ .km-shot }
+![Edição de uma sequence com início, passo e limites](../assets/tela-sequences-claro.png#only-light){ .km-shot }
 
 1. ++ctrl+k++ › **Nova sequence**, ou **+ sequence** nas Propriedades do projeto (sem nada selecionado).
 2. Preencha início, passo, mínimo, máximo, cache, ciclo, tipo e a coluna dona. Se a coluna dona sair, a sequence sai junto.

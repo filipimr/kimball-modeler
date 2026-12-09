@@ -4,6 +4,9 @@ Algumas tabelas precisam estar no modelo sem que você as crie, porque outro tim
 
 ## Tabela de outro time (stub)
 
+![Tabela stub com borda tracejada e selo DDL off no canvas](../assets/tela-stub.png#only-dark){ .km-shot }
+![Tabela stub com borda tracejada e selo DDL off no canvas](../assets/tela-stub-claro.png#only-light){ .km-shot }
+
 1. Abra Propriedades da tabela.
 2. Desmarque **Gerar DDL**.
 
@@ -48,6 +51,9 @@ ALTER TABLE vendas.pedido ADD CONSTRAINT pedido_id_vendedor_fk FOREIGN KEY (id_v
 ```
 
 ## Código (Alt S)
+
+![Painel Código com o SQL da tabela selecionada](../assets/tela-codigo.png#only-dark){ .km-shot }
+![Painel Código com o SQL da tabela selecionada](../assets/tela-codigo-claro.png#only-light){ .km-shot }
 
 ++alt+s++ (ou **Prévia** no **Ver DDL**, ou a aba Código da folha Propriedades) mostra o SQL da seleção em qualquer banco e versão, sem trocar o destino do projeto.
 

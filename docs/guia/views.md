@@ -15,6 +15,9 @@ O ++ctrl+k++ também acha as views pelo nome.
 
 ## No canvas
 
+![View no canvas ligada às tabelas de origem, com o SQL da view nas Propriedades](../assets/tela-views.png#only-dark){ .km-shot }
+![View no canvas ligada às tabelas de origem, com o SQL da view nas Propriedades](../assets/tela-views-claro.png#only-light){ .km-shot }
+
 A view é um cartão com faixa roxa e cantos mais redondos. As colunas do cartão são as que o SELECT nomeia: servem só para desenhar, quem decide é o banco.
 
 Linhas tracejadas roxas são a **linhagem**: vão de cada tabela ou view lida até a view. Selecionar uma view realça tudo o que ela lê e tudo o que a lê.

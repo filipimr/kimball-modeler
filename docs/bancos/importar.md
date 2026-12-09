@@ -44,6 +44,9 @@ A coluna `referencia` usa o formato `schema.tabela.coluna` e cria o relacionamen
 
 ## Filtrar o que entra
 
+![Folha Importar com os filtros de exclusão stg_* e *_bkp](../assets/tela-filtros-importacao.png#only-dark){ .km-shot }
+![Folha Importar com os filtros de exclusão stg_* e *_bkp](../assets/tela-filtros-importacao-claro.png#only-light){ .km-shot }
+
 Num banco grande, traga só parte dele. Na folha **Importar**, abra **Filtros da importação**:
 
 - **Schemas:** `vendas, stg_*` (`*` e `?` valem; vazio traz todos).

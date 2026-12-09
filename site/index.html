@@ -143,7 +143,7 @@
       <p class="lp-lead">Troque o banco de destino e o modelo é validado na hora contra as regras daquele banco e daquela versão. O que não vai funcionar aparece no diagrama, e não às duas da manhã no deploy.</p>
     </div>
     <figure class="lp-shot">
-      <img src="/docs/assets/tela-area-de-trabalho.png" width="1440" height="900" loading="lazy" alt="Kimball Modeler no modo Dividido: diagrama à esquerda, DBML à direita, e o aviso de que o enum status_pedido vira texto no Snowflake.">
+      <img src="/docs/assets/tela-area-de-trabalho.png" width="1440" height="900" loading="lazy" alt="Kimball Modeler no modo Dividido: data warehouse agrupado por schema, uma view sobre a fato no diagrama e o DBML à direita, com o autocompletar de tipo aberto.">
       <div class="lp-problems" aria-label="Problemas">
         <span class="lp-problems__row"><span class="lp-dot lp-dot--danger" aria-hidden="true"></span><span><span class="lp-mono-ink">pedido.ck_valor</span>: o Snowflake não aplica CHECK. A exportação fica bloqueada até você decidir.</span></span>
         <span class="lp-problems__row"><span class="lp-dot lp-dot--warning" aria-hidden="true"></span><span><span class="lp-mono-ink">pedido.status</span>: o enum status_pedido vira texto no Snowflake (perda de tipo).</span></span>
@@ -222,7 +222,7 @@
       </div>
     </div>
     <figure class="lp-shot">
-      <img src="/docs/assets/tela-diff-e-alter.png" width="1440" height="900" loading="lazy" alt="Comparação entre o banco e o modelo: tabelas novas em verde, alteradas em amarelo e a lista de passos, com os seguros marcados e os destrutivos desmarcados.">
+      <img src="/docs/assets/tela-diff-e-alter.png" width="1440" height="900" loading="lazy" alt="Comparação entre o banco e o modelo: uma coluna renomeada vira RENAME, uma coluna nova vira ADD e a tabela que sai vira um DROP desmarcado.">
       <figcaption class="lp-shot__cap">Atualizar o banco: a diferença aparece pintada no diagrama. Verde é novo, amarelo mudou, vermelho sai.</figcaption>
     </figure>
   </div>

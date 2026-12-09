@@ -4,6 +4,9 @@ O PostgreSQL é o único banco com conexão direta. Com ela você importa um ban
 
 ## Campos
 
+![Janela de conexão ao PostgreSQL com servidor, banco, usuário e schemas](../assets/tela-conexao.png#only-dark){ .km-shot }
+![Janela de conexão ao PostgreSQL com servidor, banco, usuário e schemas](../assets/tela-conexao-claro.png#only-light){ .km-shot }
+
 | Campo | O que informar |
 |---|---|
 | Servidor | nome ou IP do servidor |

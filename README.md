@@ -37,7 +37,7 @@ Modelador de bancos de dados multi-dialeto para desktop (Windows e Linux; macOS 
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/assets/tela-area-de-trabalho.png" />
     <source media="(prefers-color-scheme: light)" srcset="docs/assets/tela-area-de-trabalho-claro.png" />
-    <img src="docs/assets/tela-area-de-trabalho.png" alt="Kimball Modeler: visualização dividida (canvas e editor DBML com LSP)" width="100%" />
+    <img src="docs/assets/tela-area-de-trabalho.png" alt="Kimball Modeler no modo Dividido: data warehouse no canvas e o editor DBML à direita" width="100%" />
   </picture>
   <p><sub><strong>Modo Dividido (<code>Ctrl 2</code>):</strong> edição de colunas na própria tabela com autocompletar de tipo à esquerda e editor DBML sincronizado à direita.</sub></p>
 </div>
@@ -173,7 +173,7 @@ Os passos destrutivos (`DROP` e `REBUILD`) chegam desmarcados por padrão e exig
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/assets/tela-diff-e-alter.png" />
     <source media="(prefers-color-scheme: light)" srcset="docs/assets/tela-diff-e-alter-claro.png" />
-    <img src="docs/assets/tela-diff-e-alter.png" alt="Comparação visual Modelo x Banco e geração de script ALTER no Kimball Modeler" width="100%" />
+    <img src="docs/assets/tela-diff-e-alter.png" alt="Comparação entre modelo e banco pintada no diagrama, com RENAME, coluna nova e DROP desmarcado" width="100%" />
   </picture>
   <p><sub><strong>Folha Atualizar o banco:</strong> passos diretos (<code>CREATE</code>, <code>ADD</code>, <code>ALTER</code>) vêm marcados; operações que recriam tabelas (<code>REBUILD</code>) ou apagam dados (<code>DROP</code>) ficam desmarcadas até confirmação.</sub></p>
 </div>

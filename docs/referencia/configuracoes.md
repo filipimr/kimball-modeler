@@ -2,8 +2,8 @@
 
 Abra com ++ctrl+comma++. As configurações ocupam a tela inteira, com as seções à esquerda e uma busca no topo. ++esc++ volta ao modelo.
 
-![Tela de configurações do Kimball Modeler](../assets/tela-configuracoes.png#only-dark){ .km-shot }
-![Tela de configurações do Kimball Modeler](../assets/tela-configuracoes-claro.png#only-light){ .km-shot }
+![Configurações › Relacionamentos, com o padrão de nome das FKs e a prévia cliente_id](../assets/tela-configuracoes.png#only-dark){ .km-shot }
+![Configurações › Relacionamentos, com o padrão de nome das FKs e a prévia cliente_id](../assets/tela-configuracoes-claro.png#only-light){ .km-shot }
 
 ## Geral
 

@@ -2,8 +2,8 @@
 
 A comparação mostra a diferença entre um banco existente e o seu modelo e gera o script que leva o banco ao modelo. Você escolhe passo a passo o que entra.
 
-![Comparação pintada no canvas, com passos seguros e destrutivos](../assets/tela-diff-e-alter.png#only-dark){ .km-shot }
-![Comparação pintada no canvas, com passos seguros e destrutivos](../assets/tela-diff-e-alter-claro.png#only-light){ .km-shot }
+![Comparação pintada no canvas: coluna renomeada, coluna nova e uma tabela a remover, com o DROP desmarcado](../assets/tela-diff-e-alter.png#only-dark){ .km-shot }
+![Comparação pintada no canvas: coluna renomeada, coluna nova e uma tabela a remover, com o DROP desmarcado](../assets/tela-diff-e-alter-claro.png#only-light){ .km-shot }
 
 ## Como comparar
 

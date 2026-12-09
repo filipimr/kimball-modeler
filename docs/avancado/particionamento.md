@@ -4,6 +4,9 @@ Tabelas grandes, como fatos de um data warehouse, podem ser divididas em partiç
 
 ## Configurar
 
+![Propriedades da tabela na aba Particionamento, com partições por mês](../assets/tela-particionamento.png#only-dark){ .km-shot }
+![Propriedades da tabela na aba Particionamento, com partições por mês](../assets/tela-particionamento-claro.png#only-light){ .km-shot }
+
 1. Abra Propriedades da tabela › **Particionamento**.
 2. Escolha range, list ou hash e a coluna da chave.
 3. Gere uma partição por mês (range) ou N partes (hash), ou escreva cada limite:

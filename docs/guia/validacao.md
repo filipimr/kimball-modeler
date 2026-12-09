@@ -17,6 +17,9 @@ Trocar o banco de destino muda a validação: um modelo sem problemas no Postgre
 
 ## Folha Problemas
 
+![Folha Problemas com erros e avisos e o botão Aplicar correção](../assets/tela-problemas.png#only-dark){ .km-shot }
+![Folha Problemas com erros e avisos e o botão Aplicar correção](../assets/tela-problemas-claro.png#only-light){ .km-shot }
+
 Cada item leva até a linha do problema.
 
 ## Aplicar correção

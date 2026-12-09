@@ -6,17 +6,19 @@ Esta página lista tudo o que sai do modelo: SQL, script de alteração, dicion�
 
 O botão laranja **Exportar** no topo (++ctrl+e++) abre a folha com as opções:
 
-| Formato | Para quê |
+| Cartão | Para quê |
 |---|---|
 | Script DDL | criar o banco do zero |
-| Script de alteração | levar um banco existente até o modelo, sem executar nada |
-| Dados de teste | INSERTs para o banco de destino ou um CSV por tabela |
-| Dicionário de dados | HTML (imprime em PDF), Word (.rtf), Excel (.xlsx) ou CSV |
-| JSON Schema / XML Schema (XSD) | contratos para APIs e integrações |
-| Arquivo .dbml | uma cópia do modelo |
-| Banco × modelo | [comparar e atualizar o banco](../bancos/comparar-e-atualizar.md) |
+| Diagrama | PNG, SVG, PDF ou Markdown do canvas |
+| Dicionário | HTML (imprime em PDF), Word (.rtf), Excel (.xlsx) ou CSV |
+| JSON Schema e XSD | contratos para APIs e integrações |
+| Banco × modelo | script de alteração: **Comparar com o script do banco (.sql)** ou **Comparar com PostgreSQL conectado** ([comparar e atualizar o banco](../bancos/comparar-e-atualizar.md)) |
+| Mais | **Dados de teste** (INSERTs ou um CSV por tabela), **Converter para outro banco** e **Arquivo .dbml** (uma cópia do modelo) |
 
 ## Script DDL
+
+![Folha Exportar com o script DDL do modelo e a escolha do banco](../assets/tela-exportar-ddl.png#only-dark){ .km-shot }
+![Folha Exportar com o script DDL do modelo e a escolha do banco](../assets/tela-exportar-ddl-claro.png#only-light){ .km-shot }
 
 A prévia mostra o SQL do modelo inteiro e dá para ver em outro banco sem trocar o destino do projeto.
 
@@ -39,13 +41,16 @@ Comentários numa linha
 
 ## Script de alteração
 
-Escolha o script do banco atual. Sai só o que muda para ele ficar igual ao modelo, com os passos destrutivos marcados. Nada é executado.
+Em **Banco × modelo**, escolha o script do banco atual. Sai só o que muda para ele ficar igual ao modelo, com os passos destrutivos marcados. Nada é executado.
 
 ## Dicionário de dados
 
 O Excel tem as abas Tabelas, Colunas e Relacionamentos. A aba Colunas pode voltar pelo [Importar](../bancos/importar.md).
 
 ## Exportar diagrama (Ctrl Shift E)
+
+![Exportar diagrama com a prévia e as opções de formato](../assets/tela-exportar-diagrama.png#only-dark){ .km-shot }
+![Exportar diagrama com a prévia e as opções de formato](../assets/tela-exportar-diagrama-claro.png#only-light){ .km-shot }
 
 **Exportar** › Diagrama… ou ++ctrl+shift+e++. A imagem segue o tamanho do diagrama, não o da janela: entram todas as tabelas do recorte, mesmo as que estão fora da tela. A prévia mostra o resultado e o tamanho em pixels.
 

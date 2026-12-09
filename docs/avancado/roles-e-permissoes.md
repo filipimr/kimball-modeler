@@ -9,6 +9,9 @@ O modelo pode trazer as roles do banco e o que cada uma pode fazer em cada tabel
 
 ## Conceder permissões
 
+![Permissões da tabela e matriz do schema com privilégios por role](../assets/tela-permissoes.png#only-dark){ .km-shot }
+![Permissões da tabela e matriz do schema com privilégios por role](../assets/tela-permissoes-claro.png#only-light){ .km-shot }
+
 1. Abra Propriedades da tabela › **Permissões**.
 2. Escolha o privilégio e a role e clique em **+**.
 

@@ -15,6 +15,9 @@ No modo Dividido, arraste a divisória para mudar a largura do editor (também c
 
 ## Ajuda enquanto você digita
 
+![Editor DBML com a lista de tipos sugeridos aberta ao digitar uma coluna](../assets/tela-editor-dbml.png#only-dark){ .km-shot }
+![Editor DBML com a lista de tipos sugeridos aberta ao digitar uma coluna](../assets/tela-editor-dbml-claro.png#only-light){ .km-shot }
+
 | Atalho | O que faz |
 |---|---|
 | ++ctrl+space++ | sugere palavras, tipos e colunas, também dentro de `Ref` |

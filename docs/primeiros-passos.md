@@ -6,8 +6,8 @@ Este roteiro leva uns cinco minutos: você abre o exemplo, cria um modelo do zer
 
 Sem arquivo aberto, o Kimball mostra a tela inicial. Nela você começa um **modelo em branco** (++ctrl+n++), **importa um banco**, abre um `.dbml` (++ctrl+o++), um arquivo recente ou o **exemplo Northwind**. Arrastar um arquivo para a janela também abre ou importa.
 
-![Tela inicial do Kimball Modeler](assets/tela-inicio.png#only-dark){ .km-shot }
-![Tela inicial do Kimball Modeler](assets/tela-inicio-claro.png#only-light){ .km-shot }
+![Tela inicial com os modelos recentes e as formas de começar](assets/tela-inicio.png#only-dark){ .km-shot }
+![Tela inicial com os modelos recentes e as formas de começar](assets/tela-inicio-claro.png#only-light){ .km-shot }
 
 O Northwind é um banco de vendas clássico, adaptado para PostgreSQL. Ele serve para explorar o diagrama, o DBML e a exportação sem medo de estragar nada. Na primeira vez que você abre o app, o guia (++f1++) aparece sozinho e tem o botão **Abrir o exemplo agora**.
 

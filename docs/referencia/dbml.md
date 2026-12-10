@@ -35,6 +35,8 @@ Table cadastro.cliente [headercolor: #3B82F6, note: 'Clientes'] {
 
 Configurações de coluna: `pk`, `not null`, `null`, `unique`, `increment`, `default: ...`, `note: '...'`, `check: `...`` e `ref: > tabela.coluna`. Expressões ficam entre crases.
 
+Nome de negócio, para a [visão compacta](../guia/grupos-e-notas.md#visao-compacta-para-a-area-de-negocio): `alias: '...'` na tabela e na coluna (`Table dw.fato_vendas [alias: 'Vendas']`, `vl_liquido decimal(12,2) [alias: 'Valor líquido']`). Ele não entra no script SQL.
+
 ## Relacionamentos
 
 ```dbml

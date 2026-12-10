@@ -66,7 +66,51 @@ Para escrever a nota de uma tabela, use **Mais** › nota na barra dela.
 | ++shift+l++ | organiza o diagrama inteiro |
 | ++shift+1++ | ajusta o zoom para caber tudo na tela |
 
+Em ++ctrl+k++ há outros três jeitos de organizar:
+
+- **Organizar: radial (fato no centro):** a tabela com mais relacionamentos fica no meio e as vizinhas em anel. Num star schema, a fato no centro e as dimensões em volta.
+- **Organizar: hierárquico por FK:** os pais em cima, as tabelas que apontam para eles embaixo.
+- **Organizar: por grupo ou schema:** um bloco por grupo (ou por schema), sem sobreposição.
+
+![Organização radial: a tabela fato no centro e as dimensões em volta](../assets/tela-arranjo-radial.png#only-dark){ .km-shot }
+![Organização radial: a tabela fato no centro e as dimensões em volta](../assets/tela-arranjo-radial-claro.png#only-light){ .km-shot }
+
 Organizar, mover tabelas e mover notas entram no histórico: ++ctrl+z++ desfaz.
+
+## Recolher e paginar tabelas
+
+![Staging recolhido ao nome, dimensões só com as chaves e a fato com todas as colunas](../assets/tela-recolher.png#only-dark){ .km-shot }
+![Staging recolhido ao nome, dimensões só com as chaves e a fato com todas as colunas](../assets/tela-recolher-claro.png#only-light){ .km-shot }
+
+O botão ao lado da contagem de colunas, no cabeçalho da tabela, alterna entre **todas as colunas**, **só as chaves** (PK e FK) e **só o nome**. O mesmo está em **Mais**, e em ++ctrl+k++ há **Recolher todas**. Uma tabela com mais de 30 colunas mostra uma página por vez, com ‹ › no rodapé. Relacionamentos para colunas que não aparecem saem do cabeçalho da tabela. As exportações saem como está na tela.
+
+## Visão compacta para a área de negócio
+
+![Visão compacta: tabelas e colunas com nomes de negócio, sem tipos](../assets/tela-visao-compacta.png#only-dark){ .km-shot }
+![Visão compacta: tabelas e colunas com nomes de negócio, sem tipos](../assets/tela-visao-compacta-claro.png#only-light){ .km-shot }
+
+++shift+c++ troca os nomes físicos pelos nomes de negócio e esconde os tipos e as marcas de chave. O nome de negócio é o campo **Nome de negócio** em Propriedades; no DBML:
+
+```dbml
+Table dw.fato_vendas [alias: 'Vendas'] {
+  vl_liquido decimal(12,2) [alias: 'Valor líquido']
+  qt_itens int [note: 'Quantidade de itens']
+}
+```
+
+Sem `alias`, vale a primeira linha do comentário (`note`); sem comentário, o nome físico. O nome de negócio nunca vai para o script SQL. Exporte o diagrama com a visão compacta ligada e a imagem sai só com nomes de negócio.
+
+## Cenas
+
+![Popover de cenas com uma cena por schema e a cena dw aberta](../assets/tela-cenas.png#only-dark){ .km-shot }
+![Popover de cenas com uma cena por schema e a cena dw aberta](../assets/tela-cenas-claro.png#only-light){ .km-shot }
+
+Num modelo com milhares de tabelas, o botão **Cenas** (ao lado de Camadas) divide o modelo em partes:
+
+- **Uma por schema**, ou **Até N tabelas** por cena (de 500 a 2.500), mantendo juntas as tabelas relacionadas;
+- com uma tabela selecionada, **Mover** a leva para outra cena (ou para uma nova, com o nome que você digitar).
+
+O canvas desenha só a cena aberta, e cada cena guarda as posições dela. Relacionamentos com a outra ponta em outra cena não são desenhados: o popover conta e lista esses **cruzados**, e um clique abre a outra cena na tabela. **Modelo inteiro** volta a mostrar tudo. Como as camadas, as cenas ficam no arquivo de layout, nunca no DBML.
 
 ## Zoom
 

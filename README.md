@@ -27,7 +27,7 @@ Modelador de bancos de dados multi-dialeto para desktop (Windows e Linux; macOS 
   <a href="https://kimball-modeler.pages.dev/docs/"><img src="https://img.shields.io/badge/Docs-kimball--modeler.pages.dev-1a1a1a?style=flat-square" alt="Documentação" /></a>
   <img src="https://img.shields.io/badge/Plataformas-Windows_%C2%B7_Linux-1a1a1a?style=flat-square" alt="Plataformas" />
   <img src="https://img.shields.io/badge/Dialetos-PostgreSQL_%C2%B7_SQL_Server_%C2%B7_Snowflake_%C2%B7_MySQL_%C2%B7_Oracle-EF8943?style=flat-square" alt="Dialetos" />
-  <img src="https://img.shields.io/badge/MCP-47_Tools_%2B_5_Skills-8A2BE2?style=flat-square" alt="MCP Server" />
+  <img src="https://img.shields.io/badge/MCP-49_Tools_%2B_5_Skills-8A2BE2?style=flat-square" alt="MCP Server" />
   <img src="https://img.shields.io/badge/Auto--Update-Assinado_(HTTPS)-22c55e?style=flat-square" alt="Auto-Update Assinado" />
 </p>
 
@@ -93,7 +93,7 @@ Comandos principais do aplicativo e do terminal:
 
 ### Conectar agentes de IA na IDE (MCP e skills)
 
-O binário `kimball` inclui um servidor **MCP** (JSON-RPC 2.0 via stdio) com **47 ferramentas** e **5 skills** embutidas para Claude Code, Cursor, VS Code (GitHub Copilot), Windsurf e Codex. No aplicativo, abra `Ctrl K` → **"Conectar a IA da IDE (MCP)…"** ou execute no terminal:
+O binário `kimball` inclui um servidor **MCP** (JSON-RPC 2.0 via stdio) com **49 ferramentas** e **5 skills** embutidas para Claude Code, Cursor, VS Code (GitHub Copilot), Windsurf e Codex. No aplicativo, abra `Ctrl K` → **"Conectar a IA da IDE (MCP)…"** ou execute no terminal:
 
 ```bash
 kimball mcp-config modelo.dbml
@@ -228,7 +228,7 @@ Problemas e sugestões: [Issues](https://github.com/filipimr/kimball-modeler/iss
 - ✅ Views e views materializadas com linhagem; renomeações que viram `RENAME` na comparação
 - ✅ Grupos e camadas por schema, importar para o modelo aberto e filtros na engenharia reversa
 - ✅ Instaladores para Linux (AppImage, `.deb`, `.rpm`)
-- ✅ CLI completa de modelagem/CI, Servidor MCP com **47 ferramentas** e **5 skills** de IA embutidas
+- ✅ CLI completa de modelagem/CI, Servidor MCP com **49 ferramentas** e **5 skills** de IA embutidas
 - ✅ Atualização automática assinada via GitHub Releases
 - ✅ Assistente de IA com o seu provedor (chave no cofre do sistema), propostas revisáveis no canvas
 - ✅ Assistente DBA que consulta o modelo com ferramentas antes de responder

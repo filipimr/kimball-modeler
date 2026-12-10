@@ -349,7 +349,9 @@ kimball testdata vendas.dbml --rows 100 -o dados.sql
 | `kimball alter <banco.sql> <modelo.dbml> [--dialect ID] [--preset desenvolvimento\|homologacao\|producao] [-o saida.sql] [--json] [--fail-on-destructive] [--rename T.C=NOVO] [--rename-table DE=PARA] [--allow arquivo]` | Script de alteração que leva o banco ao modelo. Renomeações registradas viram `RENAME`; `--rename` confirma uma possível renomeação. |
 | `kimball migration <modelo.dbml> --base <revisão> \| --from <antes.dbml> --tool flyway\|liquibase\|sqitch\|dbmate -o pasta [--name N] [--version V] [--dialect ID] [--preset NOME] [--rename ...] [--fail-on-destructive] [--json]` | A migração no formato da ferramenta do time, com o script de volta. |
 | `kimball drift <modelo.dbml> --conn postgres://usuario@servidor/banco [--json] [-o saida.sql] [--fail-on-drift] [--preset NOME] [--rename ...]` | O banco mudou fora do modelo? Lê só o catálogo (PostgreSQL). |
-| `kimball export-diagram <modelo.dbml> [--format svg\|mermaid] [--changed-since <revisão git> \| --from <antes.dbml>] [--layer NOME ...] [-o saida]` | O diagrama inteiro, só o que mudou (novo, alterado e removido marcados) ou só as camadas pedidas. |
+| `kimball export-diagram <modelo.dbml> [--format svg\|mermaid] [--changed-since <revisão git> \| --from <antes.dbml>] [--layer NOME ...] [--scene NOME] [--compact] [-o saida]` | O diagrama inteiro, só o que mudou (novo, alterado e removido marcados), só as camadas ou a cena pedidas; `--compact` desenha os nomes de negócio, sem tipos. |
+| `kimball view <modelo.dbml> [--collapse none\|keys\|name [--table T ...]] [--compact\|--physical] [--page-size N] [--scenes none\|schema\|limit [--limit N]] [--scene NOME] [--json]` | Como o diagrama aparece, no `.layout.json`: tabelas recolhidas, visão compacta, colunas por página e cenas. |
+| `kimball arrange <modelo.dbml> --mode radial\|hierarchical\|grouped [--table T ...]` | Organiza o diagrama: fato no centro, pais em cima por FK, ou um bloco por grupo ou schema. |
 | `kimball layers <modelo.dbml> [--by-schema] [--show NOME] [--hide NOME] [--json]` | Camadas do diagrama, guardadas no `.layout.json`: lista, cria uma por schema, mostra ou oculta. |
 | `kimball dict <modelo.dbml> [--format md\|html] [-o saida]` | Dicionário de dados em Markdown ou HTML. |
 | `kimball import <script.sql...\|modelo.pdm\|planilha.xlsx\|.csv> [--dialect ID] [-o modelo.dbml]` | Engenharia reversa para DBML. |
@@ -460,6 +462,16 @@ kimball export-diagram modelo/vendas.dbml --layer dw -o dw.svg
 ```bash
 kimball layers modelo/vendas.dbml --by-schema
 kimball layers modelo/vendas.dbml --hide stg
+```
+
+Para a área de negócio, recolha as tabelas e use a visão compacta (nomes de `[alias: '...']` ou da primeira linha da nota); num modelo grande, exporte uma cena:
+
+```bash
+kimball view modelo/vendas.dbml --collapse keys
+kimball export-diagram modelo/vendas.dbml --compact -o negocio.svg
+kimball view modelo/vendas.dbml --scenes schema
+kimball export-diagram modelo/vendas.dbml --scene dw -o dw.svg
+kimball arrange modelo/vendas.dbml --mode radial
 ```
 
 O Mermaid aparece desenhado num comentário de pull request no GitHub, no GitLab e no Azure DevOps. O SVG segue o tema claro ou escuro de quem abre e usa as posições salvas no `.layout.json`. PNG e PDF saem pelo app, em **Exportar → Diagrama**.

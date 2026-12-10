@@ -1,6 +1,6 @@
 # Ferramentas MCP
 
-O servidor `kimball mcp` oferece 47 ferramentas, agrupadas abaixo pelo que fazem. Você não precisa chamá-las pelo nome: peça em linguagem natural e a IA escolhe. Esta página serve para saber o que a IA consegue fazer e o que cada modo de trava libera.
+O servidor `kimball mcp` oferece 49 ferramentas, agrupadas abaixo pelo que fazem. Você não precisa chamá-las pelo nome: peça em linguagem natural e a IA escolhe. Esta página serve para saber o que a IA consegue fazer e o que cada modo de trava libera.
 
 Toda ferramenta aceita o argumento `file` para trabalhar num `.dbml` diferente do padrão (com `--locked`, só o arquivo travado).
 
@@ -38,6 +38,8 @@ Toda ferramenta aceita o argumento `file` para trabalhar num `.dbml` diferente d
 | `add_check` | Acrescenta uma regra CHECK à tabela. |
 | `set_group` | Cria ou atualiza um grupo de tabelas, com cor. |
 | `set_layers` | Camadas do diagrama: lista, cria uma por schema, mostra ou oculta. Só visual: grava no arquivo de layout, nunca no modelo. |
+| `set_diagram_view` | Como o diagrama aparece: recolhe tabelas (só chaves, só o nome), liga a visão compacta (nomes de negócio, sem tipos), colunas por página e cenas (por schema ou por limite). Só visual: grava no arquivo de layout. |
+| `arrange_diagram` | Organiza o diagrama: radial (fato no centro), hierárquico por FK ou por grupo/schema; todas as tabelas ou só as pedidas. |
 | `groups_from_schemas` | Um grupo colorido por schema, numa ação só. Tabela que já está em outro grupo fica nele e é listada, a não ser que você peça para mover. |
 | `create_domain` | Cria um domínio: tipo base, NOT NULL, default e regras com `VALUE`. |
 | `create_sequence` | Cria uma sequence, opcionalmente dona de uma coluna. |

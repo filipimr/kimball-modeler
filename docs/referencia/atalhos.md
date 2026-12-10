@@ -29,6 +29,7 @@ Tudo no Kimball tem atalho, e os botões mostram o deles na dica. No macOS, use 
 | ++ctrl+0++ | Zoom em 100% |
 | ++shift+1++ | Ajustar o diagrama à tela |
 | ++shift+l++ | Organizar o diagrama |
+| ++shift+c++ | Visão compacta (nomes de negócio, sem tipos) |
 
 ## Canvas
 

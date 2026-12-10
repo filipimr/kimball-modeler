@@ -72,6 +72,7 @@ nav = [
   ] },
   { "Notas de versão" = [
     "notas-de-versao/index.md",
+    { "0.14.0" = "notas-de-versao/0.14.0.md" },
     { "0.13.0" = "notas-de-versao/0.13.0.md" },
     { "0.12.0" = "notas-de-versao/0.12.0.md" },
     { "0.8.1" = "notas-de-versao/0.8.1.md" },

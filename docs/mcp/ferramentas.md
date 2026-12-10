@@ -1,6 +1,6 @@
 # Ferramentas MCP
 
-O servidor `kimball mcp` oferece 49 ferramentas, agrupadas abaixo pelo que fazem. Você não precisa chamá-las pelo nome: peça em linguagem natural e a IA escolhe. Esta página serve para saber o que a IA consegue fazer e o que cada modo de trava libera.
+O servidor `kimball mcp` oferece 50 ferramentas, agrupadas abaixo pelo que fazem. Você não precisa chamá-las pelo nome: peça em linguagem natural e a IA escolhe. Esta página serve para saber o que a IA consegue fazer e o que cada modo de trava libera.
 
 Toda ferramenta aceita o argumento `file` para trabalhar num `.dbml` diferente do padrão (com `--locked`, só o arquivo travado).
 
@@ -10,6 +10,7 @@ Toda ferramenta aceita o argumento `file` para trabalhar num `.dbml` diferente d
 |---|---|
 | `model_overview` | Projeto, banco de destino, tabelas, relacionamentos (com número), enums, grupos e problemas. |
 | `table_show` | Colunas, índices, regras, propriedades e relacionamentos de uma tabela. |
+| `search_objects` | Busca avançada: texto (contém, curinga ou regex) no nome, nota, tipo, default e outros atributos, com filtros por tipo de objeto, schema, grupo, camada, cena, nota e tipo de coluna. Diz a cena de cada resultado. |
 | `object_dependencies` | Quem usa um objeto e do que ele precisa, para saber o que quebra antes de mudar. |
 | `dbml_read` | O texto DBML completo. |
 | `validate` | Erros e avisos para o banco de destino, ou outro banco informado. |
@@ -93,7 +94,7 @@ Veja [Skills](skills.md).
 |---|---|
 | Sem trava | Todas as 47. |
 | `--locked` | Todas, menos `new_model`, `dbml_write` e `diff_models`. `import_sql` funciona, mas sem `save_as`. |
-| `--locked --read-only` | Só as que não mudam nada: `model_overview`, `table_show`, `object_dependencies`, `dbml_read`, `validate`, `diagram_view`, `generate_ddl`, `test_data`, `alter_script`, `model_changelog`, `list_dialects`, `dialect_info`, `convert_report` e `read_skill`. |
+| `--locked --read-only` | Só as que não mudam nada: `model_overview`, `table_show`, `search_objects`, `object_dependencies`, `dbml_read`, `validate`, `diagram_view`, `generate_ddl`, `test_data`, `alter_script`, `model_changelog`, `list_dialects`, `dialect_info`, `convert_report` e `read_skill`. |
 
 As ferramentas que só leem vêm marcadas como somente leitura, e as que removem ou trocam conteúdo (`delete_table`, `delete_column`, `delete_relationship`, `update_view`, `set_seed`, `dbml_write`, `apply_operations`) como destrutivas. Se a sua IDE estiver configurada para isso, ela pede confirmação antes das destrutivas. Destrutivo aqui quer dizer que remove do modelo, nunca do banco.
 

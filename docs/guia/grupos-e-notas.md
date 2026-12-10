@@ -122,6 +122,23 @@ As posições das tabelas ficam num arquivo `.layout.json` ao lado do `.dbml`, n
 
 ++ctrl+k++ acha tabelas, colunas e relações e leva até elas. Também roda comandos, como **Novo domínio**, **Nova sequence** e **Nova role**.
 
+### Busca avançada
+
+Em ++ctrl+k++, o botão **Filtros** (++alt+f++) busca além do nome:
+
+- **Texto:** contém, curinga (`*` e `?`) ou expressão regular; **Exato** compara o atributo inteiro e **Aa** diferencia maiúsculas;
+- **Procurar em:** nome, nome de negócio, nota, schema, tipo, default, tabela da FK ou colunas da tabela (sem escolha, nome e nome de negócio);
+- **Tipo:** tabelas, colunas, views, relações, enums, grupos, domínios, sequences, roles, notas;
+- **Onde:** schemas (aceita `stg_*`), grupo, camada ou cena;
+- **Coluna:** tipo da coluna e com ou sem nota. `decimal` acha também `numeric(12,2)`.
+
+![Paleta Ctrl K com os filtros abertos: colunas numeric sem nota, sete encontradas](../assets/tela-busca-avancada.png#only-dark){ .km-shot }
+![Paleta Ctrl K com os filtros abertos: colunas numeric sem nota, sete encontradas](../assets/tela-busca-avancada-claro.png#only-light){ .km-shot }
+
+Exemplo: colunas `decimal` sem nota, para completar a documentação. ++enter++ leva até o objeto; se ele estiver em outra cena, a cena abre antes.
+
+No terminal, a mesma busca: `kimball find modelo.dbml --type decimal --without-note`.
+
 ## Dependências
 
 ![Dependências da tabela selecionada destacadas no canvas](../assets/tela-dependencias.png#only-dark){ .km-shot }

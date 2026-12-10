@@ -4,6 +4,7 @@ Tudo o que mudou em cada versão do Kimball Modeler: recursos novos, correções
 
 | Versão | Data | Tipo | Resumo |
 | --- | --- | --- | --- |
+| [0.14.0](0.14.0.md) | 10/12/2026 | Menor | Achar e conectar: busca avançada no Ctrl K, perfis de conexão com SSL completo, túnel SSH e validação do DDL no servidor sem deixar rastro |
 | [0.13.0](0.13.0.md) | 10/12/2026 | Menor | O diagrama para quem lê: tabelas recolhidas e por página, visão compacta com nomes de negócio, organização radial e hierárquica, cenas para modelos com milhares de tabelas |
 | [0.12.0](0.12.0.md) | 08/12/2026 | Menor | Linux; relacionamentos identificadores; renomeações viram `RENAME`; views com linhagem; grupos e camadas por schema, importar para o modelo aberto e filtros na engenharia reversa |
 | [0.8.1](0.8.1.md) | 01/12/2026 | Correção | Script do SQL Server roda no `sqlcmd` com índice filtrado |

@@ -7,6 +7,7 @@ Tudo no Kimball tem atalho, e os botões mostram o deles na dica. No macOS, use 
 | Atalho | O que faz |
 |---|---|
 | ++ctrl+k++ | Paleta: acha tabelas, views, colunas e relações e roda qualquer comando |
+| ++alt+f++ | Na paleta: filtros da busca (tipo de objeto, schema, grupo, camada, cena, nota, tipo de coluna, regex) |
 | ++f1++ | Guia "Como usar" |
 | ++ctrl+n++ / ++ctrl+o++ | Modelo em branco / abrir |
 | ++ctrl+s++ / ++ctrl+shift+s++ | Salvar / salvar como |

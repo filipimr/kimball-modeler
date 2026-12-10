@@ -16,11 +16,11 @@ O que já está no app e o que vem a seguir. Os itens planejados não têm data 
 - Camadas do diagrama e grupos criados a partir dos schemas.
 - Importação de scripts SQL/DDL, planilhas e Modelo Físico XML (.pdm), com filtros por schema, objeto e tipo, e importação para o modelo aberto.
 - Reimportar o banco mantendo posições, cores, notas e grupos do diagrama.
-- Conexão direta com PostgreSQL: engenharia reversa, comparação e execução.
+- Conexão direta com PostgreSQL: engenharia reversa, comparação e execução, com perfis de conexão, SSL completo e túnel SSH.
 - Registro de mudanças do modelo: renomeações viram `RENAME` no script de alteração, e a comparação pode olhar só o que mudou desde uma data ou só alguns objetos.
 - Comparação com o banco, presets de ambiente e execução numa transação; migrações para Flyway, Liquibase, sqitch e dbmate.
 - Exportação de diagramas, dicionário de dados, JSON Schema, XSD e dados de teste.
-- CLI, servidor MCP com 49 ferramentas e 5 skills.
+- CLI, servidor MCP com 50 ferramentas e 5 skills.
 - Assistente de IA com o seu provedor, e Claude Code pela assinatura.
 
 ## Planejado

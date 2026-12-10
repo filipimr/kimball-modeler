@@ -81,6 +81,8 @@ O registro de mudanças (`<modelo>.changelog.jsonl`) guarda, além das renomeaç
 
 Com PostgreSQL conectado, **Executar no banco** pede uma confirmação que lista os passos destrutivos e roda tudo numa única transação. Se algo falhar, nada muda.
 
+Antes de executar, **Validar no servidor** roda os passos marcados numa transação que é sempre desfeita e mostra o que o banco achou de cada um. Veja [Validar no servidor](../guia/validacao.md#validar-no-servidor).
+
 ## Presets
 
 Escolha um preset na folha, ou ajuste as opções:

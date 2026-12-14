@@ -45,6 +45,9 @@ Tudo no Kimball tem atalho, e os botões mostram o deles na dica. No macOS, use 
 | ++n++ | Nova nota |
 | ++w++ | Nova view (com uma tabela selecionada, já com o SELECT dela) |
 | ++del++ | Apagar a seleção (o aviso tem **Desfazer**) |
+| ++ctrl+c++ / ++ctrl+shift+c++ | Copiar a seleção / com as dependências ([Copiar, colar e duplicar](../avancado/copiar-e-colar.md)) |
+| ++ctrl+x++ / ++ctrl+v++ | Recortar / colar (também de outra janela do Kimball) |
+| ++ctrl+d++ | Duplicar a seleção no mesmo modelo |
 | Clique duplo no nome | Renomear a tabela |
 | Clique duplo na coluna | Editar a coluna no lugar |
 

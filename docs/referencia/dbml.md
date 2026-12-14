@@ -102,6 +102,8 @@ Os recursos maiores têm página própria, com exemplos:
 | Índices avançados | `where`, `include`, `order`, `collate`, `opclass`, `concurrently` | [Valores de coluna e índices](../avancado/colunas-e-indices.md) |
 | Particionamento | `partition_by`, `partitions` | [Particionamento](../avancado/particionamento.md) |
 | Roles e permissões | `Note nome [role: true]`, `grants` | [Roles e permissões](../avancado/roles-e-permissoes.md) |
+| Banco e extensões | `db_*`, `default_*`, `script_*` no Project; `Note x [extension: 'postgis']` | [Banco e extensões](../avancado/banco-e-extensoes.md) |
+| Tabelas externas | `Note x [external_source: true, location, format]`; `Table t [external: 'x', location: '...']` | [Tabelas externas](../avancado/tabelas-externas.md) |
 | SQL personalizado | `Note nome [sql: 'after', object: 'schema.tabela']` | [SQL personalizado](../avancado/sql-personalizado.md) |
 | Dados de carga | `Note nome [seed: 'schema.tabela', key: 'id']`, ou `seed_file: 'dados/uf.csv'` para ler um CSV ao lado do modelo | [Dados de carga](../avancado/sql-personalizado.md#dados-de-carga) |
 | Stubs | `ddl: false` | [Tabelas stub e código por objeto](../avancado/stubs-e-codigo.md) |

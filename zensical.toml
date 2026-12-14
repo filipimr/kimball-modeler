@@ -30,6 +30,9 @@ nav = [
       { "Valores de coluna e índices" = "avancado/colunas-e-indices.md" },
       { "Particionamento" = "avancado/particionamento.md" },
       { "Roles e permissões" = "avancado/roles-e-permissoes.md" },
+      { "Banco e extensões" = "avancado/banco-e-extensoes.md" },
+      { "Tabelas externas" = "avancado/tabelas-externas.md" },
+      { "Copiar, colar e duplicar" = "avancado/copiar-e-colar.md" },
       { "SQL personalizado" = "avancado/sql-personalizado.md" },
       { "Tabelas stub e código por objeto" = "avancado/stubs-e-codigo.md" },
     ] },
@@ -72,6 +75,7 @@ nav = [
   ] },
   { "Notas de versão" = [
     "notas-de-versao/index.md",
+    { "0.16.0" = "notas-de-versao/0.16.0.md" },
     { "0.15.0" = "notas-de-versao/0.15.0.md" },
     { "0.14.0" = "notas-de-versao/0.14.0.md" },
     { "0.13.0" = "notas-de-versao/0.13.0.md" },

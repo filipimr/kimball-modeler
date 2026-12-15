@@ -4,6 +4,7 @@ Tudo o que mudou em cada versão do Kimball Modeler: recursos novos, correções
 
 | Versão | Data | Tipo | Resumo |
 | --- | --- | --- | --- |
+| [0.17.0](0.17.0.md) | 14/12/2026 | Menor | Canvas para modelos grandes: seleção múltipla e ações rápidas, proteção de tabelas, foco visual e linhas ortogonais |
 | [0.16.0](0.16.0.md) | 14/12/2026 | Menor | Dados fora e banco declarado: tabelas externas, atributos do banco e extensões no modelo, copiar, colar e duplicar com dependências |
 | [0.15.0](0.15.0.md) | 14/12/2026 | Menor | Código no banco: functions, procedures, triggers e segurança por linha no modelo, com o DDL nativo de cada banco e aviso onde ele não tem o recurso |
 | [0.14.0](0.14.0.md) | 10/12/2026 | Menor | Achar e conectar: busca avançada no Ctrl K, perfis de conexão com SSL completo, túnel SSH e validação do DDL no servidor sem deixar rastro |

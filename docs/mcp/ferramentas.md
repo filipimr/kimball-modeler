@@ -1,6 +1,6 @@
 # Ferramentas MCP
 
-O servidor `kimball mcp` oferece 50 ferramentas, agrupadas abaixo pelo que fazem. Você não precisa chamá-las pelo nome: peça em linguagem natural e a IA escolhe. Esta página serve para saber o que a IA consegue fazer e o que cada modo de trava libera.
+O servidor `kimball mcp` oferece 62 ferramentas, agrupadas abaixo pelo que fazem. Você não precisa chamá-las pelo nome: peça em linguagem natural e a IA escolhe. Esta página serve para saber o que a IA consegue fazer e o que cada modo de trava libera.
 
 Toda ferramenta aceita o argumento `file` para trabalhar num `.dbml` diferente do padrão (com `--locked`, só o arquivo travado).
 
@@ -34,6 +34,7 @@ Toda ferramenta aceita o argumento `file` para trabalhar num `.dbml` diferente d
 | `delete_relationship` | Remove um relacionamento pelo número mostrado em `model_overview`. |
 | `detach_relationship` | Converte uma relação propagada em FK manual. |
 | `convert_relationship` | Converte uma N:N em tabela comum (mesmo DDL), ou faz a FK de uma relação 1:1/1:N entrar na chave primária do filho (identificadora) ou sair dela (comum). |
+| `protect_objects` | Protege ou desprotege tabelas, grupos e schemas: protegido não muda, não se move e não é apagado, nem em cascata. |
 | `set_ddl_enabled` | Liga ou desliga a DDL de um objeto (stub), opcionalmente também nos dependentes. |
 | `create_enum` | Cria um tipo enumerado. |
 | `add_check` | Acrescenta uma regra CHECK à tabela. |

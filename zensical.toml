@@ -33,6 +33,7 @@ nav = [
       { "Banco e extensões" = "avancado/banco-e-extensoes.md" },
       { "Tabelas externas" = "avancado/tabelas-externas.md" },
       { "Copiar, colar e duplicar" = "avancado/copiar-e-colar.md" },
+      { "Modelos grandes no canvas" = "avancado/modelos-grandes.md" },
       { "SQL personalizado" = "avancado/sql-personalizado.md" },
       { "Tabelas stub e código por objeto" = "avancado/stubs-e-codigo.md" },
     ] },
@@ -75,6 +76,7 @@ nav = [
   ] },
   { "Notas de versão" = [
     "notas-de-versao/index.md",
+    { "0.17.0" = "notas-de-versao/0.17.0.md" },
     { "0.16.0" = "notas-de-versao/0.16.0.md" },
     { "0.15.0" = "notas-de-versao/0.15.0.md" },
     { "0.14.0" = "notas-de-versao/0.14.0.md" },

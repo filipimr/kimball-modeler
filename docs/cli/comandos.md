@@ -52,6 +52,7 @@ Cada comando muda só o trecho afetado do `.dbml`. Comentários e formatação d
 | `kimball convert-rel <arquivo.dbml> <tabela N:N\|nome-da-FK\|número> [--to tabela\|identificador\|comum]` | Converte uma relação: a N:N vira tabela comum; a FK entra na chave primária do filho (identificador) ou sai dela (comum). |
 | `kimball deps <arquivo.dbml> <objeto> [--transitive]` | Quem usa o objeto (FKs, índices, blocos SQL, roles com permissão) e do que ele precisa. Aceita `role:nome` e `sql:bloco`. |
 | `kimball set-ddl <arquivo.dbml> <objeto> on\|off [--dependents]` | Liga ou desliga a DDL de um objeto (stub). |
+| `kimball protect\|unprotect <arquivo.dbml> <objeto>...` | Protege ou desprotege tabelas, grupos e schemas. |
 | `kimball detach-rel <arquivo.dbml> <nome-da-FK\|número>` | Converte uma relação propagada em FK manual. |
 | `kimball add-domain <arquivo.dbml> <schema.nome> --type <tipo> [--not-null] [--default V] [--rule nome=regra ...] [--note T]` | Cria um domínio. |
 | `kimball add-sequence <arquivo.dbml> <schema.nome> [--type bigint] [--start N] [--increment N] [--owned-by tabela.coluna] [--note T]` | Cria uma sequence. |
@@ -118,6 +119,15 @@ Um objeto com a DDL desligada continua no modelo (para FKs e documentação), ma
 
 ```bash
 kimball set-ddl vendas.dbml stg_vendas off
+```
+
+### protect e unprotect
+
+Um objeto protegido (`locked: true` no DBML) não muda, não se move e não é apagado pelo app, pelo terminal ou pela IA. Uma mudança que o alcançaria, mesmo em cascata (apagar a tabela pai de uma protegida), é recusada inteira, antes de gravar qualquer coisa. Aceita o nome da tabela, `group:nome` (o grupo protege as tabelas dele) e `schema:nome` (todas as tabelas do schema). Nada disso vai para o script.
+
+```bash
+kimball protect vendas.dbml dim_cliente group:fatos
+kimball unprotect vendas.dbml dim_cliente
 ```
 
 ### detach-rel

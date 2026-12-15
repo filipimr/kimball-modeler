@@ -67,6 +67,21 @@ O que exportar
 Cores
 :   como na tela, claro (para imprimir) ou escuro.
 
+### Dividir em páginas
+
+No PNG e no PDF, **Dividir em páginas** corta o diagrama em folhas de papel, para imprimir ou montar na parede:
+
+| Opção | Valores |
+|---|---|
+| Papel | A4, A3, Carta ou Ofício |
+| Orientação | paisagem (padrão) ou retrato |
+| Margens | de 0 a 40 mm (padrão 10 mm) |
+| Escala | de 25 % a 100 %; abaixo de 100 % cabe mais diagrama em cada folha |
+
+O PNG grava um arquivo por folha (`diagrama_p1.png`, `diagrama_p2.png`…) e o PDF uma página por folha. Cada folha traz no rodapé "Página 3 de 12 · linha 1, coluna 3". Folhas em branco não são gravadas, mas a numeração continua a da grade: colocadas lado a lado, as folhas remontam o diagrama. A tabela que cai numa divisa aparece no aviso do fim da exportação.
+
+O botão **Páginas**, ao lado de Foco no canvas, mostra as divisas tracejadas das folhas, o número de cada uma e um contorno laranja nas tabelas que cruzam uma divisa, para arrumar o desenho antes de imprimir. Papel, margens e escala ficam guardados com o arquivo de layout do modelo.
+
 ## Pelo terminal
 
-`kimball export` gera o DDL sem abrir o app. Veja [Comandos](../cli/comandos.md).
+`kimball export` gera o DDL sem abrir o app e `kimball export-diagram --page all -o diagrama.svg` grava as folhas do diagrama em SVG. Veja [Comandos](../cli/comandos.md).

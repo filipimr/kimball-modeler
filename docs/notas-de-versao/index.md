@@ -4,6 +4,7 @@ Tudo o que mudou em cada versão do Kimball Modeler: recursos novos, correções
 
 | Versão | Data | Tipo | Resumo |
 | --- | --- | --- | --- |
+| [0.18.0](0.18.0.md) | 15/12/2026 | Menor | Impressão em páginas: PNG e PDF paginados com número e posição, divisas no canvas, e o terminal desenhando as linhas como o app |
 | [0.17.0](0.17.0.md) | 14/12/2026 | Menor | Canvas para modelos grandes: seleção múltipla e ações rápidas, proteção de tabelas, foco visual e linhas ortogonais |
 | [0.16.0](0.16.0.md) | 14/12/2026 | Menor | Dados fora e banco declarado: tabelas externas, atributos do banco e extensões no modelo, copiar, colar e duplicar com dependências |
 | [0.15.0](0.15.0.md) | 14/12/2026 | Menor | Código no banco: functions, procedures, triggers e segurança por linha no modelo, com o DDL nativo de cada banco e aviso onde ele não tem o recurso |

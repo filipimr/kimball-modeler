@@ -361,12 +361,12 @@ kimball testdata vendas.dbml --rows 100 -o dados.sql
 | `kimball drift <modelo.dbml> --conn postgres://usuario@servidor/banco [--json] [-o saida.sql] [--fail-on-drift] [--preset NOME] [--rename ...]` | O banco mudou fora do modelo? Lê só o catálogo (PostgreSQL). Na URL: `sslmode`, `sslrootcert`, `sslcert`, `sslkey`, `connect_timeout` e parâmetros do driver. |
 | `kimball drift <modelo.dbml> --profile NOME [...]` | O mesmo, com um perfil de conexão salvo no app (SSL, parâmetros, comando pós-conexão). A senha vem de `KIMBALL_DB_PASSWORD`, `PGPASSWORD` ou do cofre. Se o perfil tem túnel SSH, ele abre sozinho; a senha do bastion ou da chave vem de `KIMBALL_SSH_SECRET` ou do cofre. |
 | `kimball connections [--json]` | Lista os perfis de conexão deste computador. Nunca mostra senha (ela não fica no arquivo). |
-| `kimball export-diagram <modelo.dbml> [--format svg\|mermaid] [--changed-since <revisão git> \| --from <antes.dbml>] [--layer NOME ...] [--scene NOME] [--compact] [-o saida]` | O diagrama inteiro, só o que mudou (novo, alterado e removido marcados), só as camadas ou a cena pedidas; `--compact` desenha os nomes de negócio, sem tipos. |
+| `kimball export-diagram <modelo.dbml> [--format svg\|mermaid] [--changed-since <revisão git> \| --from <antes.dbml>] [--layer NOME ...] [--scene NOME] [--group NOME ...] [--compact] [--page N\|all] [-o saida]` | O diagrama inteiro, só o que mudou (novo, alterado e removido marcados), só as camadas, grupos ou a cena pedidas; `--compact` desenha os nomes de negócio, sem tipos; `--page` divide em folhas do papel configurado. As linhas seguem o estilo do diagrama (ortogonais desviam das tabelas, como no app). |
 | `kimball view <modelo.dbml> [--collapse none\|keys\|name [--table T ...]] [--compact\|--physical] [--page-size N] [--scenes none\|schema\|limit [--limit N]] [--scene NOME] [--json]` | Como o diagrama aparece, no `.layout.json`: tabelas recolhidas, visão compacta, colunas por página e cenas. |
 | `kimball arrange <modelo.dbml> --mode radial\|hierarchical\|grouped [--table T ...]` | Organiza o diagrama: fato no centro, pais em cima por FK, ou um bloco por grupo ou schema. |
 | `kimball find <modelo.dbml> [texto] [--mode text\|wildcard\|regex] [--exact] [--case] [--attr A,B] [--kinds K,L] [--schemas S] [--group G] [--layer L] [--scene C] [--with-note\|--without-note] [--type T] [--limit N] [--json]` | Busca avançada, só lê. Sem texto, só os filtros. `--attr`: name, alias, note, schema, type, default, fk, columns (padrão: nome e nome de negócio). `--type decimal` acha também `numeric(12,2)`. Cada resultado diz a cena. |
 | `kimball layers <modelo.dbml> [--by-schema] [--show NOME] [--hide NOME] [--json]` | Camadas do diagrama, guardadas no `.layout.json`: lista, cria uma por schema, mostra ou oculta. |
-| `kimball dict <modelo.dbml> [--format md\|html] [-o saida]` | Dicionário de dados em Markdown ou HTML. |
+| `kimball dict <modelo.dbml> [--format md\|html] [-o saida] [--split [--no-index]]` | Dicionário de dados em Markdown ou HTML; `--split -o pasta` grava um arquivo por tabela e um `index.md`. |
 | `kimball import <script.sql...\|modelo.pdm\|planilha.xlsx\|.csv> [--dialect ID] [-o modelo.dbml]` | Engenharia reversa para DBML. |
 | `kimball import <arquivos...> --into modelo.dbml [--on-conflict rename\|keep\|replace] [--dry-run]` | Importa para um modelo existente: o novo entra, o igual fica e, por padrão, o que conflita entra com outro nome. |
 | `kimball import <arquivos...> [--schemas a,b] [--filter P] [--exclude P] [--kinds table,view] [--no-deps] [--unknown-as-sql]` | Só parte do script: schemas (com `*` e `?`), `[tipo:]padrão` para incluir ou deixar de fora, tipos; as tabelas que as chaves usam vêm junto (`--no-deps` corta e relata); o que o leitor não entende vira bloco SQL no fim. |
@@ -484,6 +484,7 @@ kimball view modelo/vendas.dbml --collapse keys
 kimball export-diagram modelo/vendas.dbml --compact -o negocio.svg
 kimball view modelo/vendas.dbml --scenes schema
 kimball export-diagram modelo/vendas.dbml --scene dw -o dw.svg
+kimball export-diagram modelo/vendas.dbml --page all -o folhas.svg
 kimball arrange modelo/vendas.dbml --mode radial
 ```
 
